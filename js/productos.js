@@ -172,7 +172,7 @@ async function cargar() {
   }
 }
 window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado };
-cargar();
+despuesDeLaIntro(cargar);   // el catálogo se pide y se dibuja cuando termina la intro
 
 // Celular: el botón de arriba del juego abre los productos (flotando) y vuelve al dress up
 const btn = document.querySelector('#btn-productos');

@@ -15,6 +15,7 @@ if (root.classList.contains('splash-on')) {
     logo.style.transition = 'transform 1.2s cubic-bezier(.65, 0, .35, 1)';
     logo.style.transform = '';
     root.classList.add('open');
+    setTimeout(window.__terminarIntro, 1600);   // el viaje de la mona dura 1,2 s: después ya se puede cargar el resto
   };
   // Se abre después del guiño (1,4 s) y cuando la página terminó de cargar, para que el viaje de la mona no compita con la descarga; tope de 4,5 s por si la red es muy lenta
   const cargada = new Promise((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', ok, { once: true })));

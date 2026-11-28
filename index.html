@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mimi Muse</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+  <link rel="preload" href="assets/fonts/Nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/mona-guino-sprite.png" as="image">
   <link rel="preload" href="assets/titulo-pixel.png" as="image">
   <link rel="preload" href="assets/intro/falda-rosa.png" as="image">
@@ -33,17 +31,11 @@
     <svg style="left:1%;--t:16px;--d:9s;--w:-0.0s;color:#d63fa6" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>
     <svg style="left:4%;--t:20px;--d:11s;--w:-1.7s;color:#f6c9ee" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
     <svg style="left:8%;--t:24px;--d:13s;--w:-3.4s;color:#d9a8ea" aria-hidden="true"><use href="#p-flower" fill="currentColor"/></svg>
-    <svg style="left:11%;--t:18px;--d:15s;--w:-5.1s;color:#fff" aria-hidden="true"><use href="#p-note" fill="currentColor"/></svg>
     <svg style="left:2%;--t:16px;--d:17s;--w:-6.8s;color:#d63fa6" aria-hidden="true"><use href="#p-cloud" fill="currentColor"/></svg>
-    <svg style="left:6%;--t:20px;--d:9s;--w:-8.5s;color:#f6c9ee" aria-hidden="true"><use href="#p-bunny" fill="currentColor"/></svg>
-    <svg style="left:9%;--t:24px;--d:11s;--w:-1.2s;color:#d9a8ea" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>
     <svg style="left:89%;--t:18px;--d:13s;--w:-2.9s;color:#fff" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
     <svg style="left:92%;--t:16px;--d:15s;--w:-4.6s;color:#d63fa6" aria-hidden="true"><use href="#p-flower" fill="currentColor"/></svg>
     <svg style="left:95%;--t:20px;--d:17s;--w:-6.3s;color:#f6c9ee" aria-hidden="true"><use href="#p-note" fill="currentColor"/></svg>
-    <svg style="left:87%;--t:24px;--d:9s;--w:-8.0s;color:#d9a8ea" aria-hidden="true"><use href="#p-cloud" fill="currentColor"/></svg>
-    <svg style="left:98%;--t:18px;--d:11s;--w:-0.7s;color:#fff" aria-hidden="true"><use href="#p-bunny" fill="currentColor"/></svg>
     <svg style="left:90%;--t:16px;--d:13s;--w:-2.4s;color:#d63fa6" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>
-    <svg style="left:93%;--t:20px;--d:15s;--w:-4.1s;color:#f6c9ee" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="p-heart" viewBox="0 0 10 9"><polygon points="0,2 2,0 4,0 5,1 6,0 8,0 10,2 10,4 5,9 0,4"/></symbol>
@@ -69,7 +61,7 @@
         </button>
       </div>
       <div class="tira caja" aria-hidden="true"><!-- blinkies de 150x20 (solo en compu): para sumar uno, poné el gif en assets/blinkies/ y copiá un <img> -->
-        <img src="assets/blinkies/mimi-muse-corazones.gif" alt="" width="150" height="20"><img src="assets/blinkies/pika-choose-you.gif" alt="" width="150" height="20"><img src="assets/blinkies/mimi-muse-alas.gif" alt="" width="150" height="20"><img src="assets/blinkies/pretty-girls.gif" alt="" width="150" height="20"><img src="assets/blinkies/best-clothes.gif" alt="" width="150" height="20"><img src="assets/blinkies/tumblr-grl.gif" alt="" width="150" height="20">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/mimi-muse-corazones-quieto.webp"><img src="assets/blinkies/mimi-muse-corazones.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/pika-choose-you-quieto.webp"><img src="assets/blinkies/pika-choose-you.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/mimi-muse-alas-quieto.webp"><img src="assets/blinkies/mimi-muse-alas.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/pretty-girls-quieto.webp"><img src="assets/blinkies/pretty-girls.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/best-clothes-quieto.webp"><img src="assets/blinkies/best-clothes.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/tumblr-grl-quieto.webp"><img src="assets/blinkies/tumblr-grl.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture>
       </div>
       <!-- Menú del celular: contenedor vacío, el menú se coloca acá más adelante -->
       <div class="menu-celu"></div>
@@ -89,11 +81,11 @@
         <section class="caja">
           <p class="lema">girly things for pretty girls</p>
         </section>
-        <img class="deco-compu" src="assets/decos/angel.gif" alt="" width="190" height="62">
+        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/angel-quieto.webp"><img src="assets/decos/angel.webp" alt="" width="190" height="62" loading="lazy" decoding="async"></picture>
         <section class="caja">
           <ul class="tags"><li>#clothes</li><li>#accessories</li><li>#little obsessions</li></ul>
         </section>
-        <img class="deco-compu" src="assets/decos/beso.gif" alt="" width="110" height="98">
+        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/beso-quieto.webp"><img src="assets/decos/beso.gif" alt="" width="110" height="98" loading="lazy" decoding="async"></picture>
         <section class="caja" aria-label="Enlazanos">
           <h2 class="caja-titulo">enlazanos</h2>
           <textarea class="codigo" readonly aria-label="Código para enlazar">&lt;a href="#"&gt;tu código de enlace aquí&lt;/a&gt;</textarea>
@@ -153,7 +145,7 @@
           <ul id="catalog"></ul>
           <button class="ver-mas" id="ver-mas" type="button" hidden>ver más</button>
         </section>
-        <img class="deco-celu" src="assets/decos/celular.gif" alt="" width="140" height="140">
+        <picture class="deco-celu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/celular-quieto.webp"><img src="assets/decos/celular.webp" alt="" width="140" height="140" loading="lazy" decoding="async"></picture>
         <section class="caja contacto" aria-label="Contacto">
           <p><a href="mailto:mimimuse4girls@gmail.com">mimimuse4girls@gmail.com</a></p>
           <p><a href="https://instagram.com/mimi.muse.4girls" target="_blank" rel="noopener">instagram: mimi.muse.4girls</a></p>
@@ -195,12 +187,12 @@
           </div>
         </section>
 
-        <img class="deco-compu" src="assets/decos/mariposas.gif" alt="" width="190" height="144">
+        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/mariposas-quieto.webp"><img src="assets/decos/mariposas.gif" alt="" width="190" height="144" loading="lazy" decoding="async"></picture>
         <section class="caja" aria-label="Contador de visitas">
           <h2 class="caja-titulo">visitas</h2>
           <div class="visitas" id="visitas" aria-live="off"></div>
         </section>
-        <img class="deco-compu" src="assets/decos/welcome.gif" alt="" width="190" height="95">
+        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/welcome-quieto.webp"><img src="assets/decos/welcome.gif" alt="" width="190" height="95" loading="lazy" decoding="async"></picture>
       </aside>
     </div>
   </div>

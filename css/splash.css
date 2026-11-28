@@ -42,7 +42,7 @@
 .splash-on .titulo { clip-path: inset(0 100% 0 0); }
 .splash-on .mona { animation: pop .6s steps(6) both, guino 1.2s step-end 1; } /* el guiño cae en ~1,1 s */
 .splash-on.open .mona { animation: guino-titulo 1.4s step-end 1; } /* guiña otra vez mientras aparece el título (~1,2 s después de abrir) */
-.splash-on.open .splash { opacity: 0; pointer-events: none; }
+.splash-on.open .splash { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }   /* queda sin pintar, no solo transparente */
 .splash-on.open .titulo { clip-path: inset(0); transition: clip-path .9s steps(16) 1s; }
 
 /* Versión calma (reducir animaciones): sin el salto de entrada; el guiño, el viaje al header, el título y la ropa que sale volando se mantienen (pedido de la dueña) */

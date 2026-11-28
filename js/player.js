@@ -6,7 +6,10 @@ let i = 0;
 
 const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
 const fill = (el) => el.style.setProperty('--p', `${(el.value / el.max) * 100}%`);
-const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ i, t: audio.currentTime, v: audio.volume, m: audio.muted, on: !audio.paused })); } catch {} };
+let ultimoGuardado = 0;
+const save = (ya) => {
+  const t = performance.now(); if (!ya && t - ultimoGuardado < 2000) return; ultimoGuardado = t;
+  try { sessionStorage.setItem(KEY, JSON.stringify({ i, t: audio.currentTime, v: audio.volume, m: audio.muted, on: !audio.paused })); } catch {} };
 
 function load(n, autoplay, at = 0) {
   i = (n + SONGS.length) % SONGS.length;
@@ -36,13 +39,15 @@ if (!SONGS.length) {
   next.addEventListener('click', () => load(i + 1, !audio.paused));
   prev.addEventListener('click', () => (audio.currentTime > 3 ? (audio.currentTime = 0) : load(i - 1, !audio.paused)));
   seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration; fill(seek); });
-  vol.addEventListener('input', () => { audio.volume = vol.value; audio.muted = false; mute.setAttribute('aria-pressed', 'false'); fill(vol); save(); });
-  mute.addEventListener('click', () => { audio.muted = !audio.muted; mute.setAttribute('aria-pressed', audio.muted); save(); });
+  vol.addEventListener('input', () => { audio.volume = vol.value; audio.muted = false; mute.setAttribute('aria-pressed', 'false'); fill(vol); save(true); });
+  mute.addEventListener('click', () => { audio.muted = !audio.muted; mute.setAttribute('aria-pressed', audio.muted); save(true); });
 
   audio.addEventListener('play', () => { play.setAttribute('aria-pressed', 'true'); caja.classList.add('activo'); });
   audio.addEventListener('pause', () => { play.setAttribute('aria-pressed', 'false'); caja.classList.remove('activo'); });
   audio.addEventListener('ended', () => load(i + 1, true));
   audio.addEventListener('loadedmetadata', tick);
-  audio.addEventListener('timeupdate', () => { tick(); save(); });
+  audio.addEventListener('timeupdate', () => { tick(); save(); });   // save() solo escribe cada 2 s
+  audio.addEventListener('pause', () => save(true));
+  addEventListener('pagehide', () => save(true));
   audio.addEventListener('error', () => { $('#cancion').textContent = 'No se pudo cargar la canción'; });
 }

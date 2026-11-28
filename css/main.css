@@ -1,3 +1,4 @@
+@font-face { font-family: "Nunito"; src: url("../assets/fonts/Nunito-latin.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
 @font-face { font-family: "Pixelify Sans"; src: url("../assets/fonts/PixelifySans-400.woff") format("woff"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Pixelify Sans"; src: url("../assets/fonts/PixelifySans-700.woff") format("woff"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Grape Soda"; src: url("../assets/fonts/GrapeSoda.ttf") format("truetype"); font-display: swap; }
@@ -62,7 +63,7 @@ a { color: var(--color-acento); }
   border-radius: 11px; background: var(--color-acento); color: #fff; font-size: .85rem; font-weight: 800; line-height: 22px; text-align: center; }
 .menu-celu { /* aquí va el menú del celular (lo coloca la dueña de la página) */ }
 .tira { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 3px; margin-top: 5px; }
-.tira img { display: block; image-rendering: pixelated; transition: translate .2s var(--ease); } .tira img:hover { translate: 0 -2px; }
+.tira picture { display: block; } .tira img { display: block; image-rendering: pixelated; transition: translate .2s var(--ease); } .tira img:hover { translate: 0 -2px; }
 .marquee { overflow: hidden; white-space: nowrap; padding: 2px 0; font-size: .9rem; background: var(--color-caja); }
 .marquee span { display: inline-block; padding-left: 100%; animation: marquee 24s linear infinite; }
 .marquee.al-reves span { animation-direction: reverse; animation-duration: 30s; }
@@ -168,6 +169,18 @@ a { color: var(--color-acento); }
 .dressup[data-scene="6"] { --escena: #ffdaed url("../assets/fondos/corazoncitos.gif"); }
 .dressup[data-scene="7"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa.gif"); }
 .dressup[data-scene="8"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo.gif"); }
+/* En el celu y con «reducir movimiento» los fondos van quietos (primer cuadro del gif): un gif que se repite sobre un área grande se repinta entero en cada cuadro */
+@media (max-width: 999px), (prefers-reduced-motion: reduce) {
+  .banner { background-image: url("../assets/fondo-header-quieto.webp"); }
+  .dressup[data-scene="0"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa-quieto.webp"); }
+  .dressup[data-scene="1"] { --escena: #9e85ac url("../assets/fondos/brillos-lila-quieto.webp"); }
+  .dressup[data-scene="2"] { --escena: #d7b058 url("../assets/fondos/dorado-quieto.webp"); }
+  .dressup[data-scene="3"] { --escena: #fae1fb url("../assets/fondos/corazones-lila-quieto.webp"); }
+  .dressup[data-scene="4"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa-quieto.webp"); }
+  .dressup[data-scene="5"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro-quieto.webp"); }
+  .dressup[data-scene="7"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa-quieto.webp"); }
+  .dressup[data-scene="8"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo-quieto.webp"); }
+}
 .closet { display: grid; gap: 8px; }
 .closet h2, .mimi-mode h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 
@@ -190,7 +203,7 @@ a { color: var(--color-acento); }
 .paso, .scene-btns button { --lip: 6px; border: 0; border-radius: 0; background: var(--fill); color: var(--tinta); cursor: pointer; margin-bottom: 3px;
   box-shadow: inset 3px 3px 0 rgba(255, 255, 255, .75), inset -3px -3px 0 var(--sombra),
     0 -3px 0 0 var(--borde), -3px 0 0 0 var(--borde), 3px 0 0 0 var(--borde), 0 var(--lip) 0 0 var(--borde);
-  transition: translate .08s, filter .12s; -webkit-tap-highlight-color: transparent; }
+  transition: translate .08s; -webkit-tap-highlight-color: transparent; }
 .paso, .scene-btns button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; }
 .paso svg, .scene-btns svg { width: 21px; height: 21px; transition: translate .15s steps(2); }   /* 7 casillas × 3 px: el píxel queda entero */
 .paso[data-paso="-1"] svg { transform: scaleX(-1); }
@@ -279,18 +292,19 @@ a { color: var(--color-acento); }
   .cols { grid-template-columns: 204px minmax(0, 1fr) 204px; }   /* la del medio usa lo que queda: las columnas terminan justo donde el header */
   .col-izq { display: grid; }
   .dressup-seccion { display: block; }
-  .deco-compu { display: block; max-width: 100%; height: auto; margin: 4px auto; }   /* gifs sueltos entre las cajas de las columnas (solo compu) */
+  .deco-compu { display: block; max-width: 100%; margin: 4px auto; } .deco-compu img { display: block; max-width: 100%; height: auto; margin: 0 auto; }   /* gifs sueltos entre las cajas de las columnas (solo compu) */
 }
 /* ---------- Celular: una columna (cabecera, productos, reproductor) ---------- */
-@keyframes floatIn { from { opacity: 0; transform: translateY(90px) scale(.96); filter: blur(8px); } 55% { opacity: 1; } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes floatIn { from { opacity: 0; transform: translateY(90px) scale(.96); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
 @media (max-width: 999px) {
   .banner { grid-template-columns: 1fr; justify-items: center; min-height: 0; }
   .banner .logo { --s: 2; grid-column: 1; }
   .caen, .col-centro > .marquee { display: none; }
   /* blinkies en celu: solo el 2º, 3º y 4º, en una sola fila que se achica para entrar */
   .tira { flex-wrap: nowrap; }
-  .tira img:nth-child(1), .tira img:nth-child(n+5) { display: none; }
-  .tira img { flex: 1 1 0; min-width: 0; max-width: 150px; height: auto; image-rendering: auto; }
+  .tira picture:nth-child(1), .tira picture:nth-child(n+5) { display: none; }
+  .tira picture { flex: 1 1 0; min-width: 0; max-width: 150px; }
+  .tira img { width: 100%; height: auto; image-rendering: auto; }
 
   /* orden: cabecera, reproductor, botón de productos, juego (o productos), lo demás */
   .cols { display: flex; flex-direction: column; align-items: stretch; }
@@ -300,7 +314,7 @@ a { color: var(--color-acento); }
     font-family: var(--titulo); font-size: 1.4rem; cursor: pointer; }
   .dressup-seccion, #productos { order: 3; }
   .col-der > :not(.caja-musica) { order: 5; }
-  .deco-celu { display: block; order: 8; margin: 6px auto 0; width: 140px; height: auto; }
+  .deco-celu { display: block; order: 8; margin: 6px auto 0; width: 140px; } .deco-celu img { display: block; width: 140px; height: auto; }
   .contacto { display: block; order: 9; }
   .pie { order: 10; }
 
@@ -322,6 +336,7 @@ a { color: var(--color-acento); }
   .tarjeta { width: 100%; margin-top: calc(var(--dy) * .5); padding: 0; background: none; border: 0; animation: floatIn 2.8s var(--ease) var(--delay) backwards; }
   .tarjeta:hover { translate: none; }
   .tarjeta .float { animation: float var(--fd) ease-in-out var(--fdl) infinite alternate; }
+  .tarjeta:nth-child(n+7) .float { animation: none; }   /* solo flotan las primeras 6: cada una que flota es una capa más de la GPU */
   .tarjeta .tilt { transform: rotate(var(--r)); }
   .tarjeta .pic { background: none; }
   .tarjeta .pic.empty { width: 78%; margin: auto; border-radius: 28px; background: rgba(255, 255, 255, .55); }
@@ -364,7 +379,7 @@ a { color: var(--color-acento); }
 .chispa.mini-estrella { left: var(--x); top: var(--y); width: 8px; height: 8px; margin: -4px 0 0 -4px; clip-path: none; animation-duration: .55s; animation-timing-function: steps(6); }   /* confeti de bloques */
 .chispa.mini-estrella:nth-child(5n+1) { background: #3ea6e0; } .chispa.mini-estrella:nth-child(5n+2) { background: #e2519f; } .chispa.mini-estrella:nth-child(5n+3) { background: #f0b72f; } .chispa.mini-estrella:nth-child(5n+4) { background: #9b6fe0; } .chispa.mini-estrella:nth-child(5n) { background: #3ec97c; }
 .doll img.saliendo { animation: sale .4s ease-out forwards; }
-@keyframes sale { to { opacity: 0; filter: blur(2px); } }
+@keyframes sale { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .chip-f { transition: none; }

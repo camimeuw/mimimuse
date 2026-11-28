@@ -16,6 +16,9 @@ if (root.classList.contains('splash-on')) {
     logo.style.transform = '';
     root.classList.add('open');
   };
-  setTimeout(open, 1400);   // justo después del guiño (~1,2 s)
+  // Se abre después del guiño (1,4 s) y cuando la página terminó de cargar, para que el viaje de la mona no compita con la descarga; tope de 4,5 s por si la red es muy lenta
+  const cargada = new Promise((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', ok, { once: true })));
+  const despuesDelGuino = new Promise((ok) => setTimeout(ok, 1400));
+  Promise.race([Promise.all([cargada, despuesDelGuino]), new Promise((ok) => setTimeout(ok, 4500))]).then(open);
   document.querySelector('.splash').addEventListener('click', open); // tocar para saltar
 }

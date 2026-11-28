@@ -39,11 +39,14 @@ const capas = {}, textos = {}, filas = {};
 
 // Precarga: cambiar de prenda no deja la capa en blanco mientras baja el PNG
 const cache = {};
-PARTES.forEach((k) => ROPA[k].forEach((it) => { cache[it.src] ??= Object.assign(new Image(), { src: it.src }); }));
+const precargar = (src) => (cache[src] ??= Object.assign(new Image(), { src, decoding: 'async' }));
+// Al abrir solo se baja lo que se ve (la prenda elegida de cada parte); el resto se precarga cuando la página ya cargó y el navegador está libre
+const precargarTodo = () => { if (navigator.connection && navigator.connection.saveData) return; PARTES.forEach((k) => ROPA[k].forEach((it) => precargar(it.src))); };
+addEventListener('load', () => (window.requestIdleCallback ? requestIdleCallback(precargarTodo, { timeout: 4000 }) : setTimeout(precargarTodo, 2500)), { once: true });
 
 const capa = (src, alt) => {
   const i = new Image();
-  i.src = src; i.alt = alt; i.draggable = false;
+  i.src = src; i.alt = alt; i.draggable = false; i.decoding = 'async';
   doll.appendChild(i);
   return i;
 };
@@ -59,6 +62,7 @@ dressup.querySelectorAll('.fila').forEach((f) => {
 function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nombre y lo pisaba
   PARTES.forEach((k) => {
     const item = ROPA[k][elegida[k]];
+    precargar(item.src);
     capas[k].src = item.src;
     capas[k].alt = item.nombre;
     textos[k].textContent = `${item.nombre} ${elegida[k] + 1}/${ROPA[k].length}`;
@@ -85,7 +89,7 @@ const ZONAS = { arriba: [0.2, 0.5], abajo: [0.44, 0.92], zapatos: [0.85, 1] };  
 
 // ¿La prenda `k` tiene algo dibujado justo bajo el puntero? Se mira la transparencia del PNG.
 function toca(k, e) {
-  const r = doll.getBoundingClientRect(), img = cache[ROPA[k][elegida[k]].src];
+  const r = doll.getBoundingClientRect(), img = precargar(ROPA[k][elegida[k]].src);
   const fx = (e.clientX - r.left - off[k].x) / r.width, fy = (e.clientY - r.top - off[k].y) / r.height;
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return false;
   try {
@@ -98,7 +102,7 @@ function toca(k, e) {
 }
 const prendaEn = (e) => [...PARTES].reverse().find((k) => toca(k, e));   // la de más arriba gana
 
-let drag = null;
+let drag = null, miraCursor = false;
 photo.addEventListener('pointerdown', (e) => {
   const k = prendaEn(e);
   if (!k) return;                 // tocar la modelo no hace nada
@@ -107,7 +111,12 @@ photo.addEventListener('pointerdown', (e) => {
   photo.style.cursor = 'grabbing';
 });
 photo.addEventListener('pointermove', (e) => {
-  if (!drag) { photo.style.cursor = prendaEn(e) ? 'grab' : 'default'; return; }
+  if (!drag) {
+    if (e.pointerType !== 'mouse' || miraCursor) return;   // con el dedo no hay "pasar por encima"
+    miraCursor = true; const q = { clientX: e.clientX, clientY: e.clientY };
+    requestAnimationFrame(() => { miraCursor = false; photo.style.cursor = prendaEn(q) ? 'grab' : 'default'; });
+    return;
+  }
   const lim = { x: photo.clientWidth, y: photo.clientHeight };
   mover(drag.k,
     Math.max(-lim.x, Math.min(lim.x, drag.ox + e.clientX - drag.sx)),

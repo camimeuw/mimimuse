@@ -3,3 +3,7 @@
 /admin/*
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
+
+# Imágenes, fuentes y música: el navegador las recuerda 1 día (antes preguntaba por cada archivo en cada visita)
+/assets/*
+  Cache-Control: public, max-age=86400

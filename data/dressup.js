@@ -9,7 +9,7 @@
 // Mientras tanto se ven placeholders (formas de color) del mismo tamaño.
 // Cada parte (arriba, abajo, zapatos) tiene 3 prendas. La modelo queda fija; las prendas se arrastran.
 // ============================================================
-const MODELO = "assets/dressup/modelo.png";
+const MODELO = "assets/dressup/modelo.webp";
 
 const ROPA = (() => {
   const W = 730, H = 1790, TRAZO = 'stroke="#411d4b" stroke-width="5" stroke-linejoin="round"';
@@ -22,8 +22,8 @@ const ROPA = (() => {
 
   return {
     arriba: [   // remeras de demostración (PNG de 730x1790 con la prenda ya ajustada a la modelo)
-      { nombre: "remera pentagrama", src: "assets/dressup/arriba-pentagrama.png" },
-      { nombre: "remera gatitos", src: "assets/dressup/arriba-gatitos.png" },
+      { nombre: "remera pentagrama", src: "assets/dressup/arriba-pentagrama.webp" },
+      { nombre: "remera gatitos", src: "assets/dressup/arriba-gatitos.webp" },
       { nombre: "top violeta", src: svg(simetrico(forma(
         "M365 440 Q335 440 322 385 L322 362 L285 366 L268 450 L225 490 L212 700 L365 700 Z", UVA,
         `<circle cx="300" cy="620" r="12" fill="${BLANCO}"/><circle cx="260" cy="560" r="9" fill="${BLANCO}"/><circle cx="320" cy="520" r="8" fill="${BLANCO}"/>`))) },
@@ -32,14 +32,14 @@ const ROPA = (() => {
         `<path d="M215 700 H365 M215 740 H365" stroke="${UVA}" stroke-width="10"/><path d="M130 520 L190 540 M120 590 L180 610" stroke="${UVA}" stroke-width="10"/>`))) },
     ],
     abajo: [   // prendas de demostración (PNG de 730x1790 con la prenda ya ubicada sobre la modelo)
-      { nombre: "short rosa", src: "assets/dressup/abajo-short-rosa.png" },
-      { nombre: "short lunares", src: "assets/dressup/abajo-short-lunares.png" },
-      { nombre: "pollera negra", src: "assets/dressup/abajo-pollera-negra.png" },
+      { nombre: "short rosa", src: "assets/dressup/abajo-short-rosa.webp" },
+      { nombre: "short lunares", src: "assets/dressup/abajo-short-lunares.webp" },
+      { nombre: "pollera negra", src: "assets/dressup/abajo-pollera-negra.webp" },
     ],
     zapatos: [   // zapatos de demostración (PNG de 730x1790 con cada zapato sobre su pie)
-      { nombre: "zapatos moño", src: "assets/dressup/zapatos-mona.png" },
-      { nombre: "zapatillas negras", src: "assets/dressup/zapatillas-negras.png" },
-      { nombre: "botas negras", src: "assets/dressup/botas-negras.png" },
+      { nombre: "zapatos moño", src: "assets/dressup/zapatos-mona.webp" },
+      { nombre: "zapatillas negras", src: "assets/dressup/zapatillas-negras.webp" },
+      { nombre: "botas negras", src: "assets/dressup/botas-negras.webp" },
     ],
   };
 })();

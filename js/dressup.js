@@ -40,9 +40,9 @@ const capas = {}, textos = {}, filas = {};
 // Precarga: cambiar de prenda no deja la capa en blanco mientras baja el PNG
 const cache = {};
 const precargar = (src) => (cache[src] ??= Object.assign(new Image(), { src, decoding: 'async' }));
-// Al abrir solo se baja lo que se ve (la prenda elegida de cada parte); el resto se precarga cuando la página ya cargó y el navegador está libre
+// Al abrir solo se baja lo que se ve (la prenda elegida de cada parte); el resto se precarga cuando termina la intro y el navegador está libre
 const precargarTodo = () => { if (navigator.connection && navigator.connection.saveData) return; PARTES.forEach((k) => ROPA[k].forEach((it) => precargar(it.src))); };
-addEventListener('load', () => (window.requestIdleCallback ? requestIdleCallback(precargarTodo, { timeout: 4000 }) : setTimeout(precargarTodo, 2500)), { once: true });
+despuesDeLaIntro(() => (window.requestIdleCallback ? requestIdleCallback(precargarTodo, { timeout: 4000 }) : setTimeout(precargarTodo, 1500)));
 
 const capa = (src, alt) => {
   const i = new Image();

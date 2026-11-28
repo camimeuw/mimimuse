@@ -34,7 +34,7 @@
 .splash-on .splash {
   display: block; position: fixed; inset: 0; z-index: 10;
   background: #ffdfef url("../assets/fondo-corazoncito.gif");   /* el mismo fondo que la página */
-  transition: opacity 1.2s ease;
+  transition: opacity 1.2s ease; will-change: opacity;   /* capa preparada de antemano: el fundido lo hace solo la GPU */
 }
 .splash-on:not(.open) body { overflow: hidden; }
 
@@ -64,3 +64,7 @@
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) { .mona { animation: none; } }
+
+/* Mientras la intro tapa la página, lo que está detrás espera quieto (y arranca cuando se abre) */
+.splash-on:not(.open) .caen svg, .splash-on:not(.open) .marquee span { animation-play-state: paused; }
+.splash-on .logo { will-change: transform; }

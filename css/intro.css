@@ -1,34 +1,51 @@
-/* Bienvenida: mismo fondo que la portada (celu / compu); la chica aparece grande, de cerca (hasta las rodillas), guiña y se funde con el inicio */
+/* Bienvenida: mismo fondo que la portada; la chica aparece de cerca, guiña, el título viaja a su lugar en el inicio y todo se funde */
 .intro { display: none; }
 html.con-intro { overflow: hidden; }
-html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer;
-  background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
-@media (min-width: 1000px) { html.con-intro .intro { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
+html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; }
+.intro-fondo { position: absolute; inset: 0; background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
+@media (min-width: 1000px) { .intro-fondo { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
 
 /* Mientras dura la intro, lo que hay detrás no se anima (así no compite con la intro) */
 html.con-intro .sitio *, html.con-intro .caen * { animation-play-state: paused !important; }
+/* Mientras el título de la intro viaja, el del inicio espera escondido en su lugar */
+html.morph .v-titulo img { visibility: hidden; }
 
-/* La chica queda quieta: solo sube al llegar y guiña una vez */
-.intro-guino { position: absolute; top: 7dvh; left: 50%; height: min(118dvh, 215vw); aspect-ratio: 760 / 1432; translate: -27% 0; opacity: 0; }
-/* Todo arranca recién cuando la página y las dos imágenes de la chica están listas (así nada se traba ni se pierde el guiño) */
-.intro.lista .intro-guino { opacity: 1; animation: int-sube 1.2s cubic-bezier(.25, .8, .3, 1) both; }
+/* Todo arranca recién cuando la página y las imágenes están listas (así nada se traba ni se pierde el guiño) */
+.intro-guino, .intro-titulo, .intro-saltar { opacity: 0; }
+
+/* La chica: entra desde la derecha, de cerca (hasta las rodillas), y queda quieta */
+.intro-guino { position: absolute; top: 7dvh; left: 50%; height: min(118dvh, 215vw); aspect-ratio: 760 / 1432; translate: -27% 0; }
 @media (min-width: 1000px) { .intro-guino { top: -4dvh; left: auto; right: -1vw; translate: none; height: 164dvh; } }
+.intro.lista .intro-guino { opacity: 1; animation: int-entra 1.3s cubic-bezier(.2, .7, .2, 1) both; }
 .intro-quieta { position: relative; width: 100%; height: 100%; }
 /* El guiño es solo el parche del ojo cerrado encima de la imagen abierta (pesa poquito y no hay dos capas gigantes) */
 .intro-quieta img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
 .intro-quieta .abierta { inset: 0; width: 100%; height: 100%; }
 .intro-quieta .cerrada { left: 44.511%; top: 17.543%; width: 14.558%; height: 5.7%; opacity: 0; }
-.intro.lista .intro-quieta .cerrada { animation: int-guino 3.2s 1 both; }
-@keyframes int-sube { from { opacity: 0; transform: translateY(6dvh); } }
-@keyframes int-guino { 0%, 42% { opacity: 0; } 46%, 64% { opacity: 1; } 68%, 100% { opacity: 0; } }
+.intro.lista .intro-quieta .cerrada { animation: int-guino 3.4s 1 both; }
 
-/* Al terminar: la chica se desvanece despacito mientras el inicio aparece (el fondo es el mismo, así que no hay corte) */
-.intro.sale { animation: int-fuera 1.1s ease-in-out .1s both; pointer-events: none; }
-.intro.sale .intro-guino { animation: int-adios 1.1s ease-in-out both; }
+/* El título: aparece después de la chica y, al entrar, viaja hasta donde está en el inicio */
+.intro-titulo { position: absolute; left: 50%; bottom: 9dvh; width: min(80vw, 340px); height: auto; margin-left: calc(min(80vw, 340px) / -2); transform-origin: 0 0; pointer-events: none; }
+@media (min-width: 1000px) { .intro-titulo { left: 7vw; bottom: 13dvh; width: min(35vw, 560px); margin-left: 0; } }
+.intro.lista .intro-titulo { opacity: 1; animation: int-titulo 1s cubic-bezier(.2, .7, .2, 1) .55s both; }
+.intro-saltar { position: absolute; left: 0; right: 0; bottom: max(14px, 2.4dvh); margin: 0; text-align: center; font: 800 .8rem / 1 var(--fuente); color: #8a2a6e; pointer-events: none; }
+.intro.lista .intro-saltar { animation: int-saltar .8s ease-out 1.6s both; }
+
+@keyframes int-entra { from { opacity: 0; transform: translateX(5vw); } }
+@keyframes int-titulo { from { opacity: 0; translate: 0 14px; } }
+@keyframes int-saltar { to { opacity: .75; } }
+@keyframes int-guino { 0%, 50% { opacity: 0; } 53%, 69% { opacity: 1; } 73%, 100% { opacity: 0; } }
+
+/* Al entrar: se funde el fondo (debajo ya está el inicio, con el mismo fondo), la chica se va y el título aterriza en su lugar */
+.intro.sale { pointer-events: none; }
+.intro.sale .intro-fondo { animation: int-fuera 1.1s ease-in-out .15s both; }
+.intro.sale .intro-guino { animation: int-adios .9s ease-in-out both; }
+.intro.sale .intro-saltar { animation: int-fuera .3s ease-out both; }
 @keyframes int-fuera { to { opacity: 0; } }
-@keyframes int-adios { to { opacity: 0; transform: scale(1.05); } }
+@keyframes int-adios { to { opacity: 0; transform: translateX(3vw) scale(1.03); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro.lista .intro-guino, .intro.sale .intro-guino { animation: none; }   /* el guiño se queda: es solo un cambio de ojo, sin movimiento */
-  .intro.sale { animation: int-fuera .25s linear both; }
+  .intro.lista .intro-guino, .intro.lista .intro-titulo, .intro.lista .intro-saltar { animation: none; opacity: 1; }   /* el guiño se queda: es solo un cambio de ojo, sin movimiento */
+  .intro.sale .intro-guino { animation: int-fuera .25s linear both; }
+  .intro.sale .intro-fondo { animation: int-fuera .25s linear both; }
 }

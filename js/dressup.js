@@ -25,7 +25,7 @@ function estrellitas(b) {
 function fundir(k) {
   if (calm.matches) return;
   const vieja = capas[k].cloneNode();
-  vieja.alt = ''; vieja.classList.add('saliendo');
+  vieja.alt = ''; vieja.classList.remove('aparece'); vieja.classList.add('saliendo');
   vieja.addEventListener('animationend', () => vieja.remove());
   capas[k].after(vieja);
 }
@@ -117,6 +117,7 @@ function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nom
     precargar(item.src);
     capaK.classList.toggle('prod', prod);
     if (prod) { const c = CAJAS[item.caja]; capaK.style.setProperty('--l', c.l + '%'); capaK.style.setProperty('--t', c.t + '%'); capaK.style.setProperty('--w', c.w + '%'); capaK.style.setProperty('--h', c.h + '%'); }
+    if (capaK.getAttribute('src') !== item.src && !calm.matches) restart(capaK, 'aparece');   // la prenda nueva aparece con un fundido
     capaK.src = item.src;
     capaK.alt = item.nombre;
     poner(k);

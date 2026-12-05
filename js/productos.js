@@ -129,7 +129,7 @@ function abrir(p) {
   $p('#pp-minis').querySelectorAll('img[data-foto]').forEach((img) => DB.pintarFoto(img, img.dataset.foto));
   $p('#pp-minis').onclick = (e) => { const b = e.target.closest('button'); if (b) foto([...$p('#pp-minis').children].indexOf(b)); };
   foto(0);
-  $p('#pp-ruta').textContent = [p.cat, p.sub].filter(Boolean).join(' › ');
+  $p('#pp-ruta').textContent = ['mimimuse', p.cat, p.sub].filter(Boolean).join(' › ').toLowerCase();
   $p('#pp-nombre').textContent = p.nombre;
   $p('#pp-precio').innerHTML = precioHtml(p) + (enOferta(p) ? ` <span class="sale-txt">-${descuento(p)}%</span>` : '');
   $p('#pp-agotado').hidden = !p.agotado;
@@ -151,8 +151,15 @@ function abrir(p) {
   popup.scrollTop = 0;
 }
 catalog.addEventListener('click', (e) => { const b = e.target.closest('.abrir'); if (b) abrir(vista[+b.dataset.i]); });
-$p('#pp-cerrar').addEventListener('click', () => popup.close());
-popup.addEventListener('click', (e) => { if (e.target === popup) popup.close(); });
+function cerrarPopup() {                       // se cierra con un fundido (sin animación si la persona pidió "reducir movimiento")
+  if (!popup.open || popup.classList.contains('cerrando')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return popup.close();
+  popup.classList.add('cerrando');
+  popup.addEventListener('animationend', () => { popup.classList.remove('cerrando'); popup.close(); }, { once: true });
+}
+$p('#pp-cerrar').addEventListener('click', cerrarPopup);
+popup.addEventListener('click', (e) => { if (e.target === popup) cerrarPopup(); });
+popup.addEventListener('cancel', (e) => { e.preventDefault(); cerrarPopup(); });
 
 // ---------- Carga ----------
 const deApi = (items) => items.map((p) => {

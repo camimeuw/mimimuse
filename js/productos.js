@@ -129,7 +129,7 @@ function abrir(p) {
   $p('#pp-minis').querySelectorAll('img[data-foto]').forEach((img) => DB.pintarFoto(img, img.dataset.foto));
   $p('#pp-minis').onclick = (e) => { const b = e.target.closest('button'); if (b) foto([...$p('#pp-minis').children].indexOf(b)); };
   foto(0);
-  $p('#pp-ruta').textContent = [p.cat, p.sub].filter(Boolean).join(' › ');
+  $p('#pp-ruta').textContent = ['mimimuse', p.cat, p.sub].filter(Boolean).join(' › ').toLowerCase();
   $p('#pp-nombre').textContent = p.nombre;
   $p('#pp-precio').innerHTML = precioHtml(p) + (enOferta(p) ? ` <span class="sale-txt">-${descuento(p)}%</span>` : '');
   $p('#pp-agotado').hidden = !p.agotado;

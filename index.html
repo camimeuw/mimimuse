@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/portada/banner-fondo.webp" as="image">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/popup.css">
   <link rel="stylesheet" href="css/intro.css">
   <script>if(!/[?&]sinintro\b/.test(location.search))document.documentElement.classList.add("con-intro")</script>
 </head>
@@ -155,19 +156,22 @@
   </div>
 
   <dialog id="popup" aria-labelledby="pp-nombre">
+    <div class="pp-barra">
+      <img class="pp-gato" src="assets/portada/gato.webp" alt="" width="174" height="57">
+      <span class="pp-url" id="pp-ruta" aria-hidden="true"></span>
+      <button type="button" class="pp-x" id="pp-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></button>
+    </div>
     <div class="pp">
-      <button type="button" class="pp-x" id="pp-cerrar" aria-label="Cerrar">×</button>
       <div class="pp-galeria"><div class="pp-foto" id="pp-foto"></div><div class="pp-minis" id="pp-minis"></div></div>
       <div class="pp-info">
-        <p class="pp-ruta" id="pp-ruta"></p>
-        <h2 id="pp-nombre"></h2>
+        <h2 id="pp-nombre" tabindex="-1" autofocus></h2>
         <p class="pp-precio" id="pp-precio"></p>
         <p class="pp-agotado" id="pp-agotado" hidden>Agotado</p>
         <p class="pp-desc" id="pp-desc"></p>
-        <h3>Talles</h3><ul id="pp-talles" class="pp-fichas"></ul>
-        <h3>Colores</h3><ul id="pp-colores" class="pp-fichas"></ul>
+        <h3>talles</h3><ul id="pp-talles" class="pp-fichas"></ul>
+        <h3>colores</h3><ul id="pp-colores" class="pp-fichas"></ul>
         <p id="pp-msg" class="pp-msg" role="status"></p>
-        <button type="button" id="pp-agregar" class="pp-agregar">Agregar al carrito</button>
+        <div class="pp-cinta"><button type="button" id="pp-agregar" class="pp-agregar">Agregar al carrito</button></div>
       </div>
     </div>
   </dialog>

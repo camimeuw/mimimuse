@@ -50,6 +50,7 @@ function mensaje(html) { catalog.innerHTML = `<li class="vacio">${html}</li>`; m
 
 // ---------- Filtros ----------
 const filtros = document.querySelector('#filtros'), chipsCat = document.querySelector('#chips-cat'), chipsSub = document.querySelector('#chips-sub'), buscar = document.querySelector('#buscar-tienda');
+const lupa = document.querySelector('#lupa'), buscaCaja = document.querySelector('#busca-caja');
 const unicos = (lista) => [...new Set(lista.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
 function chip(texto, activo, fn) {
   const b = document.createElement('button');
@@ -68,6 +69,16 @@ function pintarFiltros() {
   chipsSub.hidden = !subs.length;
   chipsSub.replaceChildren(...subs.map((s) => chip(s, f.sub === s, () => cambiar({ sub: f.sub === s ? '' : s }))));
 }
+// La barra de búsqueda se despliega desde la lupa; al cerrarla se borra la búsqueda
+function busca(abrir) {
+  lupa.setAttribute('aria-expanded', abrir);
+  buscaCaja.classList.toggle('abierta', abrir);
+  buscaCaja.firstElementChild.inert = !abrir;
+  if (abrir) setTimeout(() => buscar.focus({ preventScroll: true }), 120);
+  else if (buscar.value) { buscar.value = ''; f.q = ''; aplicar(); }
+}
+lupa.addEventListener('click', () => busca(lupa.getAttribute('aria-expanded') !== 'true'));
+buscar.addEventListener('keydown', (e) => { if (e.key === 'Escape') { busca(false); lupa.focus(); } });
 let espera;
 buscar.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { f.q = buscar.value.trim(); aplicar(); }, 150); });
 
@@ -77,7 +88,7 @@ function aplicar() {
   if (vista.length) render();
   else if (todos.length) {
     mensaje('No hay productos con ese filtro. <button type="button" class="ver-mas" id="limpiar-f">Ver todos</button>');
-    document.querySelector('#limpiar-f').addEventListener('click', () => { Object.assign(f, { cat: '', sub: '', q: '', oferta: false }); buscar.value = ''; aplicar(); });
+    document.querySelector('#limpiar-f').addEventListener('click', () => { Object.assign(f, { cat: '', sub: '', q: '', oferta: false }); buscar.value = ''; busca(false); aplicar(); });
   } else mensaje('Pronto vas a ver los productos acá.');
 }
 let cargado = false;
@@ -177,8 +188,13 @@ cargar();
 // Celular: el botón de arriba del juego abre los productos (flotando) y vuelve al dress up
 const btn = document.querySelector('#btn-productos');
 btn.addEventListener('click', () => {
-  const abierto = document.body.classList.toggle('ver-productos');
-  btn.textContent = abierto ? '← volver al dress up' : 'ver todos los productos →';
-  btn.setAttribute('aria-expanded', abierto);
-  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });   // siempre arriba de todo
+  const cambiar = () => {
+    const abierto = document.body.classList.toggle('ver-productos');
+    btn.textContent = abierto ? '← volver al dress up' : 'ver todos los productos →';
+    btn.setAttribute('aria-expanded', abierto);
+    window.scrollTo(0, 0);                          // siempre arriba de todo
+  };
+  // Con View Transitions la pantalla se funde sola; sin ellas el cambio es directo
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(cambiar);
+  else cambiar();
 });

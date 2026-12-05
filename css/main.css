@@ -51,7 +51,21 @@ a { color: var(--color-acento); }
 /* ---------- Productos ---------- */
 /* Filtros de la tienda */
 .filtros { display: grid; gap: 6px; margin-bottom: 8px; }
-.filtros input { width: 100%; min-height: 44px; padding: 6px 12px; font: inherit; font-weight: 600; color: var(--color-texto); background: var(--color-caja); border: 2px solid var(--color-borde); border-radius: 22px; }
+.fila-cats { display: flex; align-items: flex-start; gap: 8px; }
+.fila-cats .chips-f { flex: 1; min-width: 0; }
+/* Lupa: reemplaza al buscador; al tocarla se despliega la barra */
+.lupa { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: var(--color-acento); background: var(--color-caja); border: 2px solid var(--color-acento); border-radius: 50%; cursor: pointer;
+  transition: background .25s var(--ease), color .25s var(--ease), rotate .35s var(--ease), box-shadow .25s var(--ease); }
+.lupa svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lupa .lupa-vidrio { fill: rgb(255 255 255 / .7); } .lupa .lupa-mango { stroke-width: 3.2; } .lupa .lupa-brillo { stroke-width: 1.6; opacity: .7; } .lupa .lupa-cora { fill: currentColor; stroke: none; opacity: .85; }
+.lupa:hover { box-shadow: 0 0 0 3px rgb(255 159 207 / .45); }
+.lupa[aria-expanded="true"] { background: var(--color-acento); color: #fff; rotate: -14deg; }
+.lupa[aria-expanded="true"] .lupa-vidrio { fill: rgb(255 255 255 / .22); }
+.lupa:focus-visible { outline: 3px dashed var(--color-acento); outline-offset: 3px; }
+.busca-caja { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s var(--ease), opacity .3s var(--ease); }
+.busca-caja > div { overflow: hidden; min-height: 0; }
+.busca-caja.abierta { grid-template-rows: 1fr; opacity: 1; }
+.filtros input { width: 100%; min-height: 44px; margin-top: 2px; padding: 6px 14px; font: inherit; font-weight: 600; color: var(--color-texto); background: var(--color-caja); border: 2px solid var(--color-borde); border-radius: 22px; }
 .chips-f { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips-f[hidden] { display: none; }
 .chip-f { min-height: 40px; padding: 2px 14px; font-family: var(--titulo); font-size: 1.05rem; color: var(--color-acento); background: var(--color-caja); border: 2px solid var(--color-acento); border-radius: 20px; cursor: pointer; }
@@ -115,7 +129,7 @@ body.ver-productos #productos { display: block; }
 body.ver-productos .v-dress { display: none; }
 #productos > .caja-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 0; padding: 34px .5vw 16px; justify-items: center; align-items: start; }
-.tarjeta { width: 100%; margin-top: calc(var(--dy) * .5); padding: 0; background: none; border: 0; animation: floatIn 2.8s var(--ease) var(--delay) backwards; }
+.tarjeta { width: 100%; margin-top: calc(var(--dy) * .5); padding: 0; background: none; border: 0; animation: floatIn 1.3s var(--ease) var(--delay) backwards; }
 .tarjeta:hover { translate: none; }
 .tarjeta .float { animation: float var(--fd) ease-in-out var(--fdl) infinite alternate; }
 .tarjeta:nth-child(n+7) .float { animation: none; }   /* solo flotan las primeras 6: cada una que flota es una capa más de la GPU */
@@ -160,7 +174,7 @@ body.ver-productos .v-dress { display: none; }
 @keyframes sale { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .chip-f { transition: none; }
+  .chip-f, .lupa, .busca-caja { transition: none; }
   .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .dressup.flash::after, .room.flash::after { animation: none; }
 }
 

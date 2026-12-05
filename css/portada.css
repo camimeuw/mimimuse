@@ -192,6 +192,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* ---------- Vista de productos: solo la ropa (arriba queda la barra con el carrito y el botón para volver) ---------- */
 body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-fila, body.ver-productos .v-cinta { display: none; }
 
+/* Al abrir o cerrar los productos, la ventana se funde con un leve deslizamiento (si el navegador lo permite) */
+@keyframes vt-sale { to { opacity: 0; translate: 0 -10px; } }
+@keyframes vt-entra { from { opacity: 0; translate: 0 14px; } }
+::view-transition-old(root) { animation: .38s cubic-bezier(.22,.61,.36,1) both vt-sale; }
+::view-transition-new(root) { animation: .5s cubic-bezier(.22,.61,.36,1) .08s both vt-entra; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
+
 /* ---------- Debajo de la ventana: el mail y el crédito ---------- */
 .v-pie { margin-top: 16px; text-align: center; }
 .pie-mail { margin: 0 0 8px; font-size: .95rem; }

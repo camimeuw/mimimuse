@@ -18,10 +18,10 @@
     setTimeout(() => { raiz.classList.remove('con-intro'); el.remove(); }, quieto ? 300 : 850);
   }
   el.addEventListener('click', entrar);
-  // Arranca cuando la página terminó de cargar y las dos imágenes de la chica están decodificadas (máximo 3 s de espera)
+  // Arranca cuando las imágenes de la chica están decodificadas y la página cargó (se espera un poco como máximo: 1,5 s después de las imágenes)
   const imagenes = Promise.all([...el.querySelectorAll('img')].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
   const cargada = document.readyState === 'complete' ? Promise.resolve() : new Promise((ok) => addEventListener('load', ok, { once: true }));
-  Promise.race([Promise.all([imagenes, cargada]), new Promise((ok) => setTimeout(ok, 3000))]).then(() => {
+  Promise.race([Promise.all([imagenes, cargada]), imagenes.then(() => new Promise((ok) => setTimeout(ok, 1500))), new Promise((ok) => setTimeout(ok, 4000))]).then(() => {
     if (entrando) return;
     el.classList.add('lista');                                   // sube y guiña
     reloj = setTimeout(entrar, quieto ? 2000 : 2000);            // y se va sola

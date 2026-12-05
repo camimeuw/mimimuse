@@ -78,6 +78,13 @@ a { color: var(--color-acento); }
 /* Popup del producto */
 #popup { width: min(780px, calc(100% - 16px)); max-height: calc(100% - 16px); padding: 0; overflow: auto; background: var(--color-caja); color: var(--color-texto); border: 3px ridge var(--color-borde); }
 #popup::backdrop { background: rgba(51, 16, 64, .55); }
+#popup[open] { animation: pp-abre .45s cubic-bezier(.22, .61, .36, 1) both; }
+#popup[open]::backdrop { animation: pp-fondo .4s ease-out both; }
+#popup.cerrando { animation: pp-cierra .28s cubic-bezier(.4, 0, 1, 1) both; }
+#popup.cerrando::backdrop { animation: pp-fondo .28s ease-in reverse both; }
+@keyframes pp-abre { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+@keyframes pp-cierra { to { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes pp-fondo { from { opacity: 0; } }
 .pp { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 16px; }
 .pp-x { position: absolute; top: 6px; right: 6px; z-index: 2; width: 44px; height: 44px; font-size: 1.6rem; line-height: 1; color: var(--color-acento); background: var(--color-caja); border: 2px solid var(--color-acento); border-radius: 50%; cursor: pointer; }
 .pp-foto { aspect-ratio: 3 / 4; display: grid; place-items: center; background: #fff; border: 2px solid var(--lila); }
@@ -171,12 +178,14 @@ body.ver-productos .v-dress { display: none; }
 .chispa.mini-estrella { left: var(--x); top: var(--y); width: 8px; height: 8px; margin: -4px 0 0 -4px; clip-path: none; animation-duration: .55s; animation-timing-function: steps(6); }   /* confeti de bloques */
 .chispa.mini-estrella:nth-child(5n+1) { background: #3ea6e0; } .chispa.mini-estrella:nth-child(5n+2) { background: #e2519f; } .chispa.mini-estrella:nth-child(5n+3) { background: #f0b72f; } .chispa.mini-estrella:nth-child(5n+4) { background: #9b6fe0; } .chispa.mini-estrella:nth-child(5n) { background: #3ec97c; }
 .doll img.saliendo { animation: sale .4s ease-out forwards; }
+.doll img.aparece { animation: aparece .45s ease-out both; }
+@keyframes aparece { from { opacity: 0; } }
 @keyframes sale { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .chip-f, .lupa, .busca-caja { transition: none; }
   #carrito[open], #carrito.cerrando, #carrito[open]::backdrop, #carrito .car-linea, .car-vacio-ico, .pp-agregar.rebota, .cart.salta svg, .cart-count.sube, .car-paso span.sube { animation: none; }
-  .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .dressup.flash::after, .room.flash::after { animation: none; }
+  .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .doll img.aparece, #popup[open], #popup[open]::backdrop, #popup.cerrando, .dressup.flash::after, .room.flash::after { animation: none; }
 }
 
 /* Elegir talle y color, y agregar al carrito */

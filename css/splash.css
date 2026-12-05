@@ -1,11 +1,16 @@
 
 /* Logo pixel: mona (sprite de 3 cuadros) + título, en píxeles nativos × --s (siempre entero) */
 .logo {
-  --s: 2;
-  position: relative; z-index: 20; transform-origin: 0 0;
-  width: calc(130px * var(--s)); height: calc(89px * var(--s)); margin: 8px auto 0;
-  font-size: 0; /* el <h1> no aporta alto de línea */
+  --s: 3;   /* 3 px por pixel del dibujo (2,5 en pantallas de alta densidad: también 5 px reales, sigue nítida) */
+  position: relative;
+  width: calc(130px * var(--s)); height: calc(89px * var(--s));
+  font-size: 0;
 }
+@media (min-resolution: 2dppx) { .logo { --s: 2.5; } }
+/* Capa de la mona y el título de la intro: centrada, sobre la ropa; se desvanece cuando se abre */
+.logo-intro { display: none; }
+.splash-on .logo-intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.splash-on .logo-intro .logo { margin-top: calc(-6.5px * var(--s)); }   /* el centro de la cabeza de la mona queda en el centro de la pantalla */
 .mona {
   position: absolute; left: calc(32px * var(--s)); top: 0; z-index: 1;
   width: calc(73px * var(--s)); height: calc(76px * var(--s));
@@ -34,20 +39,21 @@
 .splash-on .splash {
   display: block; position: fixed; inset: 0; z-index: 10;
   background: #ffdfef url("../assets/fondo-corazoncito.gif");   /* el mismo fondo que la página */
-  transition: opacity 1.2s ease; will-change: opacity;   /* capa preparada de antemano: el fundido lo hace solo la GPU */
+  will-change: opacity;   /* capa preparada de antemano: el fundido lo hace solo la GPU */
 }
 .splash-on:not(.open) body { overflow: hidden; }
 
 /* Solo la mona: el título aparece al abrir, de izquierda a derecha en saltos de pixel */
 .splash-on .titulo { clip-path: inset(0 100% 0 0); }
 .splash-on .mona { animation: pop .6s steps(6) both, guino 1.2s step-end 1; } /* el guiño cae en ~1,1 s */
-.splash-on.open .mona { animation: guino-titulo 1.4s step-end 1; } /* guiña otra vez mientras aparece el título (~1,2 s después de abrir) */
-.splash-on.open .splash { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }   /* queda sin pintar, no solo transparente */
-.splash-on.open .titulo { clip-path: inset(0); transition: clip-path .9s steps(16) 1s; }
+.splash-on.open .mona { animation: guino-titulo 1s step-end 1; }   /* guiña otra vez mientras aparece el título */
+.splash-on.open .splash { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 1s ease 1.5s, visibility 0s 2.5s; }   /* queda sin pintar, no solo transparente */
+.splash-on.open .logo-intro { opacity: 0; transition: opacity 1s ease 1.6s; }
+.splash-on.open .titulo { clip-path: inset(0); transition: clip-path .9s steps(16) .15s; }
 
-/* Versión calma (reducir animaciones): sin el salto de entrada; el guiño, el viaje al header, el título y la ropa que sale volando se mantienen (pedido de la dueña) */
+/* Versión calma (reducir animaciones): sin el salto de entrada; el guiño, el título y la ropa que sale volando se mantienen (pedido de la dueña) */
 .calma .mona { animation: guino 1.2s step-end 1; }
-.calma.open .mona { animation: guino-titulo 1.4s step-end 1; }
+.calma.open .mona { animation: guino-titulo 1s step-end 1; }
 
 /* Ropa de la intro: aparece de a una y, al abrir, sale disparada hacia su costado girando */
 .ropa-intro { display: none; }
@@ -66,5 +72,4 @@
 @media (prefers-reduced-motion: reduce) { .mona { animation: none; } }
 
 /* Mientras la intro tapa la página, lo que está detrás espera quieto (y arranca cuando se abre) */
-.splash-on:not(.open) .caen svg, .splash-on:not(.open) .marquee span { animation-play-state: paused; }
-.splash-on .logo { will-change: transform; }
+.splash-on:not(.open) .caen svg { animation-play-state: paused; }

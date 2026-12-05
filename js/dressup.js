@@ -3,7 +3,7 @@ const photo = dressup.querySelector('.photo');
 const room = dressup.querySelector('.room');
 const doll = dressup.querySelector('#doll');
 const anuncio = dressup.querySelector('#anuncio');
-const SCENES = 9;   // los fondos están en css/main.css (.dressup[data-scene="N"])
+const SCENES = 10;   // los fondos están en css/portada.css (.dressup[data-scene="N"]); 0 es el pastel con lunares
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Reinicia una animación de CSS aunque se repita seguido
@@ -35,7 +35,7 @@ const ORDEN = ['abajo', 'arriba', 'zapatos'];   // de atrás hacia adelante
 const PARTES = ORDEN.filter((k) => ROPA[k]?.length);  // una lista vacía no rompe nada: esa parte se apaga
 const elegida = { arriba: 0, abajo: 0, zapatos: 0 };
 const off = {};                                  // cuánto se arrastró cada prenda
-const capas = {}, textos = {}, filas = {};
+const capas = {}, textos = {}, minis = {};
 
 // Precarga: cambiar de prenda no deja la capa en blanco mientras baja el PNG
 const cache = {};
@@ -52,12 +52,16 @@ const capa = (src, alt) => {
 };
 capa(MODELO, 'Modelo');
 PARTES.forEach((k) => { capas[k] = capa(ROPA[k][0].src, ''); off[k] = { x: 0, y: 0 }; });
-dressup.querySelectorAll('.fila').forEach((f) => {
+dressup.querySelectorAll('.pieza-wrap').forEach((f) => {
   const k = f.dataset.parte;
   textos[k] = f.querySelector('.prenda');
-  filas[k] = f;
-  if (!PARTES.includes(k)) { textos[k].textContent = 'sin prendas'; f.querySelectorAll('.paso').forEach((b) => { b.disabled = true; }); }
+  minis[k] = f.querySelector('.mini-prenda');
+  if (!PARTES.includes(k)) { textos[k].textContent = 'sin prendas'; f.querySelector('.pieza').disabled = true; }
 });
+// Las flechas de abajo cambian la parte elegida en el closet (arriba, al empezar)
+let activa = PARTES.includes('arriba') ? 'arriba' : PARTES[0];
+const marcar = () => dressup.querySelectorAll('.pieza').forEach((b) => b.setAttribute('aria-pressed', b.dataset.parte === activa));
+marcar();
 
 function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nombre y lo pisaba
   PARTES.forEach((k) => {
@@ -66,6 +70,7 @@ function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nom
     capas[k].src = item.src;
     capas[k].alt = item.nombre;
     textos[k].textContent = `${item.nombre} ${elegida[k] + 1}/${ROPA[k].length}`;
+    if (minis[k]) minis[k].style.backgroundImage = `url("${item.src}")`;   // la miniatura del closet es la prenda puesta
   });
 }
 const mover = (k, x, y) => { off[k] = { x, y }; capas[k].style.translate = `${x}px ${y}px`; };
@@ -139,7 +144,8 @@ dressup.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (!calm.matches) { restart(b, 'boing'); estrellitas(b); }   // el botón rebota y suelta estrellitas
-  if (b.dataset.paso) cambiar(b.closest('.fila').dataset.parte, +b.dataset.paso);
+  if (b.dataset.paso) cambiar(activa, +b.dataset.paso);
+  else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }   // tocar una pieza del closet la elige y prueba la siguiente
   if (b.dataset.scene) {
     dressup.dataset.scene = (+dressup.dataset.scene + +b.dataset.scene + SCENES) % SCENES;
     if (!calm.matches) { restart(photo, 'flash'); restart(room, 'flash'); }

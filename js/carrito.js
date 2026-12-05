@@ -52,7 +52,7 @@
     const t = Pedido.totales(buenas, pct);
     $('#car-vacio').hidden = lineas.length > 0;
     $('#car-lineas').innerHTML = ls.map((l, i) => `
-      <li class="car-linea${l.ok ? '' : ' no'}">
+      <li class="car-linea${l.ok ? '' : ' no'}" style="--n:${i}">
         <div class="car-foto">${l.foto ? `<img alt="" data-foto="${esc(l.foto)}">` : ''}</div>
         <div class="car-dato">
           <p class="car-nombre">${esc(l.nombre)}</p>
@@ -60,7 +60,7 @@
           ${l.ok ? `<p class="car-precio">${Pedido.soles(l.precio)}</p>` : '<p class="car-aviso">Ya no está disponible</p>'}
         </div>
         <div class="car-cant">
-          ${l.ok ? `<button type="button" data-i="${i}" data-d="-1" aria-label="Uno menos de ${esc(l.nombre)}">−</button><span aria-live="polite">${l.cant}</span><button type="button" data-i="${i}" data-d="1" aria-label="Uno más de ${esc(l.nombre)}">+</button>` : ''}
+          ${l.ok ? `<div class="car-paso"><button type="button" data-i="${i}" data-d="-1" aria-label="Uno menos de ${esc(l.nombre)}">−</button><span aria-live="polite">${l.cant}</span><button type="button" data-i="${i}" data-d="1" aria-label="Uno más de ${esc(l.nombre)}">+</button></div>` : ''}
           <button type="button" class="car-quitar" data-i="${i}" data-q="1" aria-label="Quitar ${esc(l.nombre)}">Quitar</button>
         </div>
       </li>`).join('');
@@ -92,20 +92,71 @@
     guardar(KEY, lineas); pintarContador();
   }
 
+  // ---- Sonidito de princesa: un arpegio de campanitas que sube y brilla (Web Audio, sin archivos) ----
+  const KEY_SON = 'mimi-sonido';
+  let sonido = leer(KEY_SON, '') !== 'no', audio = null;
+  function campanita(t, f, vol) {
+    for (const [mult, v, dur] of [[1, 1, .9], [2.76, .35, .45], [5.4, .15, .25]]) {   // fundamental + armónicos de campana
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'sine'; o.frequency.value = f * mult;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * v, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .05);
+    }
+  }
+  function sonar() {
+    if (!sonido) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const t = audio.currentTime + .02;
+      [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => campanita(t + i * .075, f, .09 - i * .008));   // do mi sol do mi
+    } catch { /* sin audio: no pasa nada */ }
+  }
+  function chispas(origen) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !origen) return;
+    const r = origen.getBoundingClientRect(), raiz = origen.closest('dialog') || document.body;
+    for (let i = 0; i < 9; i++) {
+      const s = document.createElement('i'), ang = (i / 9) * Math.PI * 2 + Math.random() * .5, d = 46 + Math.random() * 40;
+      s.className = 'chispa-c'; s.style.cssText = `left:${r.left + r.width / 2 + (Math.random() - .5) * r.width * .6}px;top:${r.top + r.height / 2}px;--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d - 18}px;color:${['#ff6fb8', '#ffb7dd', '#c9a0ff', '#fff27a'][i % 4]}`;
+      raiz.append(s); s.addEventListener('animationend', () => s.remove());
+    }
+  }
+  const reinicia = (el, clase) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
+  // Se llama al agregar algo: suena, saltan chispitas, el botón rebota y el carrito de arriba hace boing
+  function celebrar(origen) {
+    sonar(); chispas(origen);
+    if (origen) reinicia(origen, 'rebota');
+    reinicia(boton, 'salta'); reinicia(contador, 'sube');
+  }
+
+  const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cerrar() {
+    if (!dialogo.open || dialogo.classList.contains('cerrando')) return;
+    if (quieto()) return dialogo.close();
+    dialogo.classList.add('cerrando');
+    dialogo.addEventListener('animationend', () => { dialogo.classList.remove('cerrando'); dialogo.close(); }, { once: true });
+  }
+  dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });           // Esc también cierra con animación
+
   async function abrir() {
-    pintar(); dialogo.showModal(); dialogo.scrollTop = 0;
+    pintar(); dialogo.showModal(); dialogo.querySelector('.car-cuerpo').scrollTop = 0;
     if (codigo && !codigos) { await cargarCodigos(codigo); pintar(); }
   }
 
   dialogo.addEventListener('click', (e) => {
-    if (e.target === dialogo) return dialogo.close();
+    if (e.target === dialogo) return cerrar();
     const b = e.target.closest('button[data-i]'); if (!b) return;
     const i = Number(b.dataset.i);
     if (b.dataset.q) lineas.splice(i, 1);
     else lineas[i].cant = Math.max(1, Math.min(20, lineas[i].cant + Number(b.dataset.d)));
     cambiar();
+    if (!b.dataset.q) { const n = $('#car-lineas').querySelectorAll('.car-paso span')[i]; if (n) n.classList.add('sube'); }
   });
-  $('#car-cerrar').addEventListener('click', () => dialogo.close());
+  $('#car-cerrar').addEventListener('click', cerrar);
+  const botonSon = $('#car-sonido');
+  const pintarSon = () => { botonSon.setAttribute('aria-pressed', sonido); botonSon.setAttribute('aria-label', `Sonidito al agregar: ${sonido ? 'activado' : 'apagado'}`); };
+  botonSon.addEventListener('click', () => { sonido = !sonido; guardar(KEY_SON, sonido ? null : 'no'); pintarSon(); if (sonido) sonar(); });
+  pintarSon();
   boton.addEventListener('click', abrir);
   $('#car-pedir').addEventListener('click', (e) => { if ($('#car-pedir').getAttribute('aria-disabled') === 'true') e.preventDefault(); });
 
@@ -124,5 +175,5 @@
   try { const q = new URLSearchParams(location.search).get('codigo'); if (q) aplicarCodigo(q, true); } catch { /* sin link con código */ }
 
   pintarContador();
-  window.Carrito = { agregar, abrir, pintar, cantidad: () => cantidad() };
+  window.Carrito = { agregar, celebrar, abrir, pintar, cantidad: () => cantidad() };
 })();

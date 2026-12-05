@@ -163,24 +163,30 @@
   <!-- Carrito: pedido por WhatsApp, con código de descuento -->
   <dialog id="carrito" aria-labelledby="car-t">
     <div class="car">
-      <button type="button" class="pp-x" id="car-cerrar" aria-label="Cerrar">×</button>
-      <h2 id="car-t">Tu pedido</h2>
-      <p id="car-vacio" class="car-vacio">Todavía no agregaste nada. Elegí algo de la tienda ♡</p>
-      <ul id="car-lineas" class="car-lineas"></ul>
-      <form id="car-cupon" class="car-cupon">
-        <label for="car-codigo">¿Tenés un código de descuento?</label>
-        <div><input id="car-codigo" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej: HOLA10"><button type="submit">Aplicar</button></div>
-        <p id="car-cupon-msg" class="car-cupon-msg" role="status"></p>
-        <button type="button" id="car-quitar-cupon" class="car-link" hidden>Quitar el código</button>
-      </form>
-      <dl id="car-totales" class="car-totales" hidden>
-        <div><dt>Subtotal</dt><dd id="car-sub"></dd></div>
-        <div id="car-desc-fila" hidden><dt id="car-desc-nombre"></dt><dd id="car-desc"></dd></div>
-        <div class="total"><dt>Total</dt><dd id="car-total"></dd></div>
-      </dl>
-      <a id="car-pedir" class="car-pedir" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
-      <p id="car-sin-numero" class="car-nota" hidden>Falta cargar el número de WhatsApp de la tienda (data/config.js).</p>
-      <p class="car-nota">Te abre WhatsApp con tu pedido ya armado. El pago y el envío se coordinan por ahí.</p>
+      <header class="car-barra">
+        <svg class="car-bolsa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <h2 id="car-t">tu carrito</h2>
+        <button type="button" class="car-sonido" id="car-sonido" aria-pressed="true" aria-label="Sonidito al agregar: activado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="car-tacho" d="M3 3l18 18"/></svg></button>
+        <button type="button" class="car-x" id="car-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </header>
+      <div class="car-cuerpo">
+        <div id="car-vacio" class="car-vacio"><span class="car-vacio-ico" aria-hidden="true">♡</span><p>Todavía no agregaste nada.<br>Elegí algo de la tienda ♡</p></div>
+        <ul id="car-lineas" class="car-lineas"></ul>
+        <form id="car-cupon" class="car-cupon">
+          <label for="car-codigo">¿Tenés un código de descuento?</label>
+          <div><input id="car-codigo" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej: HOLA10"><button type="submit">Aplicar</button></div>
+          <p id="car-cupon-msg" class="car-cupon-msg" role="status"></p>
+          <button type="button" id="car-quitar-cupon" class="car-link" hidden>Quitar el código</button>
+        </form>
+        <dl id="car-totales" class="car-totales" hidden>
+          <div><dt>Subtotal</dt><dd id="car-sub"></dd></div>
+          <div id="car-desc-fila" hidden><dt id="car-desc-nombre"></dt><dd id="car-desc"></dd></div>
+          <div class="total"><dt>Total</dt><dd id="car-total"></dd></div>
+        </dl>
+        <a id="car-pedir" class="car-pedir" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
+        <p id="car-sin-numero" class="car-nota" hidden>Falta cargar el número de WhatsApp de la tienda (data/config.js).</p>
+        <p class="car-nota">Te abre WhatsApp con tu pedido ya armado. El pago y el envío se coordinan por ahí.</p>
+      </div>
     </div>
   </dialog>
 

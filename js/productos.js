@@ -142,6 +142,7 @@ function abrir(p) {
     if (p.colores.length && !elegido.color) { $p('#pp-msg').textContent = 'Elegí un color.'; return; }
     Carrito.agregar({ id: p.id, nombre: p.nombre, precio: p.precio, talle: elegido.talle, color: elegido.color, foto: p.thumbs[0] || p.imgs[0] || '' });
     $p('#pp-msg').textContent = 'Agregado al carrito ♡';
+    Carrito.celebrar(agregar);
   };
   popup.showModal();
   popup.scrollTop = 0;

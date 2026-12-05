@@ -5,14 +5,19 @@ html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100;
   background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
 @media (min-width: 1000px) { html.con-intro .intro { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
 
+/* Mientras dura la intro, lo que hay detrás no se anima (así no compite con la intro) */
+html.con-intro .sitio *, html.con-intro .caen * { animation-play-state: paused !important; }
+
 /* La chica queda quieta: solo sube al llegar y guiña una vez */
-.intro-guino { position: absolute; top: 7dvh; left: 50%; height: min(118dvh, 215vw); aspect-ratio: 760 / 1432; translate: -27% 0; opacity: 0; will-change: transform, opacity; }
+.intro-guino { position: absolute; top: 7dvh; left: 50%; height: min(118dvh, 215vw); aspect-ratio: 760 / 1432; translate: -27% 0; opacity: 0; }
 /* Todo arranca recién cuando la página y las dos imágenes de la chica están listas (así nada se traba ni se pierde el guiño) */
 .intro.lista .intro-guino { opacity: 1; animation: int-sube 1.2s cubic-bezier(.25, .8, .3, 1) both; }
 @media (min-width: 1000px) { .intro-guino { top: -4dvh; left: auto; right: -1vw; translate: none; height: 164dvh; } }
 .intro-quieta { position: relative; width: 100%; height: 100%; }
-.intro-quieta img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-.intro-quieta .cerrada { opacity: 0; }
+/* El guiño es solo el parche del ojo cerrado encima de la imagen abierta (pesa poquito y no hay dos capas gigantes) */
+.intro-quieta img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
+.intro-quieta .abierta { inset: 0; width: 100%; height: 100%; }
+.intro-quieta .cerrada { left: 44.511%; top: 17.543%; width: 14.558%; height: 5.7%; opacity: 0; }
 .intro.lista .intro-quieta .cerrada { animation: int-guino 3.2s 1 both; }
 @keyframes int-sube { from { opacity: 0; transform: translateY(6dvh); } }
 @keyframes int-guino { 0%, 42% { opacity: 0; } 46%, 64% { opacity: 1; } 68%, 100% { opacity: 0; } }
@@ -22,10 +27,8 @@ html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100;
 .intro.sale .intro-guino { animation: int-adios 1.1s ease-in-out both; }
 @keyframes int-fuera { to { opacity: 0; } }
 @keyframes int-adios { to { opacity: 0; transform: scale(1.05); } }
-html.inicio-entra .sitio, html.inicio-entra .v-pie { animation: int-inicio 1.2s ease-out .15s both; }
-@keyframes int-inicio { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro.lista .intro-guino, .intro.sale .intro-guino, html.inicio-entra .sitio, html.inicio-entra .v-pie, .intro.lista .intro-quieta .cerrada { animation: none; }
+  .intro.lista .intro-guino, .intro.sale .intro-guino { animation: none; }   /* el guiño se queda: es solo un cambio de ojo, sin movimiento */
   .intro.sale { animation: int-fuera .25s linear both; }
 }

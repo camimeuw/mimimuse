@@ -1,4 +1,4 @@
-/* Bienvenida: dura unos segundos y se funde con el inicio. Una vez por visita (se vuelve a ver con ?intro); tocar la salta */
+/* Bienvenida: dura unos segundos y se funde con el inicio. Sale cada vez que se carga la página (con ?sinintro no sale); tocar la salta */
 (() => {
   'use strict';
   const raiz = document.documentElement, el = document.querySelector('#intro');
@@ -9,10 +9,8 @@
   let entrando = false, reloj;
   function entrar() {
     if (entrando) return; entrando = true;
-    try { sessionStorage.setItem('mimi-intro', '1'); } catch { /* sin almacenamiento: se vuelve a ver al recargar */ }
     fondo.forEach((n) => { n.inert = false; });
     clearTimeout(reloj);
-    raiz.classList.add('inicio-entra'); setTimeout(() => raiz.classList.remove('inicio-entra'), 1500);
     el.classList.add('sale');
     const fin = () => { raiz.classList.remove('con-intro'); el.remove(); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(fin, 220);
@@ -27,7 +25,7 @@
   Promise.race([Promise.all([imagenes, cargada]), new Promise((ok) => setTimeout(ok, 3000))]).then(() => {
     if (entrando) return;
     el.classList.add('lista');                                   // sube y guiña
-    reloj = setTimeout(entrar, quieto ? 1000 : 3100);            // y se va sola
+    reloj = setTimeout(entrar, quieto ? 3000 : 3100);            // y se va sola
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') entrar(); });
 })();

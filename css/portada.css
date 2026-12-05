@@ -20,9 +20,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .ventana, .v-pie { width: var(--w); margin-inline: auto; }
 @media (min-width: 1000px) { .ventana, .v-pie { margin-inline: auto 0; } }
 
-/* Fondo pastel con lunares (el del juego y los productos) */
-.ventana { --pastel: radial-gradient(circle, rgb(255 255 255 / .8) 0 calc(var(--u) * 8), transparent calc(var(--u) * 8.6)) 0 0 / calc(var(--u) * 56) calc(var(--u) * 56),
-  radial-gradient(circle at 12% 6%, #fcf6d2, transparent 58%), linear-gradient(125deg, #f9efd2, #f8d3e3 72%, #f7cde4); }
+/* Fondo de estrellitas (el mismo del banner) con lunares: el del juego y el de los productos */
+.ventana { --pastel: radial-gradient(circle, rgb(255 255 255 / .75) 0 calc(var(--u) * 7), transparent calc(var(--u) * 7.6)) 0 0 / calc(var(--u) * 56) calc(var(--u) * 56),
+  url("../assets/portada/fondo-estrellas.webp") center top / 100% auto repeat-y #f7e6ee; }
 
 /* ---------- La ventana ---------- */
 .ventana { position: relative; padding: calc(var(--u) * 11); background: #fff;
@@ -49,16 +49,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 
 /* ---------- Banner de bienvenida (medidas sacadas de tu imagen: el banner mide 961 x 480) ---------- */
 .v-banner { position: relative; z-index: 2; aspect-ratio: 961 / 480; background: #f3f7d6 url("../assets/portada/banner-fondo.webp") center / 100% 100% no-repeat; }
-.v-mona { position: absolute; right: -7.6%; bottom: 0; z-index: 4; display: block; width: 51.2%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
+.v-mona { position: absolute; right: -8%; bottom: 0; z-index: 4; display: block; width: 56%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
 
 /* Burbuja de chat: nube con borde gris, pestaña rosa «Me», letra de pixeles y triangulito azul */
-.v-burbuja { position: absolute; left: 22.7%; top: 3.5%; z-index: 3; width: 37%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
+.v-burbuja { position: absolute; left: 19.5%; top: 3.5%; z-index: 3; width: 34.5%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
 .v-nube { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 3) rgb(120 90 130 / .18)); }
 .v-burbuja p { position: relative; margin: 0; padding: calc(var(--u) * 14) 15% calc(var(--u) * 12) 14%; color: #3b3744; font: 400 max(11px, 6.3cqw) / 1.02 "VT323", monospace; text-wrap: balance; }
 .v-yo { position: absolute; left: 8.5%; top: -2%; z-index: 1; display: flex; align-items: center; width: 36.5%; height: 25%; min-height: calc(var(--u) * 17); padding-left: 14%; box-sizing: border-box;
   background: linear-gradient(#fbd3e5, #f6b9d6); color: #5b4a7d; border: calc(var(--u) * 1.5) solid #f0a7c9; border-radius: 999px; font: 400 max(11px, calc(var(--u) * 15)) / 1 "VT323", monospace; }
 .v-gema { position: absolute; right: 5%; bottom: 14%; width: calc(var(--u) * 17); height: auto; }
-.v-pensar { position: absolute; left: 55.6%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }
+.v-pensar { position: absolute; left: 51%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }
 
 /* Título: óvalo marrón con letras de pixeles rosas y contorno marrón, y estrellas en las puntas */
 .v-titulo { position: absolute; left: 3.9%; top: 39%; z-index: 3; width: 51%; padding: calc(var(--u) * 8) 0 calc(var(--u) * 9); box-sizing: border-box;
@@ -112,20 +112,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
   border: calc(var(--u) * 2.5) solid #382127; border-radius: 999px; font: 700 max(10.5px, calc(var(--u) * 13)) / 1.1 var(--fuente); transition: filter .15s, translate .1s; }
 .v-ig:hover { filter: brightness(1.05) saturate(1.15); } .v-ig:active { translate: 0 1px; }
 
-/* Celular: la ventana ocupa casi todo el ancho y el banner (lo principal) es más alto, con la monita, el título y la burbuja más grandes; el reproductor, más chico */
-@media (max-width: 560px) {
-  .sitio { --w: min(95vw, 560px); }
-  .v-banner { aspect-ratio: 961 / 700; }
-  .v-mona { width: 58%; right: -6.5%; }
-  .v-burbuja { left: 2.5%; top: 3%; width: 52%; }
-  .v-pensar { left: 50%; top: 25%; }
-  .v-titulo { left: 2%; top: 33%; width: 51%; padding: calc(var(--u) * 9) 0 calc(var(--u) * 10); }
-  .v-titulo h1 { font-size: calc(var(--u) * 40); }
-  .v-est { width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
-  .v-sub { left: 3.5%; top: 66%; width: 47%; font-size: max(13.5px, calc(var(--u) * 24)); line-height: 1.1; }
-  .rep { width: 80%; margin-inline: auto; }
-}
-
 /* En celular angosto el cuadro de texto pasa debajo del reproductor para que se lea (las letras no bajan de 11 px) */
 @media (max-width: 560px) {
   .v-fila { grid-template-columns: 1fr; }
@@ -135,7 +121,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 
 /* Celular: la ventana ocupa casi todo el ancho y el banner (lo principal) es más alto, con la monita, el título y la burbuja más grandes; el reproductor, más chico */
 @media (max-width: 560px) {
-  .sitio { --w: min(95vw, 560px); }
+  
   .v-banner { aspect-ratio: 961 / 700; }
   .v-mona { width: 58%; right: -6.5%; }
   .v-burbuja { left: 2.5%; top: 3%; width: 52%; }
@@ -167,9 +153,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .dressup { --escena: var(--pastel); position: relative; display: grid; grid-template-columns: calc(var(--u) * 180) minmax(0, 1fr) calc(var(--u) * 192); grid-template-rows: auto 1fr auto;
   column-gap: calc(var(--u) * 8); align-items: start; padding: calc(var(--u) * 22) calc(var(--u) * 14) calc(var(--u) * 16); background: var(--escena); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); }
 .v-closet-t { grid-column: 1; grid-row: 1; display: flex; justify-content: center; width: calc(var(--u) * 100); white-space: nowrap; margin: 0 0 calc(var(--u) * 8) calc(var(--u) * 80); color: #8a1a78; text-align: center; -webkit-text-stroke: calc(var(--u) * 3) #fff; paint-order: stroke fill; font: 400 max(11px, calc(var(--u) * 20)) / 1.15 "Grape Soda", var(--titulo); }
-.closet { grid-column: 1; grid-row: 2; margin-left: calc(var(--u) * 80); display: grid; gap: calc(var(--u) * 12); align-content: start; }
+.closet { grid-column: 1; grid-row: 2; margin-left: calc(var(--u) * 80); display: grid; gap: calc(var(--u) * 9); align-content: start; }
 .pieza-wrap { display: grid; justify-items: center; gap: calc(var(--u) * 8); }
-.pieza { position: relative; width: calc(var(--u) * 90); height: calc(var(--u) * 90); min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: calc(var(--u) * 22); cursor: pointer;
+.pieza { position: relative; width: calc(var(--u) * 93); height: calc(var(--u) * 80); min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: calc(var(--u) * 22); cursor: pointer;
   background: radial-gradient(circle at 50% 35%, #fff 0 46%, #ffe8f5 100%);
   box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 7) #f6cbe4, 0 calc(var(--u) * 7) calc(var(--u) * 14) rgb(205 110 165 / .35); transition: box-shadow .15s, translate .1s; -webkit-tap-highlight-color: transparent; }
 .pieza[aria-pressed="true"] { box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 8.5) #d453a8, 0 calc(var(--u) * 9) calc(var(--u) * 18) rgb(205 80 160 / .45); }
@@ -183,7 +169,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .pieza-et { color: #f3e9ff; -webkit-text-stroke: calc(var(--u) * 3.2) #a98bd2; paint-order: stroke fill; font: 400 max(10px, calc(var(--u) * 15)) / 1 "Grape Soda", var(--titulo); letter-spacing: .05em; }
 .model { grid-column: 2; grid-row: 1 / span 2; position: relative; min-width: 0; display: grid; place-items: start center; isolation: isolate; }
 .photo { position: relative; display: grid; place-items: center; width: 100%; }
-.doll { position: relative; width: calc(var(--u) * 196); max-width: 100%; aspect-ratio: 730 / 1790; }
+.doll { position: relative; width: calc(var(--u) * 158); max-width: 100%; aspect-ratio: 730 / 1790; }
 .doll img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .mimi-mode { grid-column: 3; grid-row: 1 / span 2; translate: calc(var(--u) * -33) 0; display: grid; justify-items: center; align-content: start; gap: calc(var(--u) * 10); padding-top: calc(var(--u) * 26); }
 .room { position: relative; width: calc(var(--u) * 147); }

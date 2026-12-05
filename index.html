@@ -5,28 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mimi Muse</title>
   <link rel="preload" href="assets/fonts/Nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/mona-guino-sprite.png" as="image">
-  <link rel="preload" href="assets/titulo-pixel.png" as="image">
-  <link rel="preload" href="assets/intro/falda-rosa.png" as="image">
-  <link rel="preload" href="assets/intro/corset-blanco.png" as="image">
-  <link rel="preload" href="assets/intro/falda-marron.png" as="image">
-  <link rel="preload" href="assets/intro/remera-rosa.png" as="image">
-  <link rel="preload" href="assets/intro/falda-jean.png" as="image">
-  <link rel="preload" href="assets/intro/musculosa-flor.png" as="image">
-  <link rel="stylesheet" href="css/splash.css">
+  <link rel="preload" href="assets/portada/mona.webp" as="image">
+  <link rel="preload" href="assets/portada/banner-fondo.webp" as="image">
   <link rel="stylesheet" href="css/main.css">
-  <script src="js/intro.js"></script>
+  <link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
-  <div class="splash" aria-hidden="true"></div>
-  <div class="ropa-intro" aria-hidden="true"><!-- prendas desparramadas en la intro: al abrir salen disparadas a los costados -->
-    <img src="assets/intro/falda-rosa.png" alt="" style="--lado:-1; --lejos:1.0; top:25%; --w:10vw; --r:-12deg; --sale:-70vw; --giro:-220deg; --d:0.05s">
-    <img src="assets/intro/corset-blanco.png" alt="" style="--lado:-1; --lejos:1.12; top:52%; --w:9vw; --r:10deg; --sale:-75vw; --giro:200deg; --d:0.15s">
-    <img src="assets/intro/falda-marron.png" alt="" style="--lado:-1; --lejos:0.95; top:77%; --w:7vw; --r:-6deg; --sale:-65vw; --giro:-160deg; --d:0.25s">
-    <img src="assets/intro/remera-rosa.png" alt="" style="--lado:1; --lejos:1.0; top:25%; --w:10vw; --r:12deg; --sale:70vw; --giro:210deg; --d:0.1s">
-    <img src="assets/intro/falda-jean.png" alt="" style="--lado:1; --lejos:1.12; top:52%; --w:9vw; --r:-10deg; --sale:75vw; --giro:-190deg; --d:0.2s">
-    <img src="assets/intro/musculosa-flor.png" alt="" style="--lado:1; --lejos:0.95; top:77%; --w:8vw; --r:8deg; --sale:65vw; --giro:170deg; --d:0.3s">
-  </div>
   <div class="caen" aria-hidden="true">
     <svg style="left:1%;--t:16px;--d:9s;--w:-0.0s;color:#d63fa6" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>
     <svg style="left:4%;--t:20px;--d:11s;--w:-1.7s;color:#f6c9ee" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
@@ -45,93 +29,97 @@
     <symbol id="p-cloud" viewBox="0 0 14 8"><rect x="5" y="0" width="4" height="3"/><rect x="3" y="2" width="8" height="5"/><rect x="1" y="4" width="12" height="3"/></symbol>
     <symbol id="p-bunny" viewBox="0 0 12 13"><rect x="2" y="0" width="2" height="5"/><rect x="8" y="0" width="2" height="5"/><rect x="1" y="5" width="10" height="7"/><rect x="3" y="8" width="1" height="2" fill="#331040"/><rect x="8" y="8" width="1" height="2" fill="#331040"/><rect x="5" y="10" width="2" height="1" fill="#331040"/></symbol>
   </defs></svg>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="flecha-px" viewBox="0 0 7 7"><path d="M1 0h2v1H1zM2 1h2v1H2zM3 2h2v1H3zM4 3h2v1H4zM3 4h2v1H3zM2 5h2v1H2zM1 6h2v1H1z"/></symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="flecha-px" viewBox="0 0 7 7"><path d="M1 0h2v1H1zM2 1h2v1H2zM3 2h2v1H3zM4 3h2v1H4zM3 4h2v1H3zM2 5h2v1H2zM1 6h2v1H1z"/></symbol><symbol id="lazo" viewBox="0 0 30 18"><path d="M1 2 12 8v2L1 16z M29 2 18 8v2l11 6z" fill="#ff8dc2" stroke="#c43b8e" stroke-width="1.4" stroke-linejoin="round"/><rect x="12" y="6" width="6" height="6" rx="1.5" fill="#ff6fb2" stroke="#c43b8e" stroke-width="1.4"/></symbol></svg>
+
 
   <div class="sitio" id="inicio">
-    <!-- Cabecera: banner grande y tira de banners de 88x31 -->
-    <header>
-      <div class="caja banner">
-        <h1 class="logo">
-          <span class="mona" role="img" aria-label="Mimi Muse"></span>
-          <img class="titulo" src="assets/titulo-pixel.png" alt="Mimi Muse" width="130" height="24">
-        </h1>
-        <button class="cart" type="button" aria-label="Carrito, 0 productos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
-          <span class="cart-count" aria-hidden="true">0</span>
-        </button>
+    <!-- La ventana: barra del navegador, reloj, bienvenida, productos, reproductor, cinta y dress up -->
+    <div class="ventana">
+      <div class="v-barra">
+        <img class="v-gato" src="assets/portada/gato.webp" alt="" width="174" height="57">
+        <span class="v-url" id="v-url" aria-hidden="true">mimimuse.pages.dev</span>
+        <div class="v-ctrl">
+          <span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="4.5" rx="1"/></svg></span>
+          <button class="cart" type="button" aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+            <span class="cart-count" aria-hidden="true">0</span>
+          </button>
+          <span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+        </div>
       </div>
-      <div class="tira caja" aria-hidden="true"><!-- blinkies de 150x20 (solo en compu): para sumar uno, poné el gif en assets/blinkies/ y copiá un <img> -->
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/mimi-muse-corazones-quieto.webp"><img src="assets/blinkies/mimi-muse-corazones.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/pika-choose-you-quieto.webp"><img src="assets/blinkies/pika-choose-you.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/mimi-muse-alas-quieto.webp"><img src="assets/blinkies/mimi-muse-alas.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/pretty-girls-quieto.webp"><img src="assets/blinkies/pretty-girls.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/best-clothes-quieto.webp"><img src="assets/blinkies/best-clothes.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/blinkies/tumblr-grl-quieto.webp"><img src="assets/blinkies/tumblr-grl.gif" alt="" width="150" height="20" loading="lazy" decoding="async"></picture>
+      <div class="v-hora" aria-hidden="true"><span class="v-reloj" id="reloj">02 : 50 PM</span></div>
+
+      <header class="v-banner">
+        <div class="v-burbuja" aria-hidden="true">
+          <svg class="v-nube" viewBox="0 0 355 118" preserveAspectRatio="none"><path d="M44 17Q177 7 314 17Q338 19 343 41Q354 61 339 80Q333 101 307 105Q177 115 46 105Q18 103 15 81Q1 61 15 41Q20 19 44 17Z" fill="none" stroke="#d6d2dc" stroke-width="7" transform="translate(-3 4)"/><path d="M44 17Q177 7 314 17Q338 19 343 41Q354 61 339 80Q333 101 307 105Q177 115 46 105Q18 103 15 81Q1 61 15 41Q20 19 44 17Z" fill="#fff" stroke="#aaa5b2" stroke-width="3"/></svg>
+          <span class="v-yo">Me</span>
+          <p>You did your best today, and I'm so proud of you!</p>
+          <svg class="v-gema" viewBox="0 0 24 24"><path d="M2.5 4h19L12 21.5z" fill="#4aa8ff" stroke="#6a3fc9" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 6.5h10L12 15z" fill="#bfe0ff"/></svg>
+        </div>
+        <i class="v-pensar" aria-hidden="true"></i>
+        <div class="v-titulo">
+          <svg class="v-est izq" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.8 14.9,8.6 22.2,9.2 16.6,14 18.4,21.2 12,17.3 5.6,21.2 7.4,14 1.8,9.2 9.1,8.6" fill="#ffa6d6" stroke="#3a1704" stroke-width="2.6" stroke-linejoin="round"/></svg>
+          <h1><span>WELCOME TO</span><span>MIMI MUSE!</span></h1>
+          <svg class="v-est der" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.8 14.9,8.6 22.2,9.2 16.6,14 18.4,21.2 12,17.3 5.6,21.2 7.4,14 1.8,9.2 9.1,8.6" fill="#ffa6d6" stroke="#3a1704" stroke-width="2.6" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="v-sub">Encuentra todo lo que puedas imaginar, vístete para impresionar!</p>
+        <img class="v-mona" src="assets/portada/mona.webp" alt="Mimi, la mascota de la tienda, con orejas de conejo" width="504" height="571">
+      </header>
+
+      <div class="v-prod"><button class="btn-productos" id="btn-productos" type="button" aria-expanded="false" aria-controls="productos">ver todos los productos →</button></div>
+
+      <div class="v-fila">
+        <section class="rep" id="caja" aria-label="Reproductor de música">
+          <img class="rep-img" src="assets/portada/player.webp" alt="" width="571" height="268">
+          <p class="rep-cancion"><span id="artista">Mimi Muse</span> - <span id="cancion" aria-live="polite">Sin canciones todavía</span></p>
+          <input class="rep-seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Progreso de la canción">
+          <div class="rep-barra" aria-hidden="true"><i></i></div>
+          <button class="rep-btn rep-prev" id="prev" type="button" aria-label="Canción anterior"></button>
+          <button class="rep-btn rep-play" id="play" type="button" aria-label="Reproducir o pausar" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17L20.5 12z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h5v17h-5zM13.5 3.5h5v17h-5z"/></svg>
+          </button>
+          <button class="rep-btn rep-next" id="next" type="button" aria-label="Canción siguiente"></button>
+          <audio id="audio" preload="metadata"></audio>
+        </section>
+        <aside class="v-info">
+          <p class="i-uno">Ve todos nuestros productos presionando el botón de arriba, encontrarás desde blusas, faldas, carteras y todo lo que puedas imaginar!</p>
+          <p class="i-dos">Delivery previa coordinación</p>
+          <p class="i-dos">No se permite devolución de ropa</p>
+          <a class="v-ig" href="https://instagram.com/mimi.muse.4girls" target="_blank" rel="noopener">@mimi.muse.4girls on IG</a>
+        </aside>
       </div>
-      <!-- Menú del celular: contenedor vacío, el menú se coloca acá más adelante -->
-      <div class="menu-celu"></div>
-    </header>
 
-    <div class="cols">
-      <!-- Columna izquierda (solo escritorio) -->
-      <aside class="col-izq">
-        <nav class="caja" aria-label="Menú">
-          <h2 class="caja-titulo">menú</h2>
-          <ul class="menu">
-            <li><a href="#inicio"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0 8 4H7V8H5V5H3V8H1V4H0z"/></svg>home</a></li>
-            <li><a href="#dressup"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0 0 2 1 3 2 2V8H6V2L7 3 8 2 6 0H5Q4 1 3 0z"/></svg>dress up<span class="nuevo">new</span></a></li>
-            <li><a href="#productos"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 2H7L8 8H0zM3 0H5V1H6V2H2V1H3z"/></svg>todos los productos</a></li>
-          </ul>
-        </nav>
-        <section class="caja">
-          <p class="lema">girly things for pretty girls</p>
-        </section>
-        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/angel-quieto.webp"><img src="assets/decos/angel.webp" alt="" width="190" height="62" loading="lazy" decoding="async"></picture>
-        <section class="caja">
-          <ul class="tags"><li>#clothes</li><li>#accessories</li><li>#little obsessions</li></ul>
-        </section>
-        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/beso-quieto.webp"><img src="assets/decos/beso.gif" alt="" width="110" height="98" loading="lazy" decoding="async"></picture>
-        <img class="deco-compu enlace-img" src="assets/enlazanos.webp" alt="Collage de cosas favoritas: 98% Angel, Bratz, Hello Kitty, un tamagotchi y ponies" width="190" height="190" loading="lazy" decoding="async">
-      </aside>
+      <a class="v-cinta" href="#dressup" aria-label="Jugar a vestir a la modelo"><span class="v-play">play dress up !</span></a>
 
-      <!-- Columna central -->
-      <main class="col-centro">
-        <div class="caja marquee" aria-hidden="true"><span>✧ bienvenida a Mimi Muse ✧ escribí acá tu mensaje de bienvenida ✧ novedades y looks nuevos ✧</span></div>
-
-        <!-- solo celular: abre y cierra la vista de productos -->
-        <button class="btn-productos" id="btn-productos" type="button" aria-expanded="false" aria-controls="productos">ver todos los productos →</button>
-
-        <section class="caja dressup-seccion" id="dressup" aria-label="Dress Up">
-          <h2 class="caja-titulo">dress up</h2>
-          <p class="dressup-titulo">crea tu outfit</p>
-          <div class="dressup" data-scene="0">
-            <nav class="closet" aria-label="Closet">
-              <h2>Closet</h2>
-              <div class="fila" data-parte="arriba"><span class="parte">arriba</span><span class="prenda"></span><div class="pasos"><button class="paso" type="button" data-paso="-1" aria-label="arriba anterior"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button><button class="paso" type="button" data-paso="1" aria-label="arriba siguiente"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button></div></div>
-              <div class="fila" data-parte="abajo"><span class="parte">abajo</span><span class="prenda"></span><div class="pasos"><button class="paso" type="button" data-paso="-1" aria-label="abajo anterior"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button><button class="paso" type="button" data-paso="1" aria-label="abajo siguiente"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button></div></div>
-              <div class="fila" data-parte="zapatos"><span class="parte">zapatos</span><span class="prenda"></span><div class="pasos"><button class="paso" type="button" data-paso="-1" aria-label="zapatos anterior"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button><button class="paso" type="button" data-paso="1" aria-label="zapatos siguiente"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button></div></div>
-            </nav>
-
-            <div class="model">
-              <div class="photo" id="escenario">
-                <div class="doll" id="doll" role="group" aria-label="Modelo con su ropa"></div>
-                <p class="pista">elegí con las flechas o arrastrá la ropa</p>
-              </div>
-              <p class="sr-only" id="anuncio" aria-live="polite"></p>
-            </div>
-
-            <div class="mimi-mode">
-              <h2>Mimi Mode</h2>
-              <span class="parte" aria-hidden="true">fondo</span>
-              <div class="room" role="img" aria-label="Fondo actual"></div>
-              <div class="scene-btns">
-                <button class="scene-prev" type="button" data-scene="-1" aria-label="Fondo anterior"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button>
-                <button type="button" data-scene="1" aria-label="Fondo siguiente"><svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#flecha-px"/></svg></button>
-              </div>
-            </div>
-
+      <section class="v-dress" id="dressup" aria-label="Dress up">
+        <div class="dressup" data-scene="0">
+          <h2 class="v-closet-t">Mimi's Closet</h2>
+          <nav class="closet" aria-label="Closet">
+            <div class="pieza-wrap" data-parte="arriba"><button class="pieza" type="button" data-parte="arriba" aria-pressed="false" aria-label="Arriba"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">TOP</span><span class="prenda sr-only"></span></div>
+            <div class="pieza-wrap" data-parte="abajo"><button class="pieza" type="button" data-parte="abajo" aria-pressed="false" aria-label="Abajo"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">BOTTOM</span><span class="prenda sr-only"></span></div>
+            <div class="pieza-wrap" data-parte="zapatos"><button class="pieza" type="button" data-parte="zapatos" aria-pressed="false" aria-label="Zapatos"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">SHOES</span><span class="prenda sr-only"></span></div>
+          </nav>
+          <div class="model">
+            <div class="photo" id="escenario"><div class="doll" id="doll" role="group" aria-label="Modelo con su ropa"></div></div>
+            <p class="sr-only" id="anuncio" aria-live="polite"></p>
           </div>
-        </section>
+          <div class="mimi-mode">
+            <div class="room"><img src="assets/portada/room.webp" alt="" width="236" height="180"></div>
+            <div class="scene-btns">
+              <button class="scene-prev" type="button" data-scene="-1" aria-label="Fondo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+              <p class="v-mode-t">O.u.O Mode</p>
+              <button class="scene-next" type="button" data-scene="1" aria-label="Fondo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+            </div>
+          </div>
+          <div class="flechas">
+            <button class="flecha-g" type="button" data-paso="-1" aria-label="Prenda anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+            <button class="flecha-g" type="button" data-paso="1" aria-label="Prenda siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+          </div>
+        </div>
+      </section>
 
-        <div class="caja marquee al-reves" aria-hidden="true"><span>♥ tu texto aquí ♥ ofertas ♥ looks nuevos ♥ escribí lo que quieras ♥ pedidos por WhatsApp ♥</span></div>
-
-
-        <section class="caja" id="productos" aria-label="Todos los productos">
+      <section class="v-productos" id="productos" aria-label="Todos los productos">
           <h2 class="caja-titulo">todos los productos</h2>
           <div class="filtros" id="filtros" hidden>
             <label class="sr-only" for="buscar-tienda">Buscar productos</label>
@@ -142,55 +130,12 @@
           <ul id="catalog"></ul>
           <button class="ver-mas" id="ver-mas" type="button" hidden>ver más</button>
         </section>
-        <picture class="deco-celu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/celular-quieto.webp"><img src="assets/decos/celular.webp" alt="" width="140" height="140" loading="lazy" decoding="async"></picture>
-        <section class="caja contacto" aria-label="Contacto">
-          <p><a href="mailto:mimimuse4girls@gmail.com">mimimuse4girls@gmail.com</a></p>
-          <p><a href="https://instagram.com/mimi.muse.4girls" target="_blank" rel="noopener">instagram: mimi.muse.4girls</a></p>
-        </section>
-        <p class="caja pie">© Mimi Muse · hecho por <a href="https://instagram.com/camimeuw" target="_blank" rel="noopener">camimeuw</a></p>
-      </main>
+    </div>
 
-      <!-- Columna derecha -->
-      <aside class="col-der">
-        <section class="caja-musica" aria-label="Reproductor de música">
-          <div class="player">
-            <div class="mp3-caja" id="caja">
-              <div class="mp3-ondas" aria-hidden="true"><div class="onda"></div><div class="onda"></div><div class="onda"></div><div class="onda"></div><div class="onda"></div></div>
-              <div class="mp3-info">
-                <p class="mp3-artista" id="artista">Mimi Muse</p>
-                <p class="mp3-cancion" id="cancion" aria-live="polite">Sin canciones todavía</p>
-                <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Progreso de la canción">
-                <div class="mp3-fila">
-                  <div class="mp3-vol">
-                    <button class="mute" id="mute" type="button" aria-label="Silenciar" aria-pressed="false">
-                      <svg class="i-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 8a5 5 0 0 1 0 8M17.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill-rule="evenodd" stroke-linecap="round"/></svg>
-                      <svg class="i-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                    </button>
-                    <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
-                  </div>
-                  <p class="mp3-tiempo" id="tiempo">0:00 / 0:00</p>
-                </div>
-                <div class="mp3-controles">
-                  <button class="mp3-btn" id="prev" type="button" aria-label="Canción anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zM19 5v14L9 12z"/></svg></button>
-                  <button class="mp3-btn mp3-play" id="play" type="button" aria-label="Reproducir o pausar" aria-pressed="false">
-                    <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
-                    <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-                  </button>
-                  <button class="mp3-btn" id="next" type="button" aria-label="Canción siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l10 7L5 19z"/></svg></button>
-                </div>
-              </div>
-              <audio id="audio" preload="metadata"></audio>
-            </div>
-          </div>
-        </section>
-
-        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/mariposas-quieto.webp"><img src="assets/decos/mariposas.gif" alt="" width="190" height="144" loading="lazy" decoding="async"></picture>
-        <section class="caja" aria-label="Contador de visitas">
-          <h2 class="caja-titulo">visitas</h2>
-          <div class="visitas" id="visitas" aria-live="off"></div>
-        </section>
-        <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/welcome-quieto.webp"><img src="assets/decos/welcome.gif" alt="" width="190" height="95" loading="lazy" decoding="async"></picture>
-      </aside>
+    <!-- Debajo de la ventana: lo que no está en la imagen de referencia -->
+    <div class="v-pie">
+      <p class="pie-mail"><a href="mailto:mimimuse4girls@gmail.com">mimimuse4girls@gmail.com</a></p>
+      <p class="pie-mail">hecho por <a href="https://instagram.com/camimeuw" target="_blank" rel="noopener">camimeuw</a></p>
     </div>
   </div>
 
@@ -236,7 +181,6 @@
     </div>
   </dialog>
 
-  <script src="js/splash.js"></script>
   <script src="data/config.js"></script>
   <script src="js/firebase.js"></script>
   <script src="js/pedido.js"></script>

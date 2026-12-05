@@ -1,0 +1,216 @@
+/* ============ Portada: la ventana de navegador de la imagen de referencia ============
+   Todas las medidas salen de la imagen (la ventana mide 642 en la referencia). --u es "1 unidad de la referencia" en píxeles
+   reales: la ventana se agranda o se achica entera, sin deformarse. Los textos chicos tienen un piso (max) para que se lean. */
+
+@font-face { font-family: "VT323"; src: url("../assets/fonts/VT323.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../assets/fonts/Cormorant-italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; }
+
+/* ---------- Fondo de la página (una imagen fija detrás de todo) ---------- */
+html { background: #f7dfee; }
+body { position: relative; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
+@media (min-width: 1000px) { body::before { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
+
+/* ---------- Medidas ---------- */
+.sitio { --w: min(90vw, 642px); --u: calc(var(--w) / 642); position: relative; z-index: 1; padding: max(14px, 9vw) 0 40px; }
+@media (min-width: 1000px) {
+  .sitio { --w: clamp(560px, 46vw, 700px); padding: 4vh 5vw 48px; }   /* la ventana a la derecha: a la izquierda se ve la cara grande del fondo */
+  .ventana, .v-pie { margin-left: auto; }
+}
+.ventana, .v-pie { width: var(--w); margin-inline: auto; }
+@media (min-width: 1000px) { .ventana, .v-pie { margin-inline: auto 0; } }
+
+/* Fondo de estrellitas (el mismo del banner) con lunares: el del juego y el de los productos */
+.ventana { --pastel: radial-gradient(circle, rgb(255 255 255 / .75) 0 calc(var(--u) * 7), transparent calc(var(--u) * 7.6)) 0 0 / calc(var(--u) * 56) calc(var(--u) * 56),
+  url("../assets/portada/fondo-estrellas.webp") center top / 100% auto repeat-y #f7e6ee; }
+
+/* ---------- La ventana ---------- */
+.ventana { position: relative; padding: calc(var(--u) * 11); background: #fff;
+  border: calc(var(--u) * 3.5) solid #17080f; border-radius: calc(var(--u) * 34);
+  box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 36) rgb(110 40 100 / .22); }
+
+/* Barra de arriba: carita, dirección y los tres botones (el del medio es el carrito) */
+.v-barra { display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: max(46px, calc(var(--u) * 60)); padding: 0 calc(var(--u) * 14); background: #f7fcde; border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; }
+.v-gato { flex: none; display: block; height: calc(var(--u) * 36); width: auto; }
+.v-url { flex: 1; min-width: 0; display: flex; align-items: center; height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 14); background: #fff; color: #222;
+  border-radius: calc(var(--u) * 4); font: 400 max(12px, calc(var(--u) * 22)) / 1 "VT323", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-ctrl { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 6); color: #111; }
+.v-ico svg { display: block; width: calc(var(--u) * 28); height: calc(var(--u) * 28); fill: currentColor; }
+.cart { position: relative; display: grid; place-items: center; width: max(44px, calc(var(--u) * 44)); height: max(44px, calc(var(--u) * 44)); padding: 0; border: 0; background: none; color: #111; cursor: pointer; }
+.cart svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); min-width: 20px; min-height: 20px; }
+.cart-count { position: absolute; top: calc(var(--u) * 2); right: calc(var(--u) * -2); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #d63fa6; color: #fff;
+  font: 800 11px / 18px var(--fuente); text-align: center; }
+.cart-count[hidden] { display: none; }
+.cart:hover svg { translate: 0 calc(var(--u) * -2); } .cart svg { transition: translate .15s; }
+
+/* Franja del reloj: la imagen de la plantilla (negro con puntitos y la píldora rayada); la hora va encima */
+.v-hora { display: flex; align-items: center; aspect-ratio: 961 / 105; padding-left: 5.4%; background: url("../assets/portada/hora.webp") center / 100% 100% no-repeat; }
+.v-reloj { color: #1b1b1b; white-space: pre; font: 700 max(11px, calc(var(--u) * 24)) / 1 var(--fuente); letter-spacing: .02em; }
+
+/* ---------- Banner de bienvenida (medidas sacadas de tu imagen: el banner mide 961 x 480) ---------- */
+.v-banner { position: relative; z-index: 2; aspect-ratio: 961 / 480; background: #f3f7d6 url("../assets/portada/banner-fondo.webp") center / 100% 100% no-repeat; }
+.v-mona { position: absolute; right: -7.6%; bottom: 0; z-index: 4; display: block; width: 51.2%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
+
+/* Burbuja de chat: nube con borde gris, pestaña rosa «Me», letra de pixeles y triangulito azul */
+.v-burbuja { position: absolute; left: 22.7%; top: 3.5%; z-index: 3; width: 37%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
+.v-nube { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 3) rgb(120 90 130 / .18)); }
+.v-burbuja p { position: relative; margin: 0; padding: calc(var(--u) * 14) 15% calc(var(--u) * 12) 14%; color: #3b3744; font: 400 max(11px, 7cqw) / 1.02 "VT323", monospace; text-wrap: balance; }
+.v-yo { position: absolute; left: 8.5%; top: -2%; z-index: 1; display: flex; align-items: center; width: 36.5%; height: 25%; min-height: calc(var(--u) * 17); padding-left: 14%; box-sizing: border-box;
+  background: linear-gradient(#fbd3e5, #f6b9d6); color: #5b4a7d; border: calc(var(--u) * 1.5) solid #f0a7c9; border-radius: 999px; font: 400 max(11px, calc(var(--u) * 15)) / 1 "VT323", monospace; }
+.v-gema { position: absolute; right: 5%; bottom: 14%; width: calc(var(--u) * 17); height: auto; }
+.v-pensar { position: absolute; left: 55.6%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }
+
+/* Título: óvalo marrón con letras de pixeles rosas y contorno marrón, y estrellas en las puntas */
+.v-titulo { position: absolute; left: 3.9%; top: 39%; z-index: 3; width: 51%; padding: calc(var(--u) * 8) 0 calc(var(--u) * 9); box-sizing: border-box;
+  background: #3a1704; border-radius: calc(var(--u) * 40) calc(var(--u) * 46) calc(var(--u) * 50) calc(var(--u) * 44) / calc(var(--u) * 38) calc(var(--u) * 38) calc(var(--u) * 46) calc(var(--u) * 46); text-align: center; }
+.v-titulo h1 { margin: 0; color: #ffb7dd; font: 700 calc(var(--u) * 38) / .93 var(--titulo); letter-spacing: .01em;
+  -webkit-text-stroke: calc(var(--u) * 3) #3a1704; paint-order: stroke fill; }
+.v-titulo h1 span { display: block; }
+.v-est { position: absolute; top: 26%; translate: 0 -50%; width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.v-est.izq { left: calc(var(--u) * -14); } .v-est.der { right: calc(var(--u) * -12); }
+.v-sub { position: absolute; left: 8.1%; top: 70.5%; z-index: 3; width: 47%; margin: 0; color: #7b2250; font: italic 700 max(12.5px, calc(var(--u) * 21)) / 1.1 "Cormorant", Georgia, serif; letter-spacing: -.02em; }
+
+/* ---------- Botón de productos (franja rayada) ---------- */
+.v-prod { padding: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 9); background: repeating-linear-gradient(180deg, #17080f 0 calc(var(--u) * 6), #ff9fcf calc(var(--u) * 6) calc(var(--u) * 12)); }
+.btn-productos { display: block; width: 100%; min-height: max(44px, calc(var(--u) * 46)); padding: 2px calc(var(--u) * 16); background: #f2f6d3; color: #b3258f; cursor: pointer;
+  border: calc(var(--u) * 3) solid #382127; border-radius: 999px; box-shadow: inset 0 0 0 calc(var(--u) * 2) #fff;
+  font: 700 max(15px, calc(var(--u) * 32)) / 1 var(--titulo); letter-spacing: .02em; text-shadow: 0 calc(var(--u) * 2.5) 0 #f3a6d6; transition: translate .12s, filter .15s; }
+.btn-productos:hover { filter: brightness(1.04) saturate(1.1); }
+.btn-productos:active { translate: 0 calc(var(--u) * 2); }
+.btn-productos:focus-visible { outline: 3px dashed #17080f; outline-offset: 3px; }
+
+/* ---------- Reproductor + cuadro de texto ---------- */
+.v-fila { display: grid; grid-template-columns: 61.5% 1fr; align-items: center; background: #fff; border-top: calc(var(--u) * 3) solid #17080f; border-bottom: calc(var(--u) * 3) solid #17080f; }
+.rep { container-type: inline-size; position: relative; margin: calc(var(--u) * 6); aspect-ratio: 571 / 268; }
+.rep-img { display: block; width: 100%; height: auto; }
+.rep-cancion { position: absolute; left: 7%; top: 34.3%; width: 53.8%; height: 24.6%; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  color: #4a2a63; font: 400 max(13px, 6.7cqw) / .86 "VT323", monospace; letter-spacing: .02em; }
+.rep-seek { position: absolute; left: 3%; top: 52%; z-index: 3; width: 59%; height: 30%; margin: 0; opacity: 0; cursor: pointer; }
+.rep-barra { --p: 0%; position: absolute; left: 4.9%; top: 62.3%; width: 55.7%; height: 6.2%; border: calc(var(--u) * 2) solid #8f4db3; border-radius: calc(var(--u) * 3);
+  background: repeating-linear-gradient(90deg, #fff4fc 0 calc(100% / 24 - 1.5px), #cfa6e3 calc(100% / 24 - 1.5px) calc(100% / 24)); pointer-events: none; }
+.rep-barra::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: repeating-linear-gradient(90deg, #a35fc4 0 calc(55.7cqw / 24 - 1.5px), #cfa6e3 calc(55.7cqw / 24 - 1.5px) calc(55.7cqw / 24)); }
+.rep-barra i { position: absolute; left: var(--p); top: 50%; width: calc(var(--u) * 20); height: calc(var(--u) * 20); translate: -50% -50%; border: calc(var(--u) * 2) solid #7a3fa3; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f1dcfb, #a869cf); }
+.rep-seek:focus-visible ~ .rep-barra { outline: 3px dashed #6b2a93; outline-offset: 5px; }
+.rep-btn { position: absolute; top: 75.7%; z-index: 3; height: 17.5%; padding: 0; border: 0; border-radius: 14%; background: transparent; color: #6b2f8f; cursor: pointer; transition: background-color .12s, translate .08s; -webkit-tap-highlight-color: transparent; }
+.rep-btn::after { content: ""; position: absolute; inset: -14px -6px; }   /* zona de toque más grande que el dibujo */
+.rep-prev { left: 7.9%; width: 12.8%; } .rep-play { left: 28.2%; width: 13.3%; } .rep-next { left: 48.7%; width: 12.6%; }
+.rep-btn:hover { background: rgb(255 255 255 / .28); }
+.rep-btn:active { translate: 0 1px; background: rgb(60 20 90 / .1); }
+.rep-btn:focus-visible { outline: 3px dashed #6b2a93; outline-offset: 2px; }
+.rep-btn:disabled { cursor: default; opacity: .5; }
+.rep-play svg { display: block; width: 40%; height: 70%; margin: auto; fill: currentColor; }
+.rep-play .i-pause, .rep-play[aria-pressed="true"] .i-play { display: none; }
+.rep-play[aria-pressed="true"] .i-pause { display: block; }
+.v-info { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 8) calc(var(--u) * 10) calc(var(--u) * 8) calc(var(--u) * 12); border-left: calc(var(--u) * 3) solid #17080f; color: #111; }
+.v-info p { margin: 0; position: relative; padding-left: 1.25em; font-family: var(--fuente); }
+.v-info p::before { position: absolute; left: 0; top: 0; }
+.i-uno { font-size: max(11px, calc(var(--u) * 12.8)); line-height: 1.3; font-weight: 600; }
+.i-uno::before { content: "☆"; }
+.i-dos { font-size: max(10.5px, calc(var(--u) * 12.4)); font-style: italic; font-weight: 600; color: #333; }
+.i-dos::before { content: "★"; font-style: normal; }
+.v-ig { display: grid; place-items: center; min-height: max(36px, calc(var(--u) * 40)); margin-top: calc(var(--u) * 3); padding: 0 calc(var(--u) * 8); background: #f2f6d3; color: #111; text-align: center; text-decoration: none;
+  border: calc(var(--u) * 2.5) solid #382127; border-radius: 999px; font: 700 max(10.5px, calc(var(--u) * 13)) / 1.1 var(--fuente); transition: filter .15s, translate .1s; }
+.v-ig:hover { filter: brightness(1.05) saturate(1.15); } .v-ig:active { translate: 0 1px; }
+
+/* En celular angosto el cuadro de texto pasa debajo del reproductor para que se lea (las letras no bajan de 11 px) */
+@media (max-width: 560px) {
+  .v-fila { grid-template-columns: 1fr; }
+  .v-info { border-left: 0; border-top: calc(var(--u) * 3) solid #17080f; padding: calc(var(--u) * 14) calc(var(--u) * 16); gap: calc(var(--u) * 8); }
+  .v-ig { align-self: center; padding: 0 16px; }
+}
+
+/* ---------- Cinta «play dress up !»: la imagen de la plantilla (encaje con moños) y el texto sobre la píldora blanca ---------- */
+.v-cinta { position: relative; display: block; aspect-ratio: 961 / 96; background: url("../assets/portada/cinta.webp") center / 100% 100% no-repeat; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.v-cinta::after { content: ""; position: absolute; inset: -6px 0; }
+.v-play { position: absolute; left: 35.2%; top: 26%; width: 29.4%; height: 47%; display: grid; place-items: center; color: #111; white-space: nowrap;
+  font: italic 600 max(13px, calc(var(--u) * 22)) / 1 "Cormorant", Georgia, serif; transition: translate .12s; }
+.v-cinta:hover .v-play { text-shadow: 0 0 .5px #111; } .v-cinta:active .v-play { translate: 0 calc(var(--u) * 2); }
+.v-cinta:focus-visible { outline: 3px dashed #ffd0e6; outline-offset: -4px; }
+
+/* ---------- Dress up ---------- */
+.v-dress { position: relative; }
+.dressup { --escena: var(--pastel); position: relative; display: grid; grid-template-columns: calc(var(--u) * 180) minmax(0, 1fr) calc(var(--u) * 192); grid-template-rows: auto 1fr auto;
+  column-gap: calc(var(--u) * 8); align-items: start; padding: calc(var(--u) * 22) calc(var(--u) * 14) calc(var(--u) * 16); background: var(--escena); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); }
+.v-closet-t { grid-column: 1; grid-row: 1; display: flex; justify-content: center; width: calc(var(--u) * 100); white-space: nowrap; margin: 0 0 calc(var(--u) * 8) calc(var(--u) * 80); color: #8a1a78; text-align: center; -webkit-text-stroke: calc(var(--u) * 3) #fff; paint-order: stroke fill; font: 400 max(11px, calc(var(--u) * 20)) / 1.15 "Grape Soda", var(--titulo); }
+.closet { grid-column: 1; grid-row: 2; margin-left: calc(var(--u) * 80); display: grid; gap: calc(var(--u) * 9); align-content: start; }
+.pieza-wrap { display: grid; justify-items: center; gap: calc(var(--u) * 8); }
+.pieza { position: relative; width: calc(var(--u) * 93); height: calc(var(--u) * 80); min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: calc(var(--u) * 22); cursor: pointer;
+  background: radial-gradient(circle at 50% 35%, #fff 0 46%, #ffe8f5 100%);
+  box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 7) #f6cbe4, 0 calc(var(--u) * 7) calc(var(--u) * 14) rgb(205 110 165 / .35); transition: box-shadow .15s, translate .1s; -webkit-tap-highlight-color: transparent; }
+.pieza[aria-pressed="true"] { box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 8.5) #d453a8, 0 calc(var(--u) * 9) calc(var(--u) * 18) rgb(205 80 160 / .45); }
+.pieza:hover { translate: 0 calc(var(--u) * -2); } .pieza:active { translate: 0 calc(var(--u) * 1); }
+.pieza:focus-visible { outline: 3px dashed #7e1257; outline-offset: calc(var(--u) * 10); }
+.mini-prenda { position: absolute; inset: calc(var(--u) * 5); background-repeat: no-repeat; pointer-events: none; }
+/* La miniatura es la misma imagen de la prenda, recortada sobre la parte del cuerpo que cubre (sin archivos extra) */
+.pieza[data-parte="arriba"] .mini-prenda { background-size: 140.4% auto; background-position: 50% 23.6%; }
+.pieza[data-parte="abajo"] .mini-prenda { background-size: 158.7% auto; background-position: 50% 56%; }
+.pieza[data-parte="zapatos"] .mini-prenda { background-size: 243.3% auto; background-position: 50% 100%; }
+.pieza-et { color: #f3e9ff; -webkit-text-stroke: calc(var(--u) * 3.2) #a98bd2; paint-order: stroke fill; font: 400 max(10px, calc(var(--u) * 15)) / 1 "Grape Soda", var(--titulo); letter-spacing: .05em; }
+.model { grid-column: 2; grid-row: 1 / span 2; position: relative; min-width: 0; display: grid; place-items: start center; isolation: isolate; }
+.photo { position: relative; display: grid; place-items: center; width: 100%; }
+.doll { position: relative; width: calc(var(--u) * 196); max-width: 100%; aspect-ratio: 730 / 1790; }
+.doll img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.mimi-mode { grid-column: 3; grid-row: 1 / span 2; translate: calc(var(--u) * -33) 0; display: grid; justify-items: center; align-content: start; gap: calc(var(--u) * 10); padding-top: calc(var(--u) * 26); }
+.room { position: relative; width: calc(var(--u) * 147); }
+.room img { display: block; width: 100%; height: auto; filter: drop-shadow(0 calc(var(--u) * 5) calc(var(--u) * 7) rgb(205 120 80 / .3)); }
+.v-mode-t { margin: 0; white-space: nowrap; color: #8a1a78; text-align: center; text-shadow: 0 0 calc(var(--u) * 4) #fff; font: 400 max(11px, calc(var(--u) * 15)) / 1 "Grape Soda", var(--titulo); }
+.scene-btns { width: calc(var(--u) * 150); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 8); }
+.scene-btns button, .flecha-g { position: relative; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #c8a6ea; cursor: pointer; transition: translate .1s, filter .15s; -webkit-tap-highlight-color: transparent; }
+.scene-btns button { width: max(34px, calc(var(--u) * 34)); height: max(34px, calc(var(--u) * 34)); }
+.scene-btns button::after { content: ""; position: absolute; inset: -6px; }
+.scene-btns svg { width: calc(var(--u) * 24); height: calc(var(--u) * 24); min-width: 14px; min-height: 14px; }
+.flechas { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: space-between; align-items: center; margin-top: calc(var(--u) * 6); }
+.flecha-g { width: max(44px, calc(var(--u) * 46)); height: max(44px, calc(var(--u) * 46)); }
+.flecha-g svg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); min-width: 26px; min-height: 26px; }
+.scene-btns svg, .flecha-g svg { fill: currentColor; stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 1px 1px rgb(150 90 190 / .3)); }
+.scene-next svg, .flecha-g[data-paso="1"] svg { transform: scaleX(-1); }
+.scene-btns button:hover, .flecha-g:hover { filter: brightness(1.08) saturate(1.2); }
+.scene-btns button:active, .flecha-g:active { translate: 0 2px; }
+.scene-btns button:focus-visible, .flecha-g:focus-visible { outline: 3px dashed #7e1257; outline-offset: 2px; }
+
+/* Fondos del juego: el primero es el pastel con lunares; los demás son los gifs que pasó la dueña (las flechas «O.u.O Mode» pasan por ellos, en este orden) */
+.dressup[data-scene="1"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa.gif"); }
+.dressup[data-scene="2"] { --escena: #9e85ac url("../assets/fondos/brillos-lila.gif"); }
+.dressup[data-scene="3"] { --escena: #d7b058 url("../assets/fondos/dorado.gif"); }
+.dressup[data-scene="4"] { --escena: #fae1fb url("../assets/fondos/corazones-lila.gif"); }
+.dressup[data-scene="5"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa.gif"); }
+.dressup[data-scene="6"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro.gif"); }
+.dressup[data-scene="7"] { --escena: #ffdaed url("../assets/fondos/corazoncitos.gif"); }
+.dressup[data-scene="8"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa.gif"); }
+.dressup[data-scene="9"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo.gif"); }
+/* En el celu y con «reducir movimiento» los fondos van quietos (primer cuadro del gif): un gif que se repite sobre un área grande se repinta entero en cada cuadro */
+@media (max-width: 999px), (prefers-reduced-motion: reduce) {
+  .dressup[data-scene="1"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa-quieto.webp"); }
+  .dressup[data-scene="2"] { --escena: #9e85ac url("../assets/fondos/brillos-lila-quieto.webp"); }
+  .dressup[data-scene="3"] { --escena: #d7b058 url("../assets/fondos/dorado-quieto.webp"); }
+  .dressup[data-scene="4"] { --escena: #fae1fb url("../assets/fondos/corazones-lila-quieto.webp"); }
+  .dressup[data-scene="5"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa-quieto.webp"); }
+  .dressup[data-scene="6"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro-quieto.webp"); }
+  .dressup[data-scene="8"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa-quieto.webp"); }
+  .dressup[data-scene="9"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo-quieto.webp"); }
+}
+
+/* ---------- Productos (dentro de la ventana, en lugar del juego) ---------- */
+.v-productos { padding: calc(var(--u) * 12) calc(var(--u) * 12) max(44px, calc(var(--u) * 48)); background: var(--pastel); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); overflow-x: clip; }
+
+/* ---------- Vista de productos: solo la ropa (arriba queda la barra con el carrito y el botón para volver) ---------- */
+body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-fila, body.ver-productos .v-cinta { display: none; }
+
+/* ---------- Debajo de la ventana: el mail y el crédito ---------- */
+.v-pie { margin-top: 16px; text-align: center; }
+.pie-mail { margin: 0 0 8px; font-size: .95rem; }
+.pie-mail a { display: inline-block; padding: 6px 16px; background: rgb(255 255 255 / .88); border-radius: 999px; }
+.pie-mail + .pie-mail { display: table; margin-inline: auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; } .pie-mail + .pie-mail a { padding: 0; background: none; }
+.pie-mail a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
+.pie-mail a:hover { color: var(--fucsia); }
+@media (max-width: 999px) { .caen { display: none; } }
+
+/* La monita del banner flota todo el tiempo */
+.v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; }
+@keyframes flota-mona { from { translate: 0 calc(var(--u) * 3); } to { translate: 0 calc(var(--u) * -6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .v-mona { animation: none; }
+  .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .scene-btns button, .flecha-g, .cart svg { transition: none; }
+  .pieza:hover, .cart:hover svg { translate: none; }
+}

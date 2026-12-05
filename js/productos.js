@@ -172,7 +172,7 @@ async function cargar() {
   }
 }
 window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado };
-despuesDeLaIntro(cargar);   // el catálogo se pide y se dibuja cuando termina la intro
+cargar();
 
 // Celular: el botón de arriba del juego abre los productos (flotando) y vuelve al dress up
 const btn = document.querySelector('#btn-productos');
@@ -180,5 +180,5 @@ btn.addEventListener('click', () => {
   const abierto = document.body.classList.toggle('ver-productos');
   btn.textContent = abierto ? '← volver al dress up' : 'ver todos los productos →';
   btn.setAttribute('aria-expanded', abierto);
-  btn.scrollIntoView({ block: 'start' });
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });   // siempre arriba de todo
 });

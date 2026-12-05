@@ -176,7 +176,6 @@ body.ver-productos .v-dress { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .chip-f, .lupa, .busca-caja { transition: none; }
   #carrito[open], #carrito.cerrando, #carrito[open]::backdrop, #carrito .car-linea, .car-vacio-ico, .pp-agregar.rebota, .cart.salta svg, .cart-count.sube, .car-paso span.sube { animation: none; }
-  .chispa-c { display: none; }
   .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .dressup.flash::after, .room.flash::after { animation: none; }
 }
 
@@ -211,8 +210,9 @@ button.ficha.elegible[aria-pressed="true"] { background: var(--color-acento); co
 .car-cuerpo { flex: 1; min-height: 0; overflow: auto; padding: 14px; background: radial-gradient(circle, rgb(255 255 255 / .8) 0 5px, transparent 5.6px) 0 0 / 40px 40px, linear-gradient(160deg, #ffe3f3, #f4f9d8 70%); overscroll-behavior: contain; }
 .car-vacio { display: grid; justify-items: center; gap: 4px; padding: 26px 8px 18px; text-align: center; font-weight: 800; color: #8a3a74; }
 .car-vacio[hidden] { display: none; } .car-vacio p { margin: 0; line-height: 1.35; }
-.car-vacio-ico { font-size: 3.2rem; line-height: 1; color: #ff7fc4; animation: car-late 1.6s ease-in-out infinite; }
-@keyframes car-late { 0%, 100% { scale: 1; } 40% { scale: 1.15; } 60% { scale: .98; } }
+.car-vacio-ico { width: 88px; aspect-ratio: 73 / 76; background: url("../assets/mona-guino-sprite.png") 0 0 / 300% 100% no-repeat; image-rendering: pixelated; animation: car-flota 2.6s ease-in-out infinite alternate, car-guino 4s steps(1) infinite; }
+@keyframes car-flota { from { translate: 0 3px; } to { translate: 0 -5px; } }
+@keyframes car-guino { 0%, 88% { background-position: 0 0; } 90%, 96% { background-position: 50% 0; } 98%, 100% { background-position: 0 0; } }
 .car-lineas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .car-linea { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; background: #fff; border: 2px solid #ff9fcf; border-radius: 16px; box-shadow: 0 3px 0 #ffc4e2; }
 #carrito[open] .car-linea { animation: car-item .45s var(--ease) backwards; animation-delay: calc(.12s + var(--n, 0) * 70ms); }
@@ -247,7 +247,4 @@ button.ficha.elegible[aria-pressed="true"] { background: var(--color-acento); co
 @keyframes car-rebota { 30% { scale: 1.07 .92; } 60% { scale: .97 1.05; } }
 .cart.salta svg { animation: car-boing .6s var(--ease); } .cart-count.sube { animation: car-num .45s var(--ease); }
 @keyframes car-boing { 25% { transform: translateY(-5px) rotate(-12deg) scale(1.15); } 55% { transform: rotate(9deg) scale(1.08); } 80% { transform: rotate(-4deg); } }
-.chispa-c { position: fixed; z-index: 10; width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: none; color: #ff6fb8;
-  background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: car-chispa .8s cubic-bezier(.2, .7, .3, 1) forwards; }
-@keyframes car-chispa { from { opacity: 1; transform: translate(0, 0) scale(.3) rotate(0); } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(160deg); } }
 @media (max-width: 480px) { .car-linea { grid-template-columns: 64px minmax(0, 1fr); } .car-cant { grid-column: 1 / -1; justify-content: space-between; } }

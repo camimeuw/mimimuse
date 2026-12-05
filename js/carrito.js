@@ -92,16 +92,14 @@
     guardar(KEY, lineas); pintarContador();
   }
 
-  // ---- Sonidito de princesa: un arpegio de campanitas que sube y brilla (Web Audio, sin archivos) ----
+  // ---- Sonidito: dos notas suaves y cortitas, tipo "pi-ling" (Web Audio, sin archivos) ----
   const KEY_SON = 'mimi-sonido';
   let sonido = leer(KEY_SON, '') !== 'no', audio = null;
-  function campanita(t, f, vol) {
-    for (const [mult, v, dur] of [[1, 1, .9], [2.76, .35, .45], [5.4, .15, .25]]) {   // fundamental + armónicos de campana
-      const o = audio.createOscillator(), g = audio.createGain();
-      o.type = 'sine'; o.frequency.value = f * mult;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * v, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .05);
-    }
+  function nota(t, f, dur, vol) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .05);
   }
   function sonar() {
     if (!sonido) return;
@@ -109,22 +107,13 @@
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state === 'suspended') audio.resume();
       const t = audio.currentTime + .02;
-      [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => campanita(t + i * .075, f, .09 - i * .008));   // do mi sol do mi
+      nota(t, 784, .16, .07); nota(t + .09, 1174.7, .32, .06);   // sol → re
     } catch { /* sin audio: no pasa nada */ }
   }
-  function chispas(origen) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !origen) return;
-    const r = origen.getBoundingClientRect(), raiz = origen.closest('dialog') || document.body;
-    for (let i = 0; i < 9; i++) {
-      const s = document.createElement('i'), ang = (i / 9) * Math.PI * 2 + Math.random() * .5, d = 46 + Math.random() * 40;
-      s.className = 'chispa-c'; s.style.cssText = `left:${r.left + r.width / 2 + (Math.random() - .5) * r.width * .6}px;top:${r.top + r.height / 2}px;--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d - 18}px;color:${['#ff6fb8', '#ffb7dd', '#c9a0ff', '#fff27a'][i % 4]}`;
-      raiz.append(s); s.addEventListener('animationend', () => s.remove());
-    }
-  }
   const reinicia = (el, clase) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
-  // Se llama al agregar algo: suena, saltan chispitas, el botón rebota y el carrito de arriba hace boing
+  // Se llama al agregar algo: suena, el botón rebota y el carrito de arriba hace boing
   function celebrar(origen) {
-    sonar(); chispas(origen);
+    sonar();
     if (origen) reinicia(origen, 'rebota');
     reinicia(boton, 'salta'); reinicia(contador, 'sube');
   }

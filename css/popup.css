@@ -1,5 +1,5 @@
 /* Tarjeta del producto: una ventanita como la del inicio (borde negro, barra con gatito y dirección,
-   fondo de estrellitas con lunares, letras de pixel y la cinta rayada para el botón). */
+   fondo de estrellitas con lunares, letras de pixel y la franja de puntitos para el botón). */
 #popup { width: min(760px, calc(100% - 20px)); max-height: calc(100% - 20px); padding: 0; overflow: auto; scrollbar-width: none;
   color: #331040; background: #f7e6ee; border: 3.5px solid #17080f; border-radius: 28px; box-shadow: 0 14px 36px rgb(110 40 100 / .3); }
 #popup::-webkit-scrollbar { display: none; }
@@ -45,8 +45,8 @@ button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; box-shadow: 2p
 .ficha.agotado { color: #7a6a80; border-style: dashed; border-color: #8a7690; background: transparent; text-decoration: line-through; }
 .pp-msg { min-height: 1.3em; margin: 10px 0 0; font: 400 1.3rem / 1 "VT323", monospace; color: #a8247a; }
 
-/* Botón: la cinta rayada y la píldora crema, como "ver todos los productos" */
-.pp-cinta { margin-top: 4px; padding: 7px 10px; background: repeating-linear-gradient(#17080f 0 4px, #ff9ad8 4px 8px); border: 3px solid #17080f; border-radius: 16px; }
+/* Botón: franja negra con puntitos (como la de la hora) y la píldora crema */
+.pp-cinta { margin-top: 4px; padding: 7px 10px; background: radial-gradient(circle, #fff 0 1.6px, transparent 2.2px) 0 0 / 14px 14px, #17080f; border-radius: 16px; }
 .pp-cinta:has(#pp-agregar[hidden]) { display: none; }
 .pp-agregar { display: block; width: 100%; min-height: 46px; padding: 4px 16px; font-family: var(--titulo); font-weight: 700; font-size: 1.2rem; text-transform: lowercase; color: #d63fa6;
   background: #f3f7d6; border: 3px solid #17080f; border-radius: 999px; cursor: pointer; transition: translate .12s; }

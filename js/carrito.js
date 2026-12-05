@@ -80,7 +80,6 @@
     const puede = buenas.length > 0 && !!numero;
     pedir.setAttribute('aria-disabled', String(!puede));
     pedir.href = puede ? Pedido.enlace(numero, Pedido.mensaje(buenas, r && r.codigo, pct)) : '#';
-    $('#car-sin-numero').hidden = !!numero;
     pintarContador();
   }
 

@@ -146,20 +146,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .photo { position: relative; display: grid; place-items: center; width: 100%; }
 .doll { position: relative; width: calc(var(--u) * 196); max-width: 100%; aspect-ratio: 730 / 1790; }
 .doll img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.doll img.prod { inset: auto; left: var(--l); top: var(--t); width: var(--w); height: var(--h); object-fit: contain; object-position: center var(--pos, center); }   /* foto de un producto: se acomoda en su caja del cuerpo */
+.doll img.prod { inset: auto; left: var(--l); top: var(--t); width: var(--w); height: var(--h); object-fit: contain; }   /* foto de un producto: se acomoda en su caja del cuerpo */
 /* "Ver producto": abajo en el medio, entre las flechas, solo cuando la prenda puesta es de la tienda */
 .ver-prenda { position: absolute; z-index: 6; left: 50%; bottom: calc(var(--u) * 12); translate: -50% 0; max-width: 46%; min-height: 36px; padding: 2px calc(var(--u) * 14); font: 700 max(12px, calc(var(--u) * 16)) / 1.1 var(--titulo); color: #b3258f; background: #f2f6d3; border: 2px solid #111; border-radius: 999px; box-shadow: 0 3px 0 #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .ver-prenda[hidden] { display: none; }
-/* Acomodar: a la derecha, debajo de «O.u.O Mode» (hay lugar libre) */
-.ajuste { position: absolute; z-index: 6; right: calc(var(--u) * 10); bottom: calc(var(--u) * 86); width: calc(var(--u) * 132); display: grid; justify-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 6); background: rgb(255 255 255 / .82); border: 2px solid #111; border-radius: calc(var(--u) * 16); }
-.ajuste[hidden] { display: none; }
-.ajuste-t { margin: 0; font: 700 max(11px, calc(var(--u) * 15)) / 1 var(--titulo); color: #b3258f; }
-.ajuste-b { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--u) * 6); }
-.ajuste-b button { display: grid; place-items: center; width: max(34px, calc(var(--u) * 40)); height: max(34px, calc(var(--u) * 40)); padding: 0; color: #b3258f; background: #f2f6d3; border: 2px solid #111; border-radius: 50%; cursor: pointer; touch-action: manipulation; }
-.ajuste-b svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.ajuste-b button:active { translate: 0 2px; }
-.ajuste-r { padding: 2px 4px; font: 700 max(10px, calc(var(--u) * 13)) / 1.1 var(--fuente); color: #8a2a6e; background: none; border: 0; text-decoration: underline; cursor: pointer; }
-.ajuste button:focus-visible { outline: 3px dashed #111; outline-offset: 2px; }
 .ver-prenda:active { translate: -50% 2px; box-shadow: 0 1px 0 #111; }
 .ver-prenda:focus-visible { outline: 3px dashed #111; outline-offset: 3px; }
 .mimi-mode { grid-column: 3; grid-row: 1 / span 2; translate: calc(var(--u) * -33) 0; display: grid; justify-items: center; align-content: start; gap: calc(var(--u) * 10); padding-top: calc(var(--u) * 26); }

@@ -65,11 +65,11 @@ marcar();
 // ---- Productos de la tienda en el closet: su foto (sin fondo) se acomoda sobre la modelo según la categoría ----
 // Cajas en % de la capa de 730 x 1790 (la zona del cuerpo que cubre cada tipo de prenda)
 const CAJAS = {
-  arriba:  { l: 18.8, t: 17.8, w: 61.8, h: 28.2, pos: 'top' },      // la prenda se apoya desde los hombros hacia abajo
-  abajo:   { l: 21.1, t: 42.5, w: 57.1, h: 17.7, pos: 'top' },      // desde la cintura
-  largo:   { l: 23.3, t: 42.5, w: 53.4, h: 41.3, pos: 'top' },      // pantalones y jeans: llegan hasta los tobillos
-  vestido: { l: 19.2, t: 17.8, w: 61.6, h: 52.0, pos: 'top' },
-  zapatos: { l: 35.8, t: 85.1, w: 27.0, h: 14.1, pos: 'bottom' },   // los zapatos se apoyan en el piso
+  arriba:  { l: 18.8, t: 17.8, w: 61.8, h: 28.2 },
+  abajo:   { l: 21.1, t: 42.5, w: 57.1, h: 17.7 },
+  largo:   { l: 23.3, t: 42.5, w: 53.4, h: 41.3 },      // pantalones y jeans: llegan hasta los tobillos
+  vestido: { l: 19.2, t: 17.8, w: 61.6, h: 52.0 },
+  zapatos: { l: 35.8, t: 85.1, w: 27.0, h: 14.1 },
 };
 const sinTildes = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function dondeVa(p) {   // a qué parte del cuerpo va un producto (null: carteras, accesorios… no se pueden poner)
@@ -85,7 +85,7 @@ function sumarProductos() {
   PARTES.forEach((k) => { ROPA[k] = ROPA[k].filter((it) => !it.id); });          // por si la lista se carga otra vez
   (window.Tienda ? Tienda.todos() : []).filter((p) => !p.agotado && (p.thumbs[0] || p.imgs[0])).forEach((p) => {
     const v = dondeVa(p);
-    if (v && PARTES.includes(v.parte)) ROPA[v.parte].push({ nombre: p.nombre, id: p.id, caja: v.caja, ref: p.thumbs[0] || p.imgs[0], src: '', aj: { x: 0, y: 0, s: 1, r: 0 } });
+    if (v && PARTES.includes(v.parte)) ROPA[v.parte].push({ nombre: p.nombre, id: p.id, caja: v.caja, ref: p.thumbs[0] || p.imgs[0], src: '', aj: { x: 0, y: 0 } });
   });
   PARTES.forEach((k) => { if (elegida[k] >= ROPA[k].length) elegida[k] = 0; });
   if (!ROPA[activa].length) activa = PARTES.find((k) => ROPA[k].length) || activa;
@@ -93,30 +93,10 @@ function sumarProductos() {
 }
 document.addEventListener('tienda:lista', sumarProductos);
 
-// La foto del producto se recorta al borde de la prenda (sin los márgenes transparentes) para que encaje igual en todas
-function recortar(src) {
-  return new Promise((ok) => {
-    const im = new Image();
-    im.onload = () => {
-      try {
-        const k = Math.min(1, 700 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
-        const c = document.createElement('canvas'); c.width = w; c.height = h;
-        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
-        const dt = x.getImageData(0, 0, w, h).data; let x0 = w, x1 = -1, y0 = h, y1 = -1;
-        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (dt[(j * w + i) * 4 + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
-        if (x1 < 0 || (x1 - x0 + 1) * (y1 - y0 + 1) > w * h * .98) return ok(src);   // nada que recortar (o foto con fondo)
-        const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
-        o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
-        ok(o.toDataURL('image/png'));
-      } catch { ok(src); }                                           // lienzo bloqueado: se usa la foto tal cual
-    };
-    im.onerror = () => ok(src); im.src = src;
-  });
-}
-// El ajuste de cada prenda (mover, agrandar, girar) lo guarda la propia prenda mientras dura la visita
+// Dónde se arrastró cada prenda lo guarda la propia prenda: queda donde la dejás mientras dura la visita
 const poner = (k) => {
-  const a = ROPA[k][elegida[k]]?.aj || { x: 0, y: 0, s: 1, r: 0 };
-  capas[k].style.translate = `${a.x}px ${a.y}px`; capas[k].style.scale = a.s; capas[k].style.rotate = `${a.r}deg`;
+  const a = ROPA[k][elegida[k]]?.aj || { x: 0, y: 0 };
+  capas[k].style.translate = `${a.x}px ${a.y}px`;
 };
 
 function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nombre y lo pisaba
@@ -131,12 +111,12 @@ function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nom
     capaK.style.display = '';
     if (prod && !item.src) {                                        // la foto del producto se baja de Firebase y recién ahí se ve
       capaK.classList.add('prod'); capaK.removeAttribute('src'); capaK.alt = ''; textos[k].textContent = item.nombre;
-      if (!item.cargando) { item.cargando = true; DB.fotoSrc(item.ref).then(recortar).then((s) => { item.src = s; item.cargando = false; if (ROPA[k][elegida[k]] === item) mostrarRopa(); }).catch(() => { item.cargando = false; }); }
+      if (!item.cargando) { item.cargando = true; DB.fotoSrc(item.ref).then((s) => { item.src = s; item.cargando = false; if (ROPA[k][elegida[k]] === item) mostrarRopa(); }).catch(() => { item.cargando = false; }); }
       return;
     }
     precargar(item.src);
     capaK.classList.toggle('prod', prod);
-    if (prod) { const c = CAJAS[item.caja]; capaK.style.setProperty('--l', c.l + '%'); capaK.style.setProperty('--t', c.t + '%'); capaK.style.setProperty('--w', c.w + '%'); capaK.style.setProperty('--h', c.h + '%'); capaK.style.setProperty('--pos', c.pos); }
+    if (prod) { const c = CAJAS[item.caja]; capaK.style.setProperty('--l', c.l + '%'); capaK.style.setProperty('--t', c.t + '%'); capaK.style.setProperty('--w', c.w + '%'); capaK.style.setProperty('--h', c.h + '%'); }
     capaK.src = item.src;
     capaK.alt = item.nombre;
     poner(k);
@@ -153,7 +133,6 @@ function actualizarVer() {
   const ver = dressup.querySelector('#ver-prenda');
   const item = ROPA[activa]?.[elegida[activa]];
   ver.hidden = !item?.id;
-  dressup.querySelector('#ajuste').hidden = !item?.id;
   if (item?.id) { ver.textContent = `ver ${item.nombre}`; ver.dataset.id = item.id; }
 }
 dressup.querySelector('#ver-prenda').addEventListener('click', (e) => { const id = e.currentTarget.dataset.id; Tienda.abrir(Number.isNaN(+id) ? id : +id); });
@@ -182,12 +161,8 @@ function toca(k, e) {
   const img = precargar(item.src), c = CAJAS[item.caja], a = item.aj, R = doll.getBoundingClientRect();
   if (!img.naturalWidth || !R.width) return false;
   const bw = R.width * c.w / 100, bh = R.height * c.h / 100;
-  const cx = R.left + R.width * c.l / 100 + bw / 2 + a.x, cy = R.top + R.height * c.t / 100 + bh / 2 + a.y;   // centro de la caja, ya movida
-  const t = -a.r * Math.PI / 180, dx = e.clientX - cx, dy = e.clientY - cy;
-  const u = (dx * Math.cos(t) - dy * Math.sin(t)) / a.s + bw / 2, v = (dx * Math.sin(t) + dy * Math.cos(t)) / a.s + bh / 2;   // punto dentro de la caja sin ajustar
-  const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;
-  const ox = (bw - w) / 2, oy = c.pos === 'top' ? 0 : c.pos === 'bottom' ? bh - h : (bh - h) / 2;
-  const fx = (u - ox) / w, fy = (v - oy) / h;
+  const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;   // contain: la foto queda centrada en su caja
+  const fx = (e.clientX - (R.left + R.width * c.l / 100 + (bw - w) / 2 + a.x)) / w, fy = (e.clientY - (R.top + R.height * c.t / 100 + (bh - h) / 2 + a.y)) / h;
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return false;
   try {
     pctx.clearRect(0, 0, 1, 1);
@@ -234,31 +209,9 @@ const soltar = (e) => {
 photo.addEventListener('pointerup', soltar);
 photo.addEventListener('pointercancel', soltar);
 
-// ---- Acomodar la prenda puesta: agrandar, achicar, girar y volver a empezar (mover se hace arrastrando la prenda) ----
-const AJUSTES = {
-  mas: (a) => { a.s = Math.min(2, +(a.s * 1.05).toFixed(3)); }, menos: (a) => { a.s = Math.max(.4, +(a.s / 1.05).toFixed(3)); },
-  izq: (a) => { a.r = Math.max(-60, a.r - 2); }, der: (a) => { a.r = Math.min(60, a.r + 2); },
-  reset: (a) => { a.x = 0; a.y = 0; a.s = 1; a.r = 0; },
-};
-function ajustar(clave) {
-  const item = ROPA[activa]?.[elegida[activa]];
-  if (!item?.id) return;
-  AJUSTES[clave](item.aj); poner(activa);
-}
-const panel = dressup.querySelector('#ajuste');
-let repite = null;
-const parar = () => { clearTimeout(repite); clearInterval(repite); repite = null; };
-panel.addEventListener('pointerdown', (e) => {                      // mantener apretado repite el ajuste
-  const b = e.target.closest('button[data-aj]'); if (!b) return;
-  e.preventDefault(); ajustar(b.dataset.aj); parar();
-  if (b.dataset.aj !== 'reset') repite = setTimeout(() => { repite = setInterval(() => ajustar(b.dataset.aj), 70); }, 350);
-});
-['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => panel.addEventListener(t, parar));
-panel.addEventListener('click', (e) => { const b = e.target.closest('button[data-aj]'); if (b && e.detail === 0) ajustar(b.dataset.aj); });   // con teclado
-
 dressup.addEventListener('click', (e) => {
   const b = e.target.closest('button');
-  if (!b || b.closest('#ajuste') || b.id === 'ver-prenda') return;
+  if (!b || b.id === 'ver-prenda') return;
   if (!calm.matches) { restart(b, 'boing'); estrellitas(b); }   // el botón rebota y suelta estrellitas
   if (b.dataset.paso) cambiar(activa, +b.dataset.paso);
   else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }   // tocar una pieza del closet la elige y prueba la siguiente

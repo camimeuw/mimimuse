@@ -49,16 +49,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 
 /* ---------- Banner de bienvenida (medidas sacadas de tu imagen: el banner mide 961 x 480) ---------- */
 .v-banner { position: relative; z-index: 2; aspect-ratio: 961 / 480; background: #f3f7d6 url("../assets/portada/banner-fondo.webp") center / 100% 100% no-repeat; }
-.v-mona { position: absolute; right: -8%; bottom: 0; z-index: 4; display: block; width: 56%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
+.v-mona { position: absolute; right: -7.6%; bottom: 0; z-index: 4; display: block; width: 51.2%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
 
 /* Burbuja de chat: nube con borde gris, pestaña rosa «Me», letra de pixeles y triangulito azul */
-.v-burbuja { position: absolute; left: 19.5%; top: 3.5%; z-index: 3; width: 34.5%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
+.v-burbuja { position: absolute; left: 22.7%; top: 3.5%; z-index: 3; width: 37%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
 .v-nube { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 3) rgb(120 90 130 / .18)); }
 .v-burbuja p { position: relative; margin: 0; padding: calc(var(--u) * 14) 15% calc(var(--u) * 12) 14%; color: #3b3744; font: 400 max(11px, 6.3cqw) / 1.02 "VT323", monospace; text-wrap: balance; }
 .v-yo { position: absolute; left: 8.5%; top: -2%; z-index: 1; display: flex; align-items: center; width: 36.5%; height: 25%; min-height: calc(var(--u) * 17); padding-left: 14%; box-sizing: border-box;
   background: linear-gradient(#fbd3e5, #f6b9d6); color: #5b4a7d; border: calc(var(--u) * 1.5) solid #f0a7c9; border-radius: 999px; font: 400 max(11px, calc(var(--u) * 15)) / 1 "VT323", monospace; }
 .v-gema { position: absolute; right: 5%; bottom: 14%; width: calc(var(--u) * 17); height: auto; }
-.v-pensar { position: absolute; left: 51%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }
+.v-pensar { position: absolute; left: 55.6%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }
 
 /* Título: óvalo marrón con letras de pixeles rosas y contorno marrón, y estrellas en las puntas */
 .v-titulo { position: absolute; left: 3.9%; top: 39%; z-index: 3; width: 51%; padding: calc(var(--u) * 8) 0 calc(var(--u) * 9); box-sizing: border-box;
@@ -169,7 +169,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .pieza-et { color: #f3e9ff; -webkit-text-stroke: calc(var(--u) * 3.2) #a98bd2; paint-order: stroke fill; font: 400 max(10px, calc(var(--u) * 15)) / 1 "Grape Soda", var(--titulo); letter-spacing: .05em; }
 .model { grid-column: 2; grid-row: 1 / span 2; position: relative; min-width: 0; display: grid; place-items: start center; isolation: isolate; }
 .photo { position: relative; display: grid; place-items: center; width: 100%; }
-.doll { position: relative; width: calc(var(--u) * 158); max-width: 100%; aspect-ratio: 730 / 1790; }
+.doll { position: relative; width: calc(var(--u) * 196); max-width: 100%; aspect-ratio: 730 / 1790; }
 .doll img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .mimi-mode { grid-column: 3; grid-row: 1 / span 2; translate: calc(var(--u) * -33) 0; display: grid; justify-items: center; align-content: start; gap: calc(var(--u) * 10); padding-top: calc(var(--u) * 26); }
 .room { position: relative; width: calc(var(--u) * 147); }
@@ -217,21 +217,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* ---------- Vista de productos: solo la ropa (arriba queda la barra con el carrito y el botón para volver) ---------- */
 body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-fila, body.ver-productos .v-cinta { display: none; }
 
-/* ---------- Debajo de la ventana ---------- */
-.v-pie { display: grid; gap: 10px; margin-top: 16px; }
-.tira { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.tira picture { display: block; } .tira img { display: block; image-rendering: pixelated; transition: translate .2s var(--ease); } .tira img:hover { translate: 0 -2px; }
-.decos { display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; }
-.decos picture, .decos img { display: block; max-width: 100%; height: auto; }
-.contacto, .pie { text-align: center; } .contacto { font-size: .85rem; } .contacto p { margin: 4px 0; } .pie { font-size: .75rem; margin: 0; }
-.pie a, .contacto a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; } .pie a:hover, .contacto a:hover { color: var(--fucsia); }
-@media (min-width: 1000px) { .decos { display: flex; } }
-@media (max-width: 999px) {
-  .caen { display: none; }
-  .tira { flex-wrap: nowrap; }   /* en celu: solo el 2º, 3º y 4º, en una sola fila que se achica para entrar */
-  .tira picture:nth-child(1), .tira picture:nth-child(n+5) { display: none; }
-  .tira picture { flex: 1 1 0; min-width: 0; max-width: 150px; } .tira img { width: 100%; height: auto; image-rendering: auto; }
-}
+/* ---------- Debajo de la ventana: solo el mail ---------- */
+.v-pie { margin-top: 16px; text-align: center; }
+.pie-mail { margin: 0; font-size: .95rem; }
+.pie-mail a { display: inline-block; padding: 6px 16px; background: rgb(255 255 255 / .88); border-radius: 999px; }
+.pie-mail a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
+.pie-mail a:hover { color: var(--fucsia); }
+@media (max-width: 999px) { .caen { display: none; } }
 
 /* La monita del banner flota todo el tiempo (sin intro por ahora) */
 .v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; }

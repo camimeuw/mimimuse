@@ -1,0 +1,39 @@
+/* Bienvenida: mismo fondo que la portada (celu / compu) y la chica guiñando a la derecha, como en la referencia */
+.intro { display: none; }
+html.con-intro { overflow: hidden; }
+html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer;
+  background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
+@media (min-width: 1000px) { html.con-intro .intro { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
+
+/* La chica: sube desde abajo al llegar y después flota; el guiño es el cruce entre ojo abierto y cerrado */
+.intro-guino { position: absolute; right: -4vw; bottom: -2vh; height: min(86dvh, 150vw); aspect-ratio: 760 / 1432; animation: int-sube .9s cubic-bezier(.34, 1.3, .5, 1) .1s backwards; }
+@media (min-width: 1000px) { .intro-guino { right: 6vw; bottom: -9vh; height: 112dvh; } }
+.intro-flota { position: relative; width: 100%; height: 100%; animation: int-flota 3.6s ease-in-out infinite alternate; }
+.intro-flota img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.intro-flota .cerrada { opacity: 0; animation: int-guino 3.2s infinite -1.6s; }
+@keyframes int-sube { from { opacity: 0; transform: translateY(14vh) scale(.95); } 50% { opacity: 1; } }
+@keyframes int-flota { from { translate: 0 1.2dvh; } to { translate: 0 -1.2dvh; } }
+@keyframes int-guino { 0%, 78% { opacity: 0; } 80%, 90% { opacity: 1; } 92%, 100% { opacity: 0; } }
+
+/* Botón para entrar: estilo pixel, igual que "ver todos los productos" */
+.intro-entrar { position: absolute; left: 27%; bottom: max(30px, 6dvh); translate: -50% 0; min-height: 50px; padding: 4px 26px; white-space: nowrap; font: 700 1.35rem / 1 var(--titulo); color: #b3258f; background: #f2f6d3; border: 3px solid #111; border-radius: 999px;
+  box-shadow: 0 5px 0 #111; cursor: pointer; animation: int-boton 1.6s ease-in-out infinite alternate, int-aparece .6s ease-out 1s backwards; }
+@media (min-width: 1000px) { .intro-entrar { left: 21%; bottom: 11dvh; font-size: 1.9rem; min-height: 62px; padding-inline: 44px; } }
+.intro-entrar:hover { filter: brightness(1.05) saturate(1.15); }
+.intro-entrar:active { translate: -50% 4px; box-shadow: 0 1px 0 #111; }
+.intro-entrar:focus-visible { outline: 3px dashed #111; outline-offset: 5px; }
+@keyframes int-boton { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes int-aparece { from { opacity: 0; } }
+
+/* Al entrar: la chica se va hacia un costado y todo se funde con la tienda */
+.intro.sale { animation: int-fuera .75s ease-in both; pointer-events: none; }
+.intro.sale .intro-guino { animation: int-vuela .75s cubic-bezier(.5, 0, 1, .6) both; }
+.intro.sale .intro-entrar { animation: int-fuera .3s ease-in both; }
+@keyframes int-fuera { to { opacity: 0; } }
+@keyframes int-vuela { to { transform: translate(18vw, -6vh) scale(1.08) rotate(4deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-guino, .intro-flota, .intro-entrar, .intro.sale, .intro.sale .intro-guino, .intro.sale .intro-entrar { animation: none; }
+  .intro-flota .cerrada { animation: int-guino 3.2s infinite -1.6s; }
+  .intro.sale { opacity: 0; transition: opacity .2s; }
+}

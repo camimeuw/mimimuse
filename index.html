@@ -14,13 +14,12 @@
   <script>try{if(!sessionStorage.getItem("mimi-intro")||/[?&]intro\b/.test(location.search))document.documentElement.classList.add("con-intro")}catch(e){document.documentElement.classList.add("con-intro")}</script>
 </head>
 <body>
-  <!-- Bienvenida: la chica guiña el ojo; se toca para entrar -->
+  <!-- Bienvenida: la chica guiña el ojo y se funde con el inicio (se puede saltar tocando) -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a Mimi Muse">
-    <div class="intro-guino"><div class="intro-flota">
+    <div class="intro-guino"><div class="intro-quieta">
       <img class="abierta" src="assets/intro/abierta.webp" width="760" height="1432" alt="Mimi, una chica kawaii con capucha de conejito, apoyada en su mano">
       <img class="cerrada" src="assets/intro/cerrada.webp" width="760" height="1432" alt="" aria-hidden="true">
     </div></div>
-    <button type="button" class="intro-entrar" id="intro-entrar">entrar ♡</button>
   </div>
   <div class="caen" aria-hidden="true">
     <svg style="left:1%;--t:16px;--d:9s;--w:-0.0s;color:#d63fa6" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>

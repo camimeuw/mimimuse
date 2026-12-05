@@ -225,7 +225,7 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 .pie-mail a:hover { color: var(--fucsia); }
 @media (max-width: 999px) { .caen { display: none; } }
 
-/* La monita del banner flota todo el tiempo (sin intro por ahora) */
+/* La monita del banner flota todo el tiempo */
 .v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; }
 @keyframes flota-mona { from { translate: 0 calc(var(--u) * 3); } to { translate: 0 calc(var(--u) * -6); } }
 

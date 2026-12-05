@@ -196,10 +196,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* ---------- Vista de productos: solo la ropa (arriba queda la barra con el carrito y el botón para volver) ---------- */
 body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-fila, body.ver-productos .v-cinta { display: none; }
 
-/* ---------- Debajo de la ventana: solo el mail ---------- */
+/* ---------- Debajo de la ventana: el mail y el crédito ---------- */
 .v-pie { margin-top: 16px; text-align: center; }
-.pie-mail { margin: 0; font-size: .95rem; }
+.pie-mail { margin: 0 0 8px; font-size: .95rem; }
 .pie-mail a { display: inline-block; padding: 6px 16px; background: rgb(255 255 255 / .88); border-radius: 999px; }
+.pie-mail + .pie-mail { display: table; margin-inline: auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; } .pie-mail + .pie-mail a { padding: 0; background: none; }
 .pie-mail a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
 .pie-mail a:hover { color: var(--fucsia); }
 @media (max-width: 999px) { .caen { display: none; } }

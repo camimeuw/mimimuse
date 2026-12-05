@@ -6,7 +6,7 @@ html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100;
 @media (min-width: 1000px) { html.con-intro .intro { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
 
 /* La chica queda quieta: solo sube al llegar y guiña una vez */
-.intro-guino { position: absolute; top: -3dvh; left: 50%; height: 130dvh; aspect-ratio: 760 / 1432; translate: -27% 0; opacity: 0; will-change: transform, opacity; }
+.intro-guino { position: absolute; top: 7dvh; left: 50%; height: min(118dvh, 215vw); aspect-ratio: 760 / 1432; translate: -27% 0; opacity: 0; will-change: transform, opacity; }
 /* Todo arranca recién cuando la página y las dos imágenes de la chica están listas (así nada se traba ni se pierde el guiño) */
 .intro.lista .intro-guino { opacity: 1; animation: int-sube 1.2s cubic-bezier(.25, .8, .3, 1) both; }
 @media (min-width: 1000px) { .intro-guino { top: -4dvh; left: auto; right: -1vw; translate: none; height: 164dvh; } }

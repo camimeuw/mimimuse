@@ -112,11 +112,14 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
   border: calc(var(--u) * 2.5) solid #382127; border-radius: 999px; font: 700 max(10.5px, calc(var(--u) * 13)) / 1.1 var(--fuente); transition: filter .15s, translate .1s; }
 .v-ig:hover { filter: brightness(1.05) saturate(1.15); } .v-ig:active { translate: 0 1px; }
 
-/* En celular angosto el cuadro de texto pasa debajo del reproductor para que se lea (las letras no bajan de 11 px) */
+/* Celular: el cuadro de texto queda al lado del reproductor, como en la imagen; las letras se achican un poco pero no bajan de 9 px */
 @media (max-width: 560px) {
-  .v-fila { grid-template-columns: 1fr; }
-  .v-info { border-left: 0; border-top: calc(var(--u) * 3) solid #17080f; padding: calc(var(--u) * 14) calc(var(--u) * 16); gap: calc(var(--u) * 8); }
-  .v-ig { align-self: center; padding: 0 16px; }
+  .v-fila { grid-template-columns: 57% 1fr; }
+  .rep { margin: calc(var(--u) * 6) calc(var(--u) * 5); }
+  .v-info { gap: calc(var(--u) * 5); padding: calc(var(--u) * 6) calc(var(--u) * 8); }
+  .i-uno { font-size: max(9.5px, calc(var(--u) * 12.8)); line-height: 1.25; }
+  .i-dos { font-size: max(9px, calc(var(--u) * 12.4)); line-height: 1.2; }
+  .v-ig { min-height: 30px; font-size: max(9px, calc(var(--u) * 13)); padding: 0 6px; }
 }
 
 /* ---------- Cinta «play dress up !»: la imagen de la plantilla (encaje con moños) y el texto sobre la píldora blanca ---------- */

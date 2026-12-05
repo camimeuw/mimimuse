@@ -92,7 +92,10 @@ function aplicar() {
   } else mensaje('Pronto vas a ver los productos acá.');
 }
 let cargado = false;
-function mostrar(items) { cargado = true; todos = items; Object.assign(f, { cat: '', sub: '', q: '', oferta: false }); buscar.value = ''; aplicar(); }
+function mostrar(items) {
+  cargado = true; todos = items; Object.assign(f, { cat: '', sub: '', q: '', oferta: false }); buscar.value = ''; aplicar();
+  document.dispatchEvent(new CustomEvent('tienda:lista'));   // el dress up suma estos productos a su closet
+}
 
 // ---------- Popup del producto ----------
 const popup = document.querySelector('#popup');
@@ -183,7 +186,7 @@ async function cargar() {
     }
   }
 }
-window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado };
+window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado, todos: () => todos, abrir: (id) => { const p = todos.find((x) => x.id === id); if (p) abrir(p); } };
 cargar();
 
 // Celular: el botón de arriba del juego abre los productos (flotando) y vuelve al dress up

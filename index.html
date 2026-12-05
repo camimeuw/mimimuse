@@ -56,7 +56,7 @@
     <!-- La ventana: barra del navegador, reloj, bienvenida, productos, reproductor, cinta y dress up -->
     <div class="ventana">
       <div class="v-barra">
-        <span class="v-gato" aria-hidden="true">=^.^= ♡</span>
+        <img class="v-gato" src="assets/portada/gato.webp" alt="" width="174" height="57">
         <span class="v-url" id="v-url" aria-hidden="true">mimimuse.pages.dev</span>
         <div class="v-ctrl">
           <span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="4.5" rx="1"/></svg></span>
@@ -71,20 +71,18 @@
 
       <header class="v-banner">
         <div class="v-burbuja" aria-hidden="true">
+          <svg class="v-nube" viewBox="0 0 355 118" preserveAspectRatio="none"><path d="M44 17Q177 7 314 17Q338 19 343 41Q354 61 339 80Q333 101 307 105Q177 115 46 105Q18 103 15 81Q1 61 15 41Q20 19 44 17Z" fill="none" stroke="#d6d2dc" stroke-width="7" transform="translate(-3 4)"/><path d="M44 17Q177 7 314 17Q338 19 343 41Q354 61 339 80Q333 101 307 105Q177 115 46 105Q18 103 15 81Q1 61 15 41Q20 19 44 17Z" fill="#fff" stroke="#aaa5b2" stroke-width="3"/></svg>
           <span class="v-yo">Me</span>
           <p>You did your best today, and I'm so proud of you!</p>
-          <svg class="v-gema" viewBox="0 0 24 24"><path d="M3 4h18L12 21z" fill="#a9b6ff" stroke="#6a4fd0" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="v-gema" viewBox="0 0 24 24"><path d="M2.5 4h19L12 21.5z" fill="#4aa8ff" stroke="#6a3fc9" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 6.5h10L12 15z" fill="#bfe0ff"/></svg>
         </div>
-        <span class="v-pensar" aria-hidden="true"><i></i><i></i></span>
+        <i class="v-pensar" aria-hidden="true"></i>
         <div class="v-titulo">
-          <svg class="v-est izq" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.8 14.9,8.6 22.2,9.2 16.6,14 18.4,21.2 12,17.3 5.6,21.2 7.4,14 1.8,9.2 9.1,8.6" fill="#ff9fd0" stroke="#3a1704" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <svg class="v-est izq" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.8 14.9,8.6 22.2,9.2 16.6,14 18.4,21.2 12,17.3 5.6,21.2 7.4,14 1.8,9.2 9.1,8.6" fill="#ffa6d6" stroke="#3a1704" stroke-width="2.6" stroke-linejoin="round"/></svg>
           <h1><span>WELCOME TO</span><span>MIMI MUSE!</span></h1>
-          <svg class="v-est der" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.8 14.9,8.6 22.2,9.2 16.6,14 18.4,21.2 12,17.3 5.6,21.2 7.4,14 1.8,9.2 9.1,8.6" fill="#ff9fd0" stroke="#3a1704" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <svg class="v-est der" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.8 14.9,8.6 22.2,9.2 16.6,14 18.4,21.2 12,17.3 5.6,21.2 7.4,14 1.8,9.2 9.1,8.6" fill="#ffa6d6" stroke="#3a1704" stroke-width="2.6" stroke-linejoin="round"/></svg>
         </div>
         <p class="v-sub">Encuentra todo lo que puedas imaginar, vístete para impresionar!</p>
-        <svg class="v-chispa a" viewBox="0 0 10 10" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
-        <svg class="v-chispa b" viewBox="0 0 10 10" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
-        <svg class="v-corazon" viewBox="0 0 10 9" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>
         <img class="v-mona" src="assets/portada/mona.webp" alt="Mimi, la mascota de la tienda, con orejas de conejo" width="504" height="571">
       </header>
 
@@ -112,11 +110,7 @@
         </aside>
       </div>
 
-      <div class="v-cinta">
-        <span class="lazo izq" aria-hidden="true"><svg viewBox="0 0 30 18"><use href="#lazo"/></svg></span>
-        <a class="v-play" href="#dressup">play dress up !</a>
-        <span class="lazo der" aria-hidden="true"><svg viewBox="0 0 30 18"><use href="#lazo"/></svg></span>
-      </div>
+      <a class="v-cinta" href="#dressup" aria-label="Jugar a vestir a la modelo"><span class="v-play">play dress up !</span></a>
 
       <section class="v-dress" id="dressup" aria-label="Dress up">
         <div class="dressup" data-scene="0">
@@ -131,7 +125,7 @@
             <p class="sr-only" id="anuncio" aria-live="polite"></p>
           </div>
           <div class="mimi-mode">
-            <div class="room" role="img" aria-label="Fondo actual"></div>
+            <div class="room"><img src="assets/portada/room.webp" alt="" width="236" height="180"></div>
             <div class="scene-btns">
               <button class="scene-prev" type="button" data-scene="-1" aria-label="Fondo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
               <p class="v-mode-t">O.u.O Mode</p>
@@ -170,12 +164,7 @@
         <picture class="deco-compu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/welcome-quieto.webp"><img src="assets/decos/welcome.gif" alt="" width="190" height="95" loading="lazy" decoding="async"></picture>
         <img class="deco-compu enlace-img" src="assets/enlazanos.webp" alt="Collage de cosas favoritas: 98% Angel, Bratz, Hello Kitty, un tamagotchi y ponies" width="190" height="190" loading="lazy" decoding="async">
       </div>
-      <section class="caja" aria-label="Contador de visitas">
-        <h2 class="caja-titulo">visitas</h2>
-        <div class="visitas" id="visitas" aria-live="off"></div>
-      </section>
-      <picture class="deco-celu"><source media="(prefers-reduced-motion: reduce)" srcset="assets/decos/celular-quieto.webp"><img src="assets/decos/celular.webp" alt="" width="140" height="140" loading="lazy" decoding="async"></picture>
-      <section class="caja contacto" aria-label="Contacto">
+                  <section class="caja contacto" aria-label="Contacto">
         <p><a href="mailto:mimimuse4girls@gmail.com">mimimuse4girls@gmail.com</a></p>
         <p><a href="https://instagram.com/mimi.muse.4girls" target="_blank" rel="noopener">instagram: mimi.muse.4girls</a></p>
       </section>

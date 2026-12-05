@@ -180,5 +180,5 @@ btn.addEventListener('click', () => {
   const abierto = document.body.classList.toggle('ver-productos');
   btn.textContent = abierto ? '← volver al dress up' : 'ver todos los productos →';
   btn.setAttribute('aria-expanded', abierto);
-  btn.scrollIntoView({ block: 'start' });
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });   // siempre arriba de todo
 });

@@ -1,5 +1,3 @@
-// Contador de visitas: un dígito por casillero (el número sale de data/config.js)
-document.querySelector('#visitas').innerHTML = String(VISITAS).padStart(6, '0').split('').map((d) => `<i>${d}</i>`).join('');
 
 // Reloj de la franja de arriba (hora del aparato, como "02 : 50 PM")
 const reloj = document.querySelector('#reloj');

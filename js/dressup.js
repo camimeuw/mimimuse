@@ -32,9 +32,8 @@ function fundir(k) {
 
 // ---- La muñeca: modelo fija + una capa por parte, todas del mismo tamaño y apiladas ----
 const ORDEN = ['abajo', 'arriba', 'zapatos'];   // de atrás hacia adelante
-const PARTES = ORDEN.filter((k) => ROPA[k]?.length);  // una lista vacía no rompe nada: esa parte se apaga
+const PARTES = ORDEN;                             // una parte sin prendas queda apagada en el closet hasta que haya productos
 const elegida = { arriba: 0, abajo: 0, zapatos: 0 };
-const off = {};                                  // cuánto se arrastró cada prenda
 const capas = {}, textos = {}, minis = {};
 
 // Precarga: cambiar de prenda no deja la capa en blanco mientras baja el PNG
@@ -51,59 +50,125 @@ const capa = (src, alt) => {
   return i;
 };
 capa(MODELO, 'Modelo');
-PARTES.forEach((k) => { capas[k] = capa(ROPA[k][0].src, ''); off[k] = { x: 0, y: 0 }; });
+PARTES.forEach((k) => { capas[k] = capa('', ''); capas[k].removeAttribute('src'); capas[k].style.display = 'none'; });
 dressup.querySelectorAll('.pieza-wrap').forEach((f) => {
   const k = f.dataset.parte;
   textos[k] = f.querySelector('.prenda');
   minis[k] = f.querySelector('.mini-prenda');
-  if (!PARTES.includes(k)) { textos[k].textContent = 'sin prendas'; f.querySelector('.pieza').disabled = true; }
+  textos[k].textContent = 'sin prendas'; f.querySelector('.pieza').disabled = true;     // se habilita cuando llegan los productos
 });
 // Las flechas de abajo cambian la parte elegida en el closet (arriba, al empezar)
-let activa = PARTES.includes('arriba') ? 'arriba' : PARTES[0];
-const marcar = () => dressup.querySelectorAll('.pieza').forEach((b) => b.setAttribute('aria-pressed', b.dataset.parte === activa));
+let activa = 'arriba';
+const marcar = () => { dressup.querySelectorAll('.pieza').forEach((b) => b.setAttribute('aria-pressed', b.dataset.parte === activa)); if (typeof actualizarVer === 'function') actualizarVer(); };
 marcar();
+
+// ---- Productos de la tienda en el closet: su foto (sin fondo) se acomoda sobre la modelo según la categoría ----
+// Cajas en % de la capa de 730 x 1790 (la zona del cuerpo que cubre cada tipo de prenda)
+const CAJAS = {
+  arriba:  { l: 18.8, t: 17.8, w: 61.8, h: 28.2 },
+  abajo:   { l: 21.1, t: 42.5, w: 57.1, h: 17.7 },
+  largo:   { l: 23.3, t: 42.5, w: 53.4, h: 41.3 },      // pantalones y jeans: llegan hasta los tobillos
+  vestido: { l: 19.2, t: 17.8, w: 61.6, h: 52.0 },
+  zapatos: { l: 35.8, t: 85.1, w: 27.0, h: 14.1 },
+};
+const sinTildes = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+function dondeVa(p) {   // a qué parte del cuerpo va un producto (null: carteras, accesorios… no se pueden poner)
+  const t = sinTildes(`${p.cat} ${p.sub} ${p.nombre}`);
+  if (/zapat|zapatill|bota|sandalia|calzado|taco|mocasin|sneaker|plataforma/.test(t)) return { parte: 'zapatos', caja: 'zapatos' };
+  if (/vestido|enterito|mono\b/.test(t)) return { parte: 'arriba', caja: 'vestido' };
+  if (/pantal|jean|jogger|cargo|palazzo/.test(t)) return { parte: 'abajo', caja: 'largo' };
+  if (/falda|pollera|short|bermuda|calza|minifalda/.test(t)) return { parte: 'abajo', caja: 'abajo' };
+  if (/blusa|remera|top|polera|camis|buzo|sweater|sueter|campera|chaleco|cardigan|corset|body|musculosa|hoodie|casaca|baby ?tee|shirt/.test(t)) return { parte: 'arriba', caja: 'arriba' };
+  return null;
+}
+function sumarProductos() {
+  PARTES.forEach((k) => { ROPA[k] = ROPA[k].filter((it) => !it.id); });          // por si la lista se carga otra vez
+  (window.Tienda ? Tienda.todos() : []).filter((p) => !p.agotado && (p.thumbs[0] || p.imgs[0])).forEach((p) => {
+    const v = dondeVa(p);
+    if (v && PARTES.includes(v.parte)) ROPA[v.parte].push({ nombre: p.nombre, id: p.id, caja: v.caja, ref: p.thumbs[0] || p.imgs[0], src: '', aj: { x: 0, y: 0 } });
+  });
+  PARTES.forEach((k) => { if (elegida[k] >= ROPA[k].length) elegida[k] = 0; });
+  if (!ROPA[activa].length) activa = PARTES.find((k) => ROPA[k].length) || activa;
+  marcar(); mostrarRopa();
+}
+document.addEventListener('tienda:lista', sumarProductos);
+
+// Dónde se arrastró cada prenda lo guarda la propia prenda: queda donde la dejás mientras dura la visita
+const poner = (k) => {
+  const a = ROPA[k][elegida[k]]?.aj || { x: 0, y: 0 };
+  capas[k].style.translate = `${a.x}px ${a.y}px`;
+};
 
 function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nombre y lo pisaba
   PARTES.forEach((k) => {
-    const item = ROPA[k][elegida[k]];
+    const item = ROPA[k][elegida[k]], capaK = capas[k], f = dressup.querySelector(`.pieza-wrap[data-parte="${k}"]`);
+    f.querySelector('.pieza').disabled = !item;
+    if (!item) {                                                    // sin productos de esta parte: la modelo queda sin nada puesto
+      capaK.style.display = 'none'; textos[k].textContent = 'sin prendas'; if (minis[k]) minis[k].style.backgroundImage = 'none';
+      return;
+    }
+    const prod = !!item.id;
+    capaK.style.display = '';
+    if (prod && !item.src) {                                        // la foto del producto se baja de Firebase y recién ahí se ve
+      capaK.classList.add('prod'); capaK.removeAttribute('src'); capaK.alt = ''; textos[k].textContent = item.nombre;
+      if (!item.cargando) { item.cargando = true; DB.fotoSrc(item.ref).then((s) => { item.src = s; item.cargando = false; if (ROPA[k][elegida[k]] === item) mostrarRopa(); }).catch(() => { item.cargando = false; }); }
+      return;
+    }
     precargar(item.src);
-    capas[k].src = item.src;
-    capas[k].alt = item.nombre;
+    capaK.classList.toggle('prod', prod);
+    if (prod) { const c = CAJAS[item.caja]; capaK.style.setProperty('--l', c.l + '%'); capaK.style.setProperty('--t', c.t + '%'); capaK.style.setProperty('--w', c.w + '%'); capaK.style.setProperty('--h', c.h + '%'); }
+    capaK.src = item.src;
+    capaK.alt = item.nombre;
+    poner(k);
     textos[k].textContent = `${item.nombre} ${elegida[k] + 1}/${ROPA[k].length}`;
-    if (minis[k]) minis[k].style.backgroundImage = `url("${item.src}")`;   // la miniatura del closet es la prenda puesta
+    if (minis[k]) {                                                 // la miniatura del closet es la prenda puesta (la del producto, entera)
+      minis[k].style.backgroundImage = `url("${item.src}")`;
+      minis[k].style.backgroundSize = prod ? 'contain' : ''; minis[k].style.backgroundPosition = prod ? 'center' : '';
+    }
   });
+  actualizarVer();
 }
-const mover = (k, x, y) => { off[k] = { x, y }; capas[k].style.translate = `${x}px ${y}px`; };
+// "Ver producto": aparece cuando la prenda elegida en la parte activa es un producto de la tienda
+function actualizarVer() {
+  const ver = dressup.querySelector('#ver-prenda');
+  const item = ROPA[activa]?.[elegida[activa]];
+  ver.hidden = !item?.id;
+  if (item?.id) { ver.textContent = `ver ${item.nombre}`; ver.dataset.id = item.id; }
+}
+dressup.querySelector('#ver-prenda').addEventListener('click', (e) => { const id = e.currentTarget.dataset.id; Tienda.abrir(Number.isNaN(+id) ? id : +id); });
+const mover = (k, x, y) => { const a = ROPA[k][elegida[k]].aj; a.x = x; a.y = y; poner(k); };
 
 function cambiar(parte, d) {
-  if (!PARTES.includes(parte)) return;
-  const n = ROPA[parte].length;
+  const n = ROPA[parte]?.length;
+  if (!n) return;
   elegida[parte] = (elegida[parte] + d + n) % n;   // en loop
   fundir(parte);
-  mover(parte, 0, 0);
   mostrarRopa();
   anuncio.textContent = `${parte}: ${ROPA[parte][elegida[parte]].nombre}`;
 }
 mostrarRopa();
+if (window.Tienda && Tienda.listo()) sumarProductos();
 
 // ---- Arrastrar prendas (la modelo no se mueve). Se escucha en todo el escenario: así una prenda que salió de la muñeca se puede volver a agarrar ----
 const px = document.createElement('canvas');
 px.width = px.height = 1;
 const pctx = px.getContext('2d', { willReadFrequently: true });
-const ZONAS = { arriba: [0.2, 0.5], abajo: [0.44, 0.92], zapatos: [0.85, 1] };  // por si el navegador no deja leer píxeles
 
-// ¿La prenda `k` tiene algo dibujado justo bajo el puntero? Se mira la transparencia del PNG.
+// ¿La prenda `k` tiene algo dibujado justo bajo el puntero? Se deshace el movimiento, el giro y el tamaño de la prenda y se mira la transparencia de su foto.
 function toca(k, e) {
-  const r = doll.getBoundingClientRect(), img = precargar(ROPA[k][elegida[k]].src);
-  const fx = (e.clientX - r.left - off[k].x) / r.width, fy = (e.clientY - r.top - off[k].y) / r.height;
+  const item = ROPA[k][elegida[k]];
+  if (!item || !item.src) return false;
+  const img = precargar(item.src), c = CAJAS[item.caja], a = item.aj, R = doll.getBoundingClientRect();
+  if (!img.naturalWidth || !R.width) return false;
+  const bw = R.width * c.w / 100, bh = R.height * c.h / 100;
+  const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;   // contain: la foto queda centrada en su caja
+  const fx = (e.clientX - (R.left + R.width * c.l / 100 + (bw - w) / 2 + a.x)) / w, fy = (e.clientY - (R.top + R.height * c.t / 100 + (bh - h) / 2 + a.y)) / h;
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return false;
   try {
     pctx.clearRect(0, 0, 1, 1);
     pctx.drawImage(img, -Math.floor(fx * img.naturalWidth), -Math.floor(fy * img.naturalHeight));
     return pctx.getImageData(0, 0, 1, 1).data[3] > 20;
-  } catch {                       // lienzo "contaminado" (abierto desde archivo): se usan zonas del cuerpo
-    return fy >= ZONAS[k][0] && fy <= ZONAS[k][1];
-  }
+  } catch { return true; }         // lienzo "contaminado" (abierto desde archivo): vale tocar en cualquier parte de su recuadro
 }
 const prendaEn = (e) => [...PARTES].reverse().find((k) => toca(k, e));   // la de más arriba gana
 
@@ -111,7 +176,8 @@ let drag = null, miraCursor = false;
 photo.addEventListener('pointerdown', (e) => {
   const k = prendaEn(e);
   if (!k) return;                 // tocar la modelo no hace nada
-  drag = { k, sx: e.clientX, sy: e.clientY, ox: off[k].x, oy: off[k].y };
+  const aj = ROPA[k][elegida[k]].aj;
+  drag = { k, sx: e.clientX, sy: e.clientY, ox: aj.x, oy: aj.y, max: 0 };
   photo.setPointerCapture(e.pointerId);
   photo.style.cursor = 'grabbing';
 });
@@ -122,6 +188,7 @@ photo.addEventListener('pointermove', (e) => {
     requestAnimationFrame(() => { miraCursor = false; photo.style.cursor = prendaEn(q) ? 'grab' : 'default'; });
     return;
   }
+  drag.max = Math.max(drag.max, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy));
   const lim = { x: photo.clientWidth, y: photo.clientHeight };
   mover(drag.k,
     Math.max(-lim.x, Math.min(lim.x, drag.ox + e.clientX - drag.sx)),
@@ -130,19 +197,21 @@ photo.addEventListener('pointermove', (e) => {
 // Táctil: el scroll de la página solo se frena si el dedo agarra una prenda
 photo.addEventListener('touchstart', (e) => { if (prendaEn(e.touches[0])) e.preventDefault(); }, { passive: false });
 
-const soltar = () => {
+const soltar = (e) => {
   if (!drag) return;
-  const { x, y } = off[drag.k];
-  if (Math.hypot(x, y) < 24) mover(drag.k, 0, 0);   // cerca de su lugar: calza sola
+  const { k, max } = drag;
   drag = null;
   photo.style.cursor = 'default';
+  // Un toque (sin arrastrar) sobre una prenda de la tienda abre la tarjeta de ese producto
+  const item = ROPA[k][elegida[k]];
+  if (e.type === 'pointerup' && max < 8 && item?.id) Tienda.abrir(item.id);
 };
 photo.addEventListener('pointerup', soltar);
 photo.addEventListener('pointercancel', soltar);
 
 dressup.addEventListener('click', (e) => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (!b || b.id === 'ver-prenda') return;
   if (!calm.matches) { restart(b, 'boing'); estrellitas(b); }   // el botón rebota y suelta estrellitas
   if (b.dataset.paso) cambiar(activa, +b.dataset.paso);
   else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }   // tocar una pieza del closet la elige y prueba la siguiente

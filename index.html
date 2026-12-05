@@ -14,8 +14,9 @@
   <script>if(!/[?&]sinintro\b/.test(location.search))document.documentElement.classList.add("con-intro")</script>
 </head>
 <body>
-  <!-- Bienvenida: la chica guiña el ojo y se funde con el inicio (se puede saltar tocando) -->
+  <!-- Bienvenida: la chica guiña y se funde con el inicio (se puede saltar tocando) -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a Mimi Muse">
+    <div class="intro-fondo"></div>
     <div class="intro-guino"><div class="intro-quieta">
       <img class="abierta" src="assets/intro/abierta.webp" width="760" height="1432" alt="Mimi, una chica kawaii con capucha de conejito, apoyada en su mano">
       <img class="cerrada" src="assets/intro/guino-ojo.webp" width="111" height="82" alt="" aria-hidden="true">
@@ -118,6 +119,7 @@
               <button class="scene-next" type="button" data-scene="1" aria-label="Fondo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
             </div>
           </div>
+          <button type="button" class="ver-prenda" id="ver-prenda" hidden></button>
           <div class="flechas">
             <button class="flecha-g" type="button" data-paso="-1" aria-label="Prenda anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
             <button class="flecha-g" type="button" data-paso="1" aria-label="Prenda siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>

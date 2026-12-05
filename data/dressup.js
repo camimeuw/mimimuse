@@ -11,19 +11,6 @@
 // ============================================================
 const MODELO = "assets/dressup/modelo.webp";
 
-const ROPA = {
-  arriba: [   // remeras de demostración (PNG de 730x1790 con la prenda ya ajustada a la modelo)
-    { nombre: "remera pentagrama", src: "assets/dressup/arriba-pentagrama.webp" },
-    { nombre: "remera gatitos", src: "assets/dressup/arriba-gatitos.webp" },
-  ],
-  abajo: [   // prendas de demostración (PNG de 730x1790 con la prenda ya ubicada sobre la modelo)
-    { nombre: "short rosa", src: "assets/dressup/abajo-short-rosa.webp" },
-    { nombre: "short lunares", src: "assets/dressup/abajo-short-lunares.webp" },
-    { nombre: "pollera negra", src: "assets/dressup/abajo-pollera-negra.webp" },
-  ],
-  zapatos: [   // zapatos de demostración (PNG de 730x1790 con cada zapato sobre su pie)
-    { nombre: "zapatos moño", src: "assets/dressup/zapatos-mona.webp" },
-    { nombre: "zapatillas negras", src: "assets/dressup/zapatillas-negras.webp" },
-    { nombre: "botas negras", src: "assets/dressup/botas-negras.webp" },
-  ],
-};
+// La ropa del closet son los productos de la tienda (los que sube la dueña desde el panel): se suman solos según su categoría.
+// Esta lista queda vacía a propósito; si algún día querés una prenda propia, agregala acá con { nombre, src } (PNG de 730 x 1790).
+const ROPA = { arriba: [], abajo: [], zapatos: [] };

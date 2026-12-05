@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mimi Muse</title>
   <link rel="preload" href="assets/fonts/Nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/intro/abierta.webp" as="image">
   <link rel="preload" href="assets/portada/mona.webp" as="image">
   <link rel="preload" href="assets/portada/banner-fondo.webp" as="image">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <script>if(!/[?&]sinintro\b/.test(location.search))document.documentElement.classList.add("con-intro")</script>
 </head>
 <body>
+  <!-- Bienvenida: la chica guiña el ojo y se funde con el inicio (se puede saltar tocando) -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a Mimi Muse">
+    <div class="intro-guino"><div class="intro-quieta">
+      <img class="abierta" src="assets/intro/abierta.webp" width="760" height="1432" alt="Mimi, una chica kawaii con capucha de conejito, apoyada en su mano">
+      <img class="cerrada" src="assets/intro/guino-ojo.webp" width="111" height="82" alt="" aria-hidden="true">
+    </div></div>
+  </div>
   <div class="caen" aria-hidden="true">
     <svg style="left:1%;--t:16px;--d:9s;--w:-0.0s;color:#d63fa6" aria-hidden="true"><use href="#p-heart" fill="currentColor"/></svg>
     <svg style="left:4%;--t:20px;--d:11s;--w:-1.7s;color:#f6c9ee" aria-hidden="true"><use href="#p-star" fill="currentColor"/></svg>
@@ -198,6 +208,7 @@
   <script src="js/player.js"></script>
   <script src="js/dressup.js"></script>
   <script src="js/carrito.js"></script>
+  <script src="js/intro.js"></script>
   <script src="js/productos.js"></script>
   <script src="js/reloj.js"></script>
 </body>

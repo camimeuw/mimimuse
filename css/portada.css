@@ -211,9 +211,12 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 /* La monita del banner flota todo el tiempo */
 .v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; }
 @keyframes flota-mona { from { translate: 0 calc(var(--u) * 3); } to { translate: 0 calc(var(--u) * -6); } }
+/* El título también flota, más suave y a otro ritmo que la mona (se inclina apenas, como un globo) */
+.v-titulo { animation: flota-titulo 4.2s ease-in-out infinite alternate; }
+@keyframes flota-titulo { from { translate: 0 calc(var(--u) * 4); rotate: -.5deg; } to { translate: 0 calc(var(--u) * -5); rotate: .5deg; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .v-mona { animation: none; }
+  .v-mona, .v-titulo { animation: none; }
   .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .scene-btns button, .flecha-g, .cart svg { transition: none; }
   .pieza:hover, .cart:hover svg { translate: none; }
 }

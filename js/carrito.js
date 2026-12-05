@@ -127,7 +127,8 @@
   dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });           // Esc también cierra con animación
 
   async function abrir() {
-    pintar(); dialogo.showModal(); dialogo.querySelector('.car-cuerpo').scrollTop = 0;
+    pintar(); dialogo.classList.add('abriendo'); dialogo.showModal(); dialogo.querySelector('.car-cuerpo').scrollTop = 0;
+    setTimeout(() => dialogo.classList.remove('abriendo'), 1200);   // los productos entran solo al abrir, no al quitar o cambiar uno
     if (codigo && !codigos) { await cargarCodigos(codigo); pintar(); }
   }
 

@@ -7,4 +7,4 @@ const VISITAS = 0;
 const FIREBASE = { projectId: 'mimimuse-eccab', apiKey: 'AIzaSyDJ2PUjw26mmmu49R4WFd8vTlQInHyQUbg' };
 
 // WhatsApp que recibe los pedidos: código de país + número, sin + ni espacios. Perú: 51 + número (ejemplo: '51999888777').
-const WHATSAPP = '';
+const WHATSAPP = '51915009492';

@@ -6,7 +6,7 @@ html.con-intro .intro { display: block; position: fixed; inset: 0; z-index: 100;
 @media (min-width: 1000px) { .intro-fondo { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
 
 /* Mientras dura la intro, lo que hay detrás no se anima (así no compite con la intro) */
-html.con-intro:not(.inicio-entra) .sitio *, html.con-intro:not(.inicio-entra) .caen * { animation-play-state: paused !important; }
+html.con-intro:not(.inicio-entra) .sitio * { animation-play-state: paused !important; }
 /* Todo arranca recién cuando la página y las imágenes están listas (así nada se traba ni se pierde el guiño) */
 .intro-guino { opacity: 0; }
 

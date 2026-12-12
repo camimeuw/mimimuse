@@ -81,7 +81,7 @@
       } else throw fallo('Pedido inválido.');
     }
     const limpios = limpiar(items);
-    if (!limpios.length && doc.items.length && !confirmarVacio) throw fallo('Esto dejaría la tienda sin ningún producto. Si es lo que querés, confirmalo.');
+    if (!limpios.length && doc.items.length && !confirmarVacio) throw fallo('Esto dejaría la tienda sin ningún producto. Si es lo que quieres, confírmalo.');
     let siguiente = Math.max(doc.nextId || 1, ...limpios.map((p) => (p.id || 0) + 1));
     limpios.forEach((p) => { if (!p.id) p.id = siguiente++; });
     return { doc: { rev: doc.rev + 1, nextId: siguiente, items: limpios, papelera: papelera.slice(0, MAX_PAPELERA) }, orden: limpios.map((p) => p.id), puestos: puestos.map((r) => limpios[items.indexOf(r)]).filter(Boolean) };
@@ -100,7 +100,7 @@
   }
 
   async function cambios(body) {
-    if (body.rev !== actual.doc.rev) throw fallo('Alguien guardó cambios antes que vos. Recargá la página para ver lo último.', 409);
+    if (body.rev !== actual.doc.rev) throw fallo('Alguien guardó cambios antes que tú. Recarga la página para ver lo último.', 409);
     const r = calcular(actual.doc, body);
     const json = JSON.stringify(r.doc.items), publico = JSON.stringify(r.doc.items.filter((p) => p.activo)), papelera = JSON.stringify(r.doc.papelera);
     if (json.length + papelera.length > MAX_JSON) throw fallo('La lista de productos ya no entra en un solo documento de Firebase (máximo unos 400 productos con descripciones largas). Avisale a quien armó la tienda.');
@@ -111,7 +111,7 @@
     ];
     let resultado;
     try { resultado = await DB.confirmar(escrituras); }
-    catch (e) { if (/FAILED_PRECONDITION|ABORTED|ALREADY_EXISTS/.test(e.codigo || '')) throw fallo('Alguien guardó cambios antes que vos. Recargá la página para ver lo último.', 409); throw e; }
+    catch (e) { if (/FAILED_PRECONDITION|ABORTED|ALREADY_EXISTS/.test(e.codigo || '')) throw fallo('Alguien guardó cambios antes que tú. Recarga la página para ver lo último.', 409); throw e; }
     const antes = enUso(actual.doc);
     actual = { doc: r.doc, updateTime: resultado.writeResults?.[0]?.updateTime || null };
     await limpiarFotos(antes);                       // las fotos que ya no usa ningún producto se borran (si falla, solo queda una foto de más)

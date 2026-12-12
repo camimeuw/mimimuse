@@ -9,7 +9,7 @@ La tienda (`/`) y el panel (`/admin/`) salen del mismo repositorio. Los datos es
 - **Framework preset:** None.
 - **Comando de compilación** (en una sola línea):
   ```
-  mkdir dist && cp -r index.html favicon.ico robots.txt sitemap.xml admin assets css data js _headers dist/
+  mkdir dist && cp -r index.html favicon.ico robots.txt sitemap.xml google9464c076df56af23.html admin assets css data js _headers dist/
   ```
 - **Directorio de salida:** `dist`.
 - **Root directory:** vacío.
@@ -22,12 +22,13 @@ Cloudflare no acepta `/` ni `.` como directorio de salida; por eso el comando ar
 - `https://TU-PROYECTO.pages.dev/js/firebase.js` baja el archivo (no una página HTML).
 
 ## Si se agrega una carpeta nueva a la tienda
-Hay que sumarla al comando: `cp -r index.html favicon.ico robots.txt sitemap.xml admin assets css data js _headers CARPETA dist/`.
+Hay que sumarla al comando: `cp -r index.html favicon.ico robots.txt sitemap.xml google9464c076df56af23.html admin assets css data js _headers CARPETA dist/`.
 
 ## Cambiar de link
 No hay que tocar Firebase. La clienta entra de nuevo al panel nuevo con el mismo email y clave (la sesión se guarda por dirección). Opcional: agregar el dominio en Firebase → Authentication → Configuración → Dominios autorizados.
 
 ## Google (SEO)
+- `google9464c076df56af23.html` es el archivo con el que Google Search Console comprueba que la página es tuya: no hay que borrarlo ni cambiarle el contenido.
 - `robots.txt`, `sitemap.xml` y `favicon.ico` van en la raíz y **tienen que estar en el comando de compilación** (arriba). Si no, Cloudflare responde con la portada en esas direcciones.
 - El link canónico, las etiquetas para compartir (Open Graph) y los datos estructurados de `index.html` usan `https://mimimuse.pages.dev/`. Si se compra un dominio propio, hay que cambiarlo en `index.html` (canonical, `og:url`, `og:image`, JSON-LD), `robots.txt` y `sitemap.xml`.
 - La imagen para compartir es `assets/og-mimimuse.jpg` (1200 × 630).

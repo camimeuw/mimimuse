@@ -80,8 +80,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 /* Burbuja de chat: nube con borde gris, pestaña rosa «Me», letra de pixeles y triangulito azul */
 .v-burbuja { position: absolute; left: 22.7%; top: 3.5%; z-index: 3; width: 37%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
 .v-nube { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 3) rgb(120 90 130 / .18)); }
-.v-burbuja p { position: relative; margin: 0; padding: calc(var(--u) * 14) 15% calc(var(--u) * 12) 14%; color: #3b3744; font: 400 max(11px, 7cqw) / 1.02 "VT323", monospace; text-wrap: balance; }
-.v-yo { position: absolute; left: 8.5%; top: -2%; z-index: 1; display: flex; align-items: center; width: 36.5%; height: 25%; min-height: calc(var(--u) * 17); padding-left: 14%; box-sizing: border-box;
+.v-burbuja p { position: relative; margin: 0; padding: calc(max(14px, var(--u) * 17) + max(4px, var(--u) * 5)) 15% calc(var(--u) * 12) 14%; color: #3b3744; font: 400 max(11px, 7cqw) / 1.02 "VT323", monospace; text-wrap: balance; }
+.v-yo { position: absolute; left: 8.5%; top: -2%; z-index: 1; display: flex; align-items: center; width: 36.5%; height: max(14px, calc(var(--u) * 17)); padding-left: 14%; box-sizing: border-box;
   background: linear-gradient(#fbd3e5, #f6b9d6); color: #5b4a7d; border: calc(var(--u) * 1.5) solid #f0a7c9; border-radius: 999px; font: 400 max(11px, calc(var(--u) * 15)) / 1 "VT323", monospace; }
 .v-gema { position: absolute; right: 5%; bottom: 14%; width: calc(var(--u) * 17); height: auto; }
 .v-pensar { position: absolute; left: 55.6%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }

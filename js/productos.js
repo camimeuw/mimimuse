@@ -139,13 +139,24 @@ function abrir(p) {
   $p('#pp-msg').textContent = '';
   const agregar = $p('#pp-agregar');
   agregar.hidden = p.agotado;
+  $p('#pp-foto').style.visibility = '';
   agregar.onclick = () => {
+    if (agregar.dataset.volando) return;                              // un toque a la vez mientras la foto vuela
     const hayTalles = p.talles.some((t) => !p.tallesAgotados.includes(t));
     if (hayTalles && !elegido.talle) { $p('#pp-msg').textContent = 'Elige un talle.'; return; }
     if (p.colores.length && !elegido.color) { $p('#pp-msg').textContent = 'Elige un color.'; return; }
-    Carrito.agregar({ id: p.id, nombre: p.nombre, precio: p.precio, talle: elegido.talle, color: elegido.color, foto: p.thumbs[0] || p.imgs[0] || '' });
+    const linea = { id: p.id, nombre: p.nombre, precio: p.precio, talle: elegido.talle, color: elegido.color, foto: p.thumbs[0] || p.imgs[0] || '' };
     $p('#pp-msg').textContent = 'Agregado al carrito ♡';
-    Carrito.celebrar(agregar);
+    agregar.classList.remove('rebota'); void agregar.offsetWidth; agregar.classList.add('rebota');
+    agregar.dataset.volando = '1';
+    // La foto sale de la tarjeta y vuela al carrito; al llegar suena, el carrito rebota, la tarjeta se cierra y un aviso invita a seguir mirando
+    Carrito.volar($p('#pp-foto')).then(() => {
+      delete agregar.dataset.volando;
+      Carrito.agregar(linea);
+      Carrito.celebrar();
+      setTimeout(cerrarPopup, 380);
+      setTimeout(Carrito.avisar, 700);
+    });
   };
   popup.showModal();
   popup.scrollTop = 0;

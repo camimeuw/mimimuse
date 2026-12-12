@@ -1,0 +1,52 @@
+/* Menú del gatito: se abre con un toque, se cierra al elegir algo, tocar afuera o con Esc */
+(() => {
+  'use strict';
+  const btn = document.querySelector('#menu-btn'), menu = document.querySelector('#menu-mimi');
+  if (!btn || !menu) return;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const enProductos = () => document.body.classList.contains('ver-productos');
+  const botonProductos = document.querySelector('#btn-productos');
+
+  // WhatsApp: el número sale de data/config.js (sin él, la opción no aparece)
+  const num = typeof WHATSAPP !== 'undefined' ? String(WHATSAPP).replace(/\D/g, '') : '';
+  if (num) {
+    const li = menu.querySelector('#menu-wa'), a = li.querySelector('a');
+    a.href = `https://wa.me/${num}`;
+    a.querySelector('small').textContent = num.length > 9 ? `+${num.slice(0, num.length - 9)} ${num.slice(-9, -6)} ${num.slice(-6, -3)} ${num.slice(-3)}` : num;
+    li.hidden = false;
+  }
+
+  const abrir = (si) => {
+    menu.hidden = !si;
+    btn.setAttribute('aria-expanded', si);
+    if (si) menu.querySelector('button, a')?.focus({ preventScroll: true });
+  };
+  const cerrar = (devolverFoco) => { if (menu.hidden) return; abrir(false); if (devolverFoco) btn.focus({ preventScroll: true }); };
+
+  // Volver del listado de productos al juego antes de ir a una parte de la portada
+  const alJuego = () => { if (enProductos()) botonProductos.click(); };
+  const suave = calmo ? 'auto' : 'smooth';
+  const acciones = {
+    inicio() { alJuego(); window.scrollTo({ top: 0, behavior: suave }); },
+    productos() { if (!enProductos()) botonProductos.click(); else window.scrollTo({ top: 0, behavior: suave }); },
+    dressup() { const ir = () => document.querySelector('#dressup')?.scrollIntoView({ behavior: suave, block: 'start' }); if (enProductos()) { alJuego(); setTimeout(ir, 550); } else ir(); },
+    carrito() { document.querySelector('.cart')?.click(); },
+  };
+
+  btn.addEventListener('click', () => abrir(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-ir]');
+    if (b) { cerrar(false); acciones[b.dataset.ir]?.(); } else if (e.target.closest('a')) cerrar(false);
+  });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) cerrar(false); });
+  document.addEventListener('keydown', (e) => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { e.stopPropagation(); cerrar(true); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const items = [...menu.querySelectorAll('button, a')].filter((n) => !n.closest('[hidden]'));
+      const i = items.indexOf(document.activeElement);
+      items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
+      e.preventDefault();
+    }
+  });
+})();

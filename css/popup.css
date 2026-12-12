@@ -12,7 +12,6 @@
   font: 400 20px / 1 "VT323", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pp-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #111; background: none; border: 0; border-radius: 50%; cursor: pointer; transition: translate .15s; }
 .pp-x svg { width: 26px; height: 26px; }
-.pp-x:hover { translate: 0 -2px; }
 
 /* Cuerpo: el mismo fondo de estrellitas y lunares del juego */
 .pp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 18px;
@@ -23,7 +22,6 @@
 .pp-foto.sinfoto::before { content: ""; width: 40%; aspect-ratio: 73 / 76; background: url("../assets/mona-guino-sprite.png") 0 0 / 300% 100% no-repeat; image-rendering: pixelated; opacity: .75; }
 .pp-minis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .pp-minis button { width: 56px; height: 56px; padding: 2px; background: #fff; border: 2.5px solid #17080f; border-radius: 12px; cursor: pointer; transition: translate .15s; }
-.pp-minis button:hover { translate: 0 -2px; }
 .pp-minis button[aria-current="true"] { border-color: #d63fa6; box-shadow: 0 0 0 3px #ffb3ec; }
 .pp-minis img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
 
@@ -40,7 +38,6 @@
 .pp-fichas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ficha { min-width: 46px; padding: 5px 14px; text-align: center; font-weight: 800; color: #331040; background: #f7fcde; border: 2.5px solid #17080f; border-radius: 999px; }
 button.ficha.elegible { cursor: pointer; font-family: inherit; font-size: inherit; transition: translate .12s, box-shadow .12s; }
-button.ficha.elegible:hover { translate: 0 -2px; }
 button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; box-shadow: 2px 2px 0 #17080f; }
 .ficha.agotado { color: #7a6a80; border-style: dashed; border-color: #8a7690; background: transparent; text-decoration: line-through; }
 .pp-msg { min-height: 1.3em; margin: 10px 0 0; font: 400 1.3rem / 1 "VT323", monospace; color: #a8247a; }
@@ -51,7 +48,6 @@ button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; box-shadow: 2p
 .pp-agregar { display: block; width: 100%; min-height: 46px; padding: 4px 16px; font-family: var(--titulo); font-weight: 700; font-size: 1.2rem; text-transform: lowercase; color: #d63fa6;
   background: #f3f7d6; border: 3px solid #17080f; border-radius: 999px; cursor: pointer; transition: translate .12s; }
 .pp-agregar::after { content: " →"; }
-.pp-agregar:hover { translate: 0 -2px; }
 .pp-agregar:active { translate: 0 1px; }
 .pp-agregar:focus-visible { outline-offset: 4px; }
 

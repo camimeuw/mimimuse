@@ -3,7 +3,7 @@
   'use strict';
   const raiz = document.documentElement, el = document.querySelector('#intro');
   if (!el || !raiz.classList.contains('con-intro')) return;
-  const fondo = document.querySelectorAll('.sitio, .v-pie, .caen');
+  const fondo = document.querySelectorAll('.sitio, .v-pie');
   fondo.forEach((n) => { n.inert = true; });
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;

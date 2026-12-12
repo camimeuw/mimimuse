@@ -49,16 +49,16 @@
   const errorEntrar = (codigo) => {
     const c = String(codigo || '');
     if (/EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS|USER_NOT_FOUND/.test(c)) return 'El email o la clave no son correctos.';
-    if (/TOO_MANY_ATTEMPTS/.test(c)) return 'Demasiados intentos. Esperá unos minutos y probá de nuevo.';
+    if (/TOO_MANY_ATTEMPTS/.test(c)) return 'Demasiados intentos. Espera unos minutos y prueba de nuevo.';
     if (/USER_DISABLED/.test(c)) return 'Esa cuenta está deshabilitada.';
     if (/INVALID_EMAIL/.test(c)) return 'El email no es válido.';
-    if (/API key not valid|API_KEY_INVALID/i.test(c)) return 'La apiKey de Firebase no es válida: revisá data/config.js.';
+    if (/API key not valid|API_KEY_INVALID/i.test(c)) return 'La apiKey de Firebase no es válida: revisa data/config.js.';
     return 'No se pudo entrar (' + c + ').';
   };
   const identidad = async (ruta2, cuerpo) => {
     let r;
     try { r = await fetch(`${cfg().authHost || 'https://identitytoolkit.googleapis.com'}/v1/${ruta2}?key=${cfg().apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }); }
-    catch { throw new Error('No hay conexión. Revisá tu internet y volvé a intentar.'); }
+    catch { throw new Error('No hay conexión. Revisa tu internet y vuelve a intentar.'); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(errorEntrar(j.error && j.error.message));
     return j;
@@ -68,12 +68,12 @@
     sesion = { email: j.email || email, idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (Number(j.expiresIn) || 3600) * 1000 };
     guardarSesion(); return sesion;
   }
-  const vencida = () => Object.assign(new Error('Tu sesión venció. Volvé a entrar.'), { autenticacion: true });
+  const vencida = () => Object.assign(new Error('Tu sesión venció. Vuelve a entrar.'), { autenticacion: true });
   async function renovar() {
     if (!sesion || !sesion.refreshToken) throw vencida();
     let r;
     try { r = await fetch(`${cfg().tokenHost || 'https://securetoken.googleapis.com'}/v1/token?key=${cfg().apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(sesion.refreshToken)}` }); }
-    catch { throw new Error('No hay conexión. Revisá tu internet y volvé a intentar.'); }
+    catch { throw new Error('No hay conexión. Revisa tu internet y vuelve a intentar.'); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { sesion = null; guardarSesion(); throw vencida(); }
     sesion = { email: sesion.email, idToken: j.id_token, refreshToken: j.refresh_token || sesion.refreshToken, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 };
@@ -93,7 +93,7 @@
     if (conSesion) headers.Authorization = 'Bearer ' + await token();
     let r;
     try { r = await fetch(url, { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined }); }
-    catch { throw new Error('No hay conexión con Firebase. Revisá tu internet y volvé a intentar.'); }
+    catch { throw new Error('No hay conexión con Firebase. Revisa tu internet y vuelve a intentar.'); }
     if (r.status === 404 && metodo === 'GET') return null;
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
@@ -105,11 +105,11 @@
   }
   function mensajeError(estado, error = {}) {
     const m = String(error.message || ''), c = String(error.status || '');
-    if (estado === 403 || c === 'PERMISSION_DENIED') return 'Firebase no te dejó hacer eso. Revisá que entraste con el email de la dueña y que las reglas estén publicadas (docs/firebase.md).';
-    if (estado === 400 && /API key/i.test(m)) return 'La apiKey de Firebase no es válida: revisá data/config.js.';
-    if (/FAILED_PRECONDITION|ABORTED|ALREADY_EXISTS/.test(c)) return 'Alguien guardó cambios antes que vos. Recargá la página para ver lo último.';
-    if (estado === 429 || c === 'RESOURCE_EXHAUSTED') return 'Se llegó al tope gratis de Firebase por hoy. Probá de nuevo mañana.';
-    if (estado >= 500) return 'Firebase no respondió bien. Probá de nuevo en un minuto.';
+    if (estado === 403 || c === 'PERMISSION_DENIED') return 'Firebase no te dejó hacer eso. Revisa que entraste con el email de la dueña y que las reglas estén publicadas (docs/firebase.md).';
+    if (estado === 400 && /API key/i.test(m)) return 'La apiKey de Firebase no es válida: revisa data/config.js.';
+    if (/FAILED_PRECONDITION|ABORTED|ALREADY_EXISTS/.test(c)) return 'Alguien guardó cambios antes que tú. Recarga la página para ver lo último.';
+    if (estado === 429 || c === 'RESOURCE_EXHAUSTED') return 'Se llegó al tope gratis de Firebase por hoy. Prueba de nuevo mañana.';
+    if (estado >= 500) return 'Firebase no respondió bien. Prueba de nuevo en un minuto.';
     return m || 'Error ' + estado;
   }
   const clave = () => `key=${cfg().apiKey}`;

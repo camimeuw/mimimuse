@@ -89,7 +89,7 @@ function aplicar() {
   else if (todos.length) {
     mensaje('No hay productos con ese filtro. <button type="button" class="ver-mas" id="limpiar-f">Ver todos</button>');
     document.querySelector('#limpiar-f').addEventListener('click', () => { Object.assign(f, { cat: '', sub: '', q: '', oferta: false }); buscar.value = ''; busca(false); aplicar(); });
-  } else mensaje('Pronto vas a ver los productos acá.');
+  } else mensaje('Pronto verás los productos aquí.');
 }
 let cargado = false;
 function mostrar(items) {
@@ -141,8 +141,8 @@ function abrir(p) {
   agregar.hidden = p.agotado;
   agregar.onclick = () => {
     const hayTalles = p.talles.some((t) => !p.tallesAgotados.includes(t));
-    if (hayTalles && !elegido.talle) { $p('#pp-msg').textContent = 'Elegí un talle.'; return; }
-    if (p.colores.length && !elegido.color) { $p('#pp-msg').textContent = 'Elegí un color.'; return; }
+    if (hayTalles && !elegido.talle) { $p('#pp-msg').textContent = 'Elige un talle.'; return; }
+    if (p.colores.length && !elegido.color) { $p('#pp-msg').textContent = 'Elige un color.'; return; }
     Carrito.agregar({ id: p.id, nombre: p.nombre, precio: p.precio, talle: elegido.talle, color: elegido.color, foto: p.thumbs[0] || p.imgs[0] || '' });
     $p('#pp-msg').textContent = 'Agregado al carrito ♡';
     Carrito.celebrar(agregar);

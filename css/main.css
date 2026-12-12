@@ -43,10 +43,6 @@ a { color: var(--color-acento); }
 .visitas i { font-style: normal; width: 22px; height: 30px; display: grid; place-items: center; background: var(--color-texto); color: var(--rosa);
   font-family: monospace; font-size: 1.2rem; font-weight: 700; border: 2px outset var(--lila); }
 
-/* Cosas que caen por los costados de la página */
-.caen { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.caen svg { position: absolute; top: -40px; width: var(--t); height: var(--t); animation: cae var(--d) linear infinite; animation-delay: var(--w); }
-@keyframes cae { from { transform: translate(0, 0) rotate(0); } 50% { transform: translate(24px, 55vh) rotate(150deg); } to { transform: translate(-12px, calc(100vh + 60px)) rotate(300deg); } }
 
 /* ---------- Productos ---------- */
 /* Filtros de la tienda */
@@ -88,8 +84,7 @@ a { color: var(--color-acento); }
 #catalog .vacio { grid-column: 1 / -1; text-align: center; padding: 24px 8px; font-weight: 800; list-style: none; }
 #catalog .vacio .ver-mas { margin-top: 12px; }
 #catalog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-.tarjeta { position: relative; padding: 4px; text-align: center; background: var(--color-caja); border: 3px ridge var(--color-borde); transition: translate .2s var(--ease); }
-.tarjeta:hover { translate: 0 -3px; }
+.tarjeta { position: relative; padding: 4px; text-align: center; background: var(--color-caja); border: 3px ridge var(--color-borde); }
 .tarjeta .pic { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: var(--color-caja); }
 .tarjeta .pic.sinfoto::before { content: ""; width: 55%; aspect-ratio: 73 / 76; background: url("../assets/mona-guino-sprite.png") 0 0 / 300% 100% no-repeat; image-rendering: pixelated; opacity: .75; }   /* sin foto: la mona */
 .tarjeta .pic.empty { border: 2px dashed var(--lila); color: var(--color-acento); font-size: .75rem; }
@@ -114,7 +109,7 @@ body.ver-productos .v-dress { display: none; }
 #productos > .caja-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 0; padding: 34px .5vw 16px; justify-items: center; align-items: start; }
 .tarjeta { width: 100%; margin-top: calc(var(--dy) * .5); padding: 0; background: none; border: 0; animation: floatIn 1.3s var(--ease) var(--delay) backwards; }
-.tarjeta:hover { translate: none; }
+.tarjeta:hover .float, .tarjeta:focus-within .float { animation-play-state: paused; }   /* al pasar el cursor, la tarjeta se queda quieta */
 .tarjeta .float { animation: float var(--fd) ease-in-out var(--fdl) infinite alternate; }
 .tarjeta:nth-child(n+7) .float { animation: none; }   /* solo flotan las primeras 6: cada una que flota es una capa más de la GPU */
 .tarjeta .tilt { transform: rotate(var(--r)); }
@@ -185,8 +180,7 @@ body.ver-productos .v-dress { display: none; }
 .car-barra h2 { flex: 1; margin: 0; font-family: var(--titulo); font-weight: 700; font-size: 1.5rem; line-height: 1; color: #b3258f; letter-spacing: .01em; }
 .car-sonido, .car-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: #111; background: #fff; border: 2px solid #111; border-radius: 50%; cursor: pointer; transition: translate .15s var(--ease), background .2s; }
 .car-sonido svg, .car-x svg { width: 20px; height: 20px; }
-.car-sonido:hover, .car-x:hover { translate: 0 -2px; background: #ffe3f3; }
-.car-x:hover svg { rotate: 90deg; } .car-x svg { transition: rotate .25s var(--ease); }
+.car-sonido:hover, .car-x:hover { background: #ffe3f3; }
 .car-sonido .car-tacho { display: none; } .car-sonido[aria-pressed="false"] { color: #9a8aa3; } .car-sonido[aria-pressed="false"] .car-tacho { display: block; }
 .car-cuerpo { flex: 1; min-height: 0; overflow: auto; padding: 14px; background: radial-gradient(circle, rgb(255 255 255 / .8) 0 5px, transparent 5.6px) 0 0 / 40px 40px, linear-gradient(160deg, #ffe3f3, #f4f9d8 70%); overscroll-behavior: contain; }
 .car-vacio { display: grid; justify-items: center; gap: 4px; padding: 26px 8px 18px; text-align: center; font-weight: 800; color: #8a3a74; }

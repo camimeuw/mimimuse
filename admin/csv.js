@@ -44,7 +44,7 @@
     const [cab = [], ...cuerpo] = filas, col = {};
     cab.forEach((h, i) => { const campo = ALIAS[norm(h)]; if (campo && !(campo in col)) col[campo] = i; });
     const errores = [], productos = [];
-    if (!('nombre' in col) || !('precio' in col)) return { productos, errores: [{ fila: 1, msg: `Faltan columnas: la primera fila tiene que tener al menos «nombre» y «precio». Descargá la planilla de ejemplo.` }], columnas: col };
+    if (!('nombre' in col) || !('precio' in col)) return { productos, errores: [{ fila: 1, msg: `Faltan columnas: la primera fila tiene que tener al menos «nombre» y «precio». Descarga la planilla de ejemplo.` }], columnas: col };
     cuerpo.forEach((f, k) => {
       const fila = k + 2, get = (c) => (c in col ? (f[col[c]] ?? '').trim() : undefined);
       const nombre = get('nombre'), precio = numero(get('precio'));

@@ -49,8 +49,8 @@ $('#f-entrar').addEventListener('submit', async (e) => {
 });
 $('#olvide').addEventListener('click', async () => {
   const email = $('#email').value.trim();
-  if (!email) { $('#e-entrar').textContent = 'Escribí tu email arriba y volvé a tocar «Olvidé mi clave».'; return; }
-  try { await DB.recuperarClave(email); $('#e-entrar').textContent = ''; aviso('Te mandamos un mail para poner una clave nueva. Mirá también el correo no deseado.'); }
+  if (!email) { $('#e-entrar').textContent = 'Escribe tu email arriba y vuelve a tocar «Olvidé mi clave».'; return; }
+  try { await DB.recuperarClave(email); $('#e-entrar').textContent = ''; aviso('Te mandamos un mail para poner una clave nueva. Mira también el correo no deseado.'); }
   catch (err) { $('#e-entrar').textContent = err.message; }
 });
 
@@ -72,7 +72,7 @@ function bloquear(on) {
 // vacio = confirma que la lista puede quedar vacía
 const poner = (productos) => productos.length ? [{ op: 'poner', productos }] : [];
 async function guardarTodo(msg, { cambios, vacio = false } = {}) {
-  if (ocupado) throw new Error('Todavía se está guardando. Esperá un momento.');
+  if (ocupado) throw new Error('Todavía se está guardando. Espera un momento.');
   ocupado = true; bloquear(true); aviso('Guardando…');
   try {
     const d = await api('cambios', { rev, cambios, confirmarVacio: vacio });
@@ -163,7 +163,7 @@ function mover(p, vecino) {
   return reordenar(copia);
 }
 async function eliminar(p) {
-  if (!confirm(`¿Eliminar "${p.nombre}"? Va a la papelera: lo podés recuperar desde «Papelera».`)) return;
+  if (!confirm(`¿Eliminar "${p.nombre}"? Va a la papelera: lo puedes recuperar desde «Papelera».`)) return;
   const antes = items;
   items = items.filter((x) => x !== p);
   try { await guardarTodo('Producto eliminado.', { cambios: [{ op: 'quitar', ids: [p.id] }], vacio: !items.length }); } catch (err) { items = antes; pintar(); aviso(err.message, true); }
@@ -228,7 +228,7 @@ $('#masivo').addEventListener('click', (e) => {
   else if (m === 'cat' || m === 'of') abrirMasivo(m);
   else if (m === 'eliminar') {
     const n = sel.size;
-    if (!confirm(`¿Eliminar ${n} producto${n === 1 ? '' : 's'}? Van a la papelera: los podés recuperar desde «Papelera».`)) return;
+    if (!confirm(`¿Eliminar ${n} producto${n === 1 ? '' : 's'}? Van a la papelera: los puedes recuperar desde «Papelera».`)) return;
     const antes = items, ids = [...sel]; items = items.filter((p) => !sel.has(p.id));
     guardarTodo(`Eliminados (${n})`, { cambios: [{ op: 'quitar', ids }], vacio: !items.length }).then(() => { sel.clear(); pintar(); }, (err) => { items = antes; pintar(); aviso(err.message, true); });
   }
@@ -241,7 +241,7 @@ function abrirEditor(i, base = null) {
   editandoIdx = i;
   edit = base ? structuredClone(base) : i < 0 ? vacio() : structuredClone(items[i]);
   edit.thumbs = edit.imgs.map((_, k) => edit.thumbs?.[k] || '');   // productos viejos sin miniaturas
-  $('#t-editor').textContent = base ? 'Duplicar producto: revisá el nombre y las fotos' : i < 0 ? 'Nuevo producto' : 'Editar producto';
+  $('#t-editor').textContent = base ? 'Duplicar producto: revisa el nombre y las fotos' : i < 0 ? 'Nuevo producto' : 'Editar producto';
   $('#p-nombre').value = edit.nombre; $('#p-precio').value = edit.precio; $('#p-antes').value = edit.precioAntes ?? '';
   $('#p-cat').value = edit.cat; $('#p-sub').value = edit.sub; $('#p-desc').value = edit.desc;
   $('#p-agotado').checked = edit.agotado; $('#p-activo').checked = edit.activo;
@@ -260,7 +260,7 @@ function chips() {
   talles.replaceChildren(...edit.talles.map((t) => {
     const ag = edit.tallesAgotados.includes(t);
     const b = el('button', { type: 'button', textContent: t, title: 'Marcar o desmarcar agotado' });
-    b.setAttribute('aria-pressed', ag); b.setAttribute('aria-label', `Talle ${t}${ag ? ', agotado' : ''}. Tocá para cambiar`);
+    b.setAttribute('aria-pressed', ag); b.setAttribute('aria-label', `Talle ${t}${ag ? ', agotado' : ''}. Toca para cambiar`);
     b.addEventListener('click', () => { edit.tallesAgotados = ag ? edit.tallesAgotados.filter((x) => x !== t) : [...edit.tallesAgotados, t]; chips(); });
     const x = el('button', { type: 'button', className: 'x', textContent: '×' });
     x.setAttribute('aria-label', `Quitar talle ${t}`);
@@ -357,7 +357,7 @@ $('#f-prod').addEventListener('submit', async (e) => {
     cat: $('#p-cat').value, sub: $('#p-sub').value, desc: $('#p-desc').value,
     agotado: $('#p-agotado').checked, activo: $('#p-activo').checked,
   });
-  if (subiendo) { $('#e-error').textContent = 'Esperá a que termine de subir la foto y volvé a guardar.'; return; }
+  if (subiendo) { $('#e-error').textContent = 'Espera a que termine de subir la foto y vuelve a guardar.'; return; }
   const antes = items.slice();
   if (editandoIdx < 0) items.push(edit); else items[editandoIdx] = edit;
   try { await guardarTodo('Producto guardado', { cambios: poner([edit]), nota: `${editandoIdx < 0 ? 'Creó' : 'Editó'} «${edit.nombre}»` }); $('#editor').close(); }
@@ -469,7 +469,7 @@ $('#i-importar').addEventListener('click', async () => {
       } catch (err) {
         if (err.autenticacion) { cancelaImport = true; break; }
         fallos.push(`${nombre}: ${err.message}`);
-        if (++seguidos >= 5) { cancelaImport = true; $('#i-error').textContent = 'Se cortó la conexión: revisá tu internet y volvé a intentar.'; }
+        if (++seguidos >= 5) { cancelaImport = true; $('#i-error').textContent = 'Se cortó la conexión: revisa tu internet y vuelve a intentar.'; }
       }
       barra.value = ++hechas; estado(`Preparando las fotos: ${hechas} de ${total}…`);
     }

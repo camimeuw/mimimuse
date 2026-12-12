@@ -85,19 +85,13 @@ function sumarProductos() {
   PARTES.forEach((k) => { ROPA[k] = ROPA[k].filter((it) => !it.id); });          // por si la lista se carga otra vez
   (window.Tienda ? Tienda.todos() : []).filter((p) => !p.agotado && (p.thumbs[0] || p.imgs[0])).forEach((p) => {
     const v = dondeVa(p);
-    if (v && PARTES.includes(v.parte)) ROPA[v.parte].push({ nombre: p.nombre, id: p.id, caja: v.caja, ref: p.thumbs[0] || p.imgs[0], src: '', aj: { x: 0, y: 0 } });
+    if (v && PARTES.includes(v.parte)) ROPA[v.parte].push({ nombre: p.nombre, id: p.id, caja: v.caja, ref: p.thumbs[0] || p.imgs[0], src: '' });
   });
   PARTES.forEach((k) => { if (elegida[k] >= ROPA[k].length) elegida[k] = 0; });
   if (!ROPA[activa].length) activa = PARTES.find((k) => ROPA[k].length) || activa;
   marcar(); mostrarRopa();
 }
 document.addEventListener('tienda:lista', sumarProductos);
-
-// Dónde se arrastró cada prenda lo guarda la propia prenda: queda donde la dejás mientras dura la visita
-const poner = (k) => {
-  const a = ROPA[k][elegida[k]]?.aj || { x: 0, y: 0 };
-  capas[k].style.translate = `${a.x}px ${a.y}px`;
-};
 
 function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nombre y lo pisaba
   PARTES.forEach((k) => {
@@ -120,7 +114,6 @@ function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nom
     if (capaK.getAttribute('src') !== item.src && !calm.matches) restart(capaK, 'aparece');   // la prenda nueva aparece con un fundido
     capaK.src = item.src;
     capaK.alt = item.nombre;
-    poner(k);
     textos[k].textContent = `${item.nombre} ${elegida[k] + 1}/${ROPA[k].length}`;
     if (minis[k]) {                                                 // la miniatura del closet es la prenda puesta (la del producto, entera)
       minis[k].style.backgroundImage = `url("${item.src}")`;
@@ -137,7 +130,6 @@ function actualizarVer() {
   if (item?.id) { ver.textContent = `ver ${item.nombre}`; ver.dataset.id = item.id; }
 }
 dressup.querySelector('#ver-prenda').addEventListener('click', (e) => { const id = e.currentTarget.dataset.id; Tienda.abrir(Number.isNaN(+id) ? id : +id); });
-const mover = (k, x, y) => { const a = ROPA[k][elegida[k]].aj; a.x = x; a.y = y; poner(k); };
 
 function cambiar(parte, d) {
   const n = ROPA[parte]?.length;
@@ -150,20 +142,20 @@ function cambiar(parte, d) {
 mostrarRopa();
 if (window.Tienda && Tienda.listo()) sumarProductos();
 
-// ---- Arrastrar prendas (la modelo no se mueve). Se escucha en todo el escenario: así una prenda que salió de la muñeca se puede volver a agarrar ----
+// ---- Tocar una prenda de la tienda abre su tarjeta. Las prendas no se mueven: quedan siempre en su lugar sobre la modelo ----
 const px = document.createElement('canvas');
 px.width = px.height = 1;
 const pctx = px.getContext('2d', { willReadFrequently: true });
 
-// ¿La prenda `k` tiene algo dibujado justo bajo el puntero? Se deshace el movimiento, el giro y el tamaño de la prenda y se mira la transparencia de su foto.
+// ¿La prenda `k` tiene algo dibujado justo bajo el puntero? Se mira la transparencia de su foto (la foto queda centrada y entera en su caja).
 function toca(k, e) {
   const item = ROPA[k][elegida[k]];
   if (!item || !item.src) return false;
-  const img = precargar(item.src), c = CAJAS[item.caja], a = item.aj, R = doll.getBoundingClientRect();
+  const img = precargar(item.src), c = CAJAS[item.caja], R = doll.getBoundingClientRect();
   if (!img.naturalWidth || !R.width) return false;
   const bw = R.width * c.w / 100, bh = R.height * c.h / 100;
-  const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;   // contain: la foto queda centrada en su caja
-  const fx = (e.clientX - (R.left + R.width * c.l / 100 + (bw - w) / 2 + a.x)) / w, fy = (e.clientY - (R.top + R.height * c.t / 100 + (bh - h) / 2 + a.y)) / h;
+  const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;
+  const fx = (e.clientX - (R.left + R.width * c.l / 100 + (bw - w) / 2)) / w, fy = (e.clientY - (R.top + R.height * c.t / 100 + (bh - h) / 2)) / h;
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return false;
   try {
     pctx.clearRect(0, 0, 1, 1);
@@ -173,42 +165,17 @@ function toca(k, e) {
 }
 const prendaEn = (e) => [...PARTES].reverse().find((k) => toca(k, e));   // la de más arriba gana
 
-let drag = null, miraCursor = false;
-photo.addEventListener('pointerdown', (e) => {
-  const k = prendaEn(e);
-  if (!k) return;                 // tocar la modelo no hace nada
-  const aj = ROPA[k][elegida[k]].aj;
-  drag = { k, sx: e.clientX, sy: e.clientY, ox: aj.x, oy: aj.y, max: 0 };
-  photo.setPointerCapture(e.pointerId);
-  photo.style.cursor = 'grabbing';
-});
+let miraCursor = false;
 photo.addEventListener('pointermove', (e) => {
-  if (!drag) {
-    if (e.pointerType !== 'mouse' || miraCursor) return;   // con el dedo no hay "pasar por encima"
-    miraCursor = true; const q = { clientX: e.clientX, clientY: e.clientY };
-    requestAnimationFrame(() => { miraCursor = false; photo.style.cursor = prendaEn(q) ? 'grab' : 'default'; });
-    return;
-  }
-  drag.max = Math.max(drag.max, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy));
-  const lim = { x: photo.clientWidth, y: photo.clientHeight };
-  mover(drag.k,
-    Math.max(-lim.x, Math.min(lim.x, drag.ox + e.clientX - drag.sx)),
-    Math.max(-lim.y, Math.min(lim.y, drag.oy + e.clientY - drag.sy)));
+  if (e.pointerType !== 'mouse' || miraCursor) return;   // con el dedo no hay "pasar por encima"
+  miraCursor = true; const q = { clientX: e.clientX, clientY: e.clientY };
+  requestAnimationFrame(() => { miraCursor = false; const k = prendaEn(q); photo.style.cursor = k && ROPA[k][elegida[k]]?.id ? 'pointer' : 'default'; });
 });
-// Táctil: el scroll de la página solo se frena si el dedo agarra una prenda
-photo.addEventListener('touchstart', (e) => { if (prendaEn(e.touches[0])) e.preventDefault(); }, { passive: false });
-
-const soltar = (e) => {
-  if (!drag) return;
-  const { k, max } = drag;
-  drag = null;
-  photo.style.cursor = 'default';
-  // Un toque (sin arrastrar) sobre una prenda de la tienda abre la tarjeta de ese producto
-  const item = ROPA[k][elegida[k]];
-  if (e.type === 'pointerup' && max < 8 && item?.id) Tienda.abrir(item.id);
-};
-photo.addEventListener('pointerup', soltar);
-photo.addEventListener('pointercancel', soltar);
+photo.addEventListener('click', (e) => {
+  const k = prendaEn(e);
+  const item = k && ROPA[k][elegida[k]];
+  if (item?.id) Tienda.abrir(item.id);
+});
 
 dressup.addEventListener('click', (e) => {
   const b = e.target.closest('button');

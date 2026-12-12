@@ -8,7 +8,7 @@
 /* ---------- Fondo de la página (una imagen fija detrás de todo) ---------- */
 html { background: #f7dfee; }
 body { position: relative; min-height: 100vh; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
+body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
 @media (min-width: 1000px) { body::before { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
 
 /* ---------- Medidas ---------- */
@@ -32,6 +32,22 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* Barra de arriba: carita, dirección y los tres botones (el del medio es el carrito) */
 .v-barra { display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: max(46px, calc(var(--u) * 60)); padding: 0 calc(var(--u) * 14); background: #f7fcde; border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; }
 .v-gato { flex: none; display: block; height: calc(var(--u) * 36); width: auto; }
+
+/* Menú del gatito (arriba a la izquierda): como el menú de inicio de una compu */
+.v-barra { position: relative; z-index: 30; }
+.menu-btn { flex: none; display: block; padding: 0; border: 0; background: none; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.menu-btn:focus-visible { outline: 3px dashed #d63fa6; outline-offset: 3px; }
+.menu-mimi { position: absolute; left: calc(var(--u) * 10); top: calc(100% + 8px); z-index: 40; min-width: max(200px, calc(var(--u) * 250)); padding: 6px; background: #f7fcde; border: 3px solid #17080f; border-radius: 18px; box-shadow: 5px 5px 0 #f4a3ec; }
+.menu-mimi[hidden] { display: none; }
+.menu-mimi:not([hidden]) { animation: menu-abre .22s cubic-bezier(.22, .61, .36, 1) both; transform-origin: 18% 0; }
+@keyframes menu-abre { from { opacity: 0; scale: .96; } }
+.menu-mimi ul { list-style: none; margin: 0; padding: 0; }
+.menu-mimi li + li { border-top: 2px dotted #e3a6d6; }
+.menu-mimi button, .menu-mimi a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 12px; font: 700 max(16px, calc(var(--u) * 22)) / 1.1 var(--titulo); text-transform: lowercase; text-decoration: none; text-align: left; color: #4a1c2c; background: none; border: 0; border-radius: 12px; cursor: pointer; }
+.menu-mimi button::before, .menu-mimi a::before { content: ""; flex: none; width: 12px; height: 12px; background: #ff9ad8; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.menu-mimi a small { margin-left: auto; font: 400 max(17px, calc(var(--u) * 22)) / 1 "VT323", monospace; color: #a8247a; }
+.menu-mimi button:hover, .menu-mimi a:hover, .menu-mimi button:focus-visible, .menu-mimi a:focus-visible { background: #ffd3ec; outline: none; }
+@media (prefers-reduced-motion: reduce) { .menu-mimi:not([hidden]) { animation: none; } }
 .v-url { flex: 1; min-width: 0; display: flex; align-items: center; height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 14); background: #fff; color: #222;
   border-radius: calc(var(--u) * 4); font: 400 max(12px, calc(var(--u) * 22)) / 1 "VT323", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v-ctrl { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 6); color: #111; }
@@ -41,7 +57,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .cart-count { position: absolute; top: calc(var(--u) * 2); right: calc(var(--u) * -2); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #d63fa6; color: #fff;
   font: 800 11px / 18px var(--fuente); text-align: center; }
 .cart-count[hidden] { display: none; }
-.cart:hover svg { translate: 0 calc(var(--u) * -2); } .cart svg { transition: translate .15s; }
 
 /* Franja del reloj: la imagen de la plantilla (negro con puntitos y la píldora rayada); la hora va encima */
 .v-hora { display: flex; align-items: center; aspect-ratio: 961 / 105; padding-left: 5.4%; background: url("../assets/portada/hora.webp") center / 100% 100% no-repeat; }
@@ -134,7 +149,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
   background: radial-gradient(circle at 50% 35%, #fff 0 46%, #ffe8f5 100%);
   box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 7) #f6cbe4, 0 calc(var(--u) * 7) calc(var(--u) * 14) rgb(205 110 165 / .35); transition: box-shadow .15s, translate .1s; -webkit-tap-highlight-color: transparent; }
 .pieza[aria-pressed="true"] { box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 8.5) #d453a8, 0 calc(var(--u) * 9) calc(var(--u) * 18) rgb(205 80 160 / .45); }
-.pieza:hover { translate: 0 calc(var(--u) * -2); } .pieza:active { translate: 0 calc(var(--u) * 1); }
+.pieza:active { translate: 0 calc(var(--u) * 1); }
 .pieza:focus-visible { outline: 3px dashed #7e1257; outline-offset: calc(var(--u) * 10); }
 .mini-prenda { position: absolute; inset: calc(var(--u) * 5); background-repeat: no-repeat; pointer-events: none; }
 /* La miniatura es la misma imagen de la prenda, recortada sobre la parte del cuerpo que cubre (sin archivos extra) */
@@ -170,27 +185,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .scene-btns button:active, .flecha-g:active { translate: 0 2px; }
 .scene-btns button:focus-visible, .flecha-g:focus-visible { outline: 3px dashed #7e1257; outline-offset: 2px; }
 
-/* Fondos del juego: el primero es el pastel con lunares; los demás son los gifs que pasó la dueña (las flechas «O.u.O Mode» pasan por ellos, en este orden) */
-.dressup[data-scene="1"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa.gif"); }
-.dressup[data-scene="2"] { --escena: #9e85ac url("../assets/fondos/brillos-lila.gif"); }
-.dressup[data-scene="3"] { --escena: #d7b058 url("../assets/fondos/dorado.gif"); }
-.dressup[data-scene="4"] { --escena: #fae1fb url("../assets/fondos/corazones-lila.gif"); }
-.dressup[data-scene="5"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa.gif"); }
-.dressup[data-scene="6"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro.gif"); }
-.dressup[data-scene="7"] { --escena: #ffdaed url("../assets/fondos/corazoncitos.gif"); }
-.dressup[data-scene="8"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa.gif"); }
-.dressup[data-scene="9"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo.gif"); }
-/* En el celu y con «reducir movimiento» los fondos van quietos (primer cuadro del gif): un gif que se repite sobre un área grande se repinta entero en cada cuadro */
-@media (max-width: 999px), (prefers-reduced-motion: reduce) {
-  .dressup[data-scene="1"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa-quieto.webp"); }
-  .dressup[data-scene="2"] { --escena: #9e85ac url("../assets/fondos/brillos-lila-quieto.webp"); }
-  .dressup[data-scene="3"] { --escena: #d7b058 url("../assets/fondos/dorado-quieto.webp"); }
-  .dressup[data-scene="4"] { --escena: #fae1fb url("../assets/fondos/corazones-lila-quieto.webp"); }
-  .dressup[data-scene="5"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa-quieto.webp"); }
-  .dressup[data-scene="6"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro-quieto.webp"); }
-  .dressup[data-scene="8"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa-quieto.webp"); }
-  .dressup[data-scene="9"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo-quieto.webp"); }
-}
+/* Fondos del juego: el primero es el pastel con lunares; los demás son los que pasó la dueña (las flechas «O.u.O Mode» pasan por ellos, en este orden). Van quietos: solo el primer cuadro de cada gif */
+.dressup[data-scene="1"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa-quieto.webp"); }
+.dressup[data-scene="2"] { --escena: #9e85ac url("../assets/fondos/brillos-lila-quieto.webp"); }
+.dressup[data-scene="3"] { --escena: #d7b058 url("../assets/fondos/dorado-quieto.webp"); }
+.dressup[data-scene="4"] { --escena: #fae1fb url("../assets/fondos/corazones-lila-quieto.webp"); }
+.dressup[data-scene="5"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa-quieto.webp"); }
+.dressup[data-scene="6"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro-quieto.webp"); }
+.dressup[data-scene="7"] { --escena: #ffdaed url("../assets/fondos/corazoncitos.gif"); }   /* este gif tiene un solo cuadro: ya es quieto */
+.dressup[data-scene="8"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa-quieto.webp"); }
+.dressup[data-scene="9"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo-quieto.webp"); }
 
 /* ---------- Productos (dentro de la ventana, en lugar del juego) ---------- */
 .v-productos { padding: calc(var(--u) * 12) calc(var(--u) * 12) max(44px, calc(var(--u) * 48)); background: var(--pastel); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); overflow-x: clip; }
@@ -212,7 +216,6 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 .pie-mail + .pie-mail { display: table; margin-inline: auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; } .pie-mail + .pie-mail a { padding: 0; background: none; }
 .pie-mail a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
 .pie-mail a:hover { color: var(--fucsia); }
-@media (max-width: 999px) { .caen { display: none; } }
 
 /* La monita del banner flota todo el tiempo */
 .v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; }
@@ -224,5 +227,4 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 @media (prefers-reduced-motion: reduce) {
   .v-mona, .v-titulo { animation: none; }
   .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .scene-btns button, .flecha-g, .cart svg { transition: none; }
-  .pieza:hover, .cart:hover svg { translate: none; }
 }

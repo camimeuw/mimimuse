@@ -1,0 +1,5 @@
+# Mimi Muse: se puede entrar a toda la tienda. El panel (/admin/) tiene su propia marca "noindex".
+User-agent: *
+Allow: /
+
+Sitemap: https://mimimuse.pages.dev/sitemap.xml

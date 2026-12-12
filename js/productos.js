@@ -20,6 +20,12 @@ const descuento = (p) => Math.round((1 - p.precio / p.precioAntes) * 100);
 const precioHtml = (p) => (enOferta(p) ? `${money(p.precio)} <s>${money(p.precioAntes)}</s>` : money(p.precio));
 
 // ---------- Tarjetas ----------
+// Las fotos se bajan de Firebase solo cuando la tarjeta se ve (o está por verse): así la portada carga rápido en el celu
+const alVer = 'IntersectionObserver' in window ? new IntersectionObserver((vistos) => vistos.forEach((v) => {
+  if (v.isIntersecting) { alVer.unobserve(v.target); DB.pintarFoto(v.target, v.target.dataset.foto); }
+}), { rootMargin: '400px 0px' }) : null;
+const pintarFoto = (img) => (alVer ? alVer.observe(img) : DB.pintarFoto(img, img.dataset.foto));
+
 function render() {
   vista.slice(shown, shown + PAGE).forEach((p, k) => {
     const i = shown + k, w = SIZES[i % SIZES.length], r = rng(p.id * 7919 + 13);
@@ -39,7 +45,7 @@ function render() {
       </div></div>
       <button type="button" class="abrir" data-i="${i}" aria-label="Ver ${esc(p.nombre)}"></button>`;
     catalog.appendChild(li);
-    li.querySelectorAll('img[data-foto]').forEach((img) => DB.pintarFoto(img, img.dataset.foto));   // las fotos se bajan de Firebase de a una
+    li.querySelectorAll('img[data-foto]').forEach(pintarFoto);
   });
   shown = Math.min(shown + PAGE, vista.length);
   more.hidden = shown >= vista.length;

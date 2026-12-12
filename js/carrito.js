@@ -119,6 +119,22 @@
 
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Aviso suave al agregar: dice cuánto lleva y deja ir al carrito o seguir mirando
+  let aviso = null, avisoReloj;
+  function avisar() {
+    if (!aviso) {
+      aviso = document.createElement('div');
+      aviso.className = 'aviso-car'; aviso.setAttribute('role', 'status');
+      aviso.innerHTML = '<span class="aviso-txt"><b>agregado ♡</b><small></small></span><button type="button" class="aviso-ver">ver carrito</button>';
+      aviso.querySelector('.aviso-ver').addEventListener('click', () => { aviso.classList.remove('visible'); abrir(); });
+      document.body.append(aviso);
+    }
+    const n = cantidad();
+    aviso.querySelector('small').textContent = `llevas ${n} producto${n === 1 ? '' : 's'}`;
+    reinicia(aviso, 'visible');
+    clearTimeout(avisoReloj); avisoReloj = setTimeout(() => aviso.classList.remove('visible'), 4500);
+  }
+
   function cerrar() {
     if (!dialogo.open || dialogo.classList.contains('cerrando')) return;
     if (quieto()) return dialogo.close();
@@ -165,5 +181,5 @@
   try { const q = new URLSearchParams(location.search).get('codigo'); if (q) aplicarCodigo(q, true); } catch { /* sin link con código */ }
 
   pintarContador();
-  window.Carrito = { agregar, celebrar, abrir, pintar, cantidad: () => cantidad() };
+  window.Carrito = { agregar, celebrar, avisar, abrir, pintar, cantidad: () => cantidad() };
 })();

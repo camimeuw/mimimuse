@@ -196,11 +196,12 @@ async function cargar() {
 window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado, todos: () => todos, abrir: (id) => { const p = todos.find((x) => x.id === id); if (p) abrir(p); } };
 cargar();
 
-// Celular: el botón de arriba del juego abre los productos (flotando) y vuelve al dress up
+// El botón de arriba del juego abre los productos y vuelve al dress up. `antes` corre justo antes del cambio (el menú lo usa para filtrar por categoría)
 const btn = document.querySelector('#btn-productos');
-btn.addEventListener('click', () => {
+function vistaProductos(abierto, antes) {
   const cambiar = () => {
-    const abierto = document.body.classList.toggle('ver-productos');
+    antes?.();
+    document.body.classList.toggle('ver-productos', abierto);
     btn.textContent = abierto ? '← volver al dress up' : 'ver todos los productos →';
     btn.setAttribute('aria-expanded', abierto);
     window.scrollTo(0, 0);                          // siempre arriba de todo
@@ -208,4 +209,13 @@ btn.addEventListener('click', () => {
   // Con View Transitions la pantalla se funde sola; sin ellas el cambio es directo
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(cambiar);
   else cambiar();
+}
+btn.addEventListener('click', () => vistaProductos(!document.body.classList.contains('ver-productos')));
+
+// Para el menú del gatito: las categorías que hay y abrir los productos ya filtrados
+Tienda.categorias = () => ({ cats: unicos(todos.map((p) => p.cat)), oferta: todos.some(enOferta) });
+Tienda.ver = (cambios = {}) => vistaProductos(true, () => {
+  busca(false);
+  Object.assign(f, { cat: '', sub: '', q: '', oferta: false }, cambios);
+  aplicar();
 });

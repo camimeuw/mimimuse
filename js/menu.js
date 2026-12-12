@@ -18,6 +18,7 @@
 
   const abrir = (si) => {
     menu.hidden = !si;
+    if (!si) desplegar(false);
     btn.setAttribute('aria-expanded', si);
     if (si) menu.querySelector('button, a')?.focus({ preventScroll: true });
   };
@@ -28,10 +29,24 @@
   const suave = calmo ? 'auto' : 'smooth';
   const acciones = {
     inicio() { alJuego(); window.scrollTo({ top: 0, behavior: suave }); },
-    productos() { if (!enProductos()) botonProductos.click(); else window.scrollTo({ top: 0, behavior: suave }); },
     dressup() { const ir = () => document.querySelector('#dressup')?.scrollIntoView({ behavior: suave, block: 'start' }); if (enProductos()) { alJuego(); setTimeout(ir, 550); } else ir(); },
     carrito() { document.querySelector('.cart')?.click(); },
   };
+
+  // "ver productos" despliega las categorías aquí mismo; al elegir una se abre el listado ya filtrado
+  const prod = menu.querySelector('#menu-prod'), cats = menu.querySelector('#menu-cats'), sub = menu.querySelector('#menu-sub');
+  const hacerCats = () => {
+    const { cats: lista, oferta } = window.Tienda?.categorias?.() || { cats: [], oferta: false };
+    const fila = (texto, datos) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = texto; Object.assign(b.dataset, datos); li.append(b); return li; };
+    cats.replaceChildren(fila('todos los productos', { cat: '' }), ...(oferta ? [fila('en oferta', { oferta: '1' })] : []), ...lista.map((c) => fila(c, { cat: c })));
+  };
+  const desplegar = (si) => { if (si) hacerCats(); sub.classList.toggle('abierto', si); sub.inert = !si; prod.setAttribute('aria-expanded', si); };
+  prod.addEventListener('click', () => desplegar(!sub.classList.contains('abierto')));
+  cats.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    cerrar(false);
+    window.Tienda?.ver(b.dataset.oferta ? { oferta: true } : { cat: b.dataset.cat });
+  });
 
   btn.addEventListener('click', () => abrir(menu.hidden));
   menu.addEventListener('click', (e) => {
@@ -43,7 +58,7 @@
     if (menu.hidden) return;
     if (e.key === 'Escape') { e.stopPropagation(); cerrar(true); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      const items = [...menu.querySelectorAll('button, a')].filter((n) => !n.closest('[hidden]'));
+      const items = [...menu.querySelectorAll('button, a')].filter((n) => !n.closest('[hidden], [inert]'));
       const i = items.indexOf(document.activeElement);
       items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
       e.preventDefault();

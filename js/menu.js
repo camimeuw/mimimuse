@@ -41,7 +41,7 @@
   const hacerCats = () => {
     const { cats: lista, oferta } = window.Tienda?.categorias?.() || { cats: [], oferta: false };
     const fila = (texto, datos) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = texto; Object.assign(b.dataset, datos); li.append(b); return li; };
-    cats.replaceChildren(fila('todo', { cat: '' }), ...(oferta ? [fila('en oferta', { oferta: '1' })] : []), ...lista.map((c) => fila(c, { cat: c })));
+    cats.replaceChildren(fila('todos', { cat: '' }), ...(oferta ? [fila('en oferta', { oferta: '1' })] : []), ...lista.map((c) => fila(c, { cat: c })));
   };
   const desplegar = (si) => { if (si) hacerCats(); sub.classList.toggle('abierto', si); sub.inert = !si; prod.setAttribute('aria-expanded', si); };
   prod.addEventListener('click', () => desplegar(!sub.classList.contains('abierto')));

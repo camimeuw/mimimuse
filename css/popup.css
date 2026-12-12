@@ -58,16 +58,3 @@ button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; box-shadow: 2p
 @media (prefers-reduced-motion: reduce) {
   .pp-x, .pp-minis button, button.ficha.elegible, .pp-agregar { transition: none; }
 }
-
-/* Al agregar: la foto vuela de la tarjeta al carrito y un aviso invita a seguir mirando */
-.vuelo { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; will-change: transform; }
-.vuelo .pp-foto { box-shadow: 0 12px 30px rgb(214 63 166 / .5); }
-.aviso-car { position: fixed; left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 300; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 24px); padding: 6px 8px 6px 20px;
-  background: #f7fcde; border: 3px solid #17080f; border-radius: 999px; box-shadow: 4px 4px 0 #f4a3ec; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.aviso-car.visible { opacity: 1; visibility: visible; transition: none; animation: aviso-entra .45s cubic-bezier(.34, 1.45, .5, 1) both; }
-@keyframes aviso-entra { from { opacity: 0; transform: translateY(22px) scale(.94); } }
-.aviso-txt { display: grid; gap: 1px; font-family: var(--titulo); color: #4a1c2c; }
-.aviso-txt b { font-size: 1.1rem; line-height: 1.1; }
-.aviso-txt small { font: 400 1.15rem / 1 "VT323", monospace; color: #a8247a; }
-.aviso-ver { flex: none; min-height: 40px; padding: 0 16px; font: 700 1rem var(--titulo); text-transform: lowercase; color: #d63fa6; background: #fff; border: 2.5px solid #17080f; border-radius: 999px; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .aviso-car.visible { animation: none; } .aviso-car { transition: none; } }

@@ -119,48 +119,6 @@
 
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // La foto del producto sale volando de la tarjeta hasta el carrito de arriba. Devuelve una promesa que se cumple al "aterrizar"
-  function volar(desde) {
-    const R = desde.getBoundingClientRect();
-    if (quieto() || !R.width || !desde.animate) return Promise.resolve();
-    const C = boton.getBoundingClientRect();
-    const vuelo = document.createElement('div');
-    vuelo.className = 'vuelo'; vuelo.setAttribute('aria-hidden', 'true'); vuelo.setAttribute('popover', 'manual');
-    const clon = desde.cloneNode(true);
-    clon.removeAttribute('id'); clon.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-    clon.style.cssText = `width:${R.width}px;height:${R.height}px;margin:0;visibility:visible`;
-    vuelo.style.cssText = `left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px`;
-    vuelo.append(clon);
-    if (vuelo.showPopover) { document.body.append(vuelo); try { vuelo.showPopover(); } catch { /* queda como un div normal */ } }   // el "popover" queda por encima de la tarjeta (capa superior)
-    else (desde.closest('dialog') || document.body).append(vuelo);
-    desde.style.visibility = 'hidden';                                   // la foto "se va" de la tarjeta
-    const tx = C.left + C.width / 2 - (R.left + R.width / 2);
-    const ty = Math.max(C.top + C.height / 2, 28) - (R.top + R.height / 2);   // si el carrito quedó arriba de la pantalla, vuela hacia el borde de arriba
-    const fin = Math.max(.07, 38 / R.width), arco = Math.max(0, Math.min(140, Math.abs(ty) * .25 + 50, R.top + R.height / 2 + ty * .3 - 30));   // el arco no se sale por arriba de la pantalla
-    const a = vuelo.animate([
-      { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1, offset: 0, easing: 'cubic-bezier(.3, 0, .6, 1)' },
-      { transform: `translate(${tx * .3}px, ${ty * .3 - arco}px) scale(.62) rotate(-7deg)`, opacity: 1, offset: .42, easing: 'cubic-bezier(.5, 0, .9, .7)' },
-      { transform: `translate(${tx}px, ${ty}px) scale(${fin}) rotate(9deg)`, opacity: .85, offset: 1 },
-    ], { duration: 780, fill: 'forwards' });
-    return a.finished.catch(() => {}).then(() => { vuelo.remove(); });
-  }
-
-  // Aviso suave al agregar: dice cuánto lleva y deja ir al carrito o seguir mirando
-  let aviso = null, avisoReloj;
-  function avisar() {
-    if (!aviso) {
-      aviso = document.createElement('div');
-      aviso.className = 'aviso-car'; aviso.setAttribute('role', 'status');
-      aviso.innerHTML = '<span class="aviso-txt"><b>agregado ♡</b><small></small></span><button type="button" class="aviso-ver">ver carrito</button>';
-      aviso.querySelector('.aviso-ver').addEventListener('click', () => { aviso.classList.remove('visible'); abrir(); });
-      document.body.append(aviso);
-    }
-    const n = cantidad();
-    aviso.querySelector('small').textContent = `llevas ${n} producto${n === 1 ? '' : 's'}`;
-    reinicia(aviso, 'visible');
-    clearTimeout(avisoReloj); avisoReloj = setTimeout(() => aviso.classList.remove('visible'), 4500);
-  }
-
   function cerrar() {
     if (!dialogo.open || dialogo.classList.contains('cerrando')) return;
     if (quieto()) return dialogo.close();
@@ -207,5 +165,5 @@
   try { const q = new URLSearchParams(location.search).get('codigo'); if (q) aplicarCodigo(q, true); } catch { /* sin link con código */ }
 
   pintarContador();
-  window.Carrito = { agregar, celebrar, volar, avisar, abrir, pintar, cantidad: () => cantidad() };
+  window.Carrito = { agregar, celebrar, abrir, pintar, cantidad: () => cantidad() };
 })();

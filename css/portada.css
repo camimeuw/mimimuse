@@ -43,7 +43,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 @keyframes menu-abre { from { opacity: 0; scale: .96; } }
 .menu-mimi ul { list-style: none; margin: 0; padding: 0; }
 .menu-lista { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d63fa6 transparent; }
-.menu-pie { flex: none; margin-top: 4px; border-top: 3px solid #17080f; }
+.menu-pie { flex: none; margin-top: 4px; border-top: 2px dotted #e3a6d6; }
 .menu-mimi li + li { border-top: 2px dotted #e3a6d6; }
 .menu-mimi button, .menu-mimi a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 12px; font: 700 max(16px, calc(var(--u) * 22)) / 1.1 var(--titulo); text-transform: lowercase; text-decoration: none; text-align: left; color: #4a1c2c; background: none; border: 0; border-radius: 12px; cursor: pointer; }
 .menu-mimi button::before, .menu-mimi a::before { content: ""; flex: none; width: 12px; height: 12px; background: #ff9ad8; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
@@ -224,8 +224,9 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 .v-pie { margin-top: 16px; text-align: center; }
 .pie-mail { margin: 0 0 8px; font-size: .95rem; }
 .pie-mail a { display: inline-block; padding: 6px 16px; background: rgb(255 255 255 / .88); border-radius: 999px; }
-.pie-mail + .pie-mail { display: table; margin-inline: auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; } .pie-mail + .pie-mail a { padding: 0; background: none; }
-.pie-mail a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
+.pie-contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+.pie-credito { display: table; margin: 0 auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; } .pie-credito a { padding: 0; background: none; }
+.pie-mail a, .pie-credito a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
 .pie-mail a:hover { color: var(--fucsia); }
 
 /* La monita del banner flota todo el tiempo */

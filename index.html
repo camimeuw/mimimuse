@@ -40,12 +40,14 @@
       <div class="v-barra">
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-haspopup="true" aria-expanded="false" aria-controls="menu-mimi"><img class="v-gato" src="assets/portada/gato.webp" alt="" width="174" height="57"></button>
         <nav class="menu-mimi" id="menu-mimi" aria-label="Menú" hidden>
-          <ul>
+          <ul class="menu-lista">
             <li><button type="button" data-ir="inicio">inicio</button></li>
             <li><button type="button" id="menu-prod" class="menu-mas" aria-expanded="false" aria-controls="menu-cats">ver productos</button>
-              <ul id="menu-cats" hidden></ul></li>
+              <div class="menu-sub" id="menu-sub" inert><ul id="menu-cats"></ul></div></li>
             <li><button type="button" data-ir="dressup">play dress up</button></li>
             <li><button type="button" data-ir="carrito">mi carrito</button></li>
+          </ul>
+          <ul class="menu-pie">
             <li><a href="https://instagram.com/mimi.muse.4girls" target="_blank" rel="noopener">instagram</a></li>
             <li id="menu-wa" hidden><a href="#" target="_blank" rel="noopener">whatsapp<small></small></a></li>
           </ul>

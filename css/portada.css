@@ -37,11 +37,13 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .v-barra { position: relative; z-index: 30; }
 .menu-btn { flex: none; display: block; padding: 0; border: 0; background: none; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .menu-btn:focus-visible { outline: 3px dashed #d63fa6; outline-offset: 3px; }
-.menu-mimi { position: absolute; left: calc(var(--u) * 10); top: calc(100% + 8px); z-index: 40; min-width: max(200px, calc(var(--u) * 250)); padding: 6px; max-height: min(72dvh, 560px); overflow-y: auto; background: #f7fcde; border: 3px solid #17080f; border-radius: 18px; box-shadow: 5px 5px 0 #f4a3ec; }
+.menu-mimi { position: absolute; left: calc(var(--u) * 10); top: calc(100% + 8px); z-index: 40; min-width: max(200px, calc(var(--u) * 250)); padding: 6px; max-height: min(72dvh, 560px); flex-direction: column; background: #f7fcde; border: 3px solid #17080f; border-radius: 18px; box-shadow: 5px 5px 0 #f4a3ec; }
 .menu-mimi[hidden] { display: none; }
-.menu-mimi:not([hidden]) { animation: menu-abre .22s cubic-bezier(.22, .61, .36, 1) both; transform-origin: 18% 0; }
+.menu-mimi:not([hidden]) { display: flex; animation: menu-abre .22s cubic-bezier(.22, .61, .36, 1) both; transform-origin: 18% 0; }
 @keyframes menu-abre { from { opacity: 0; scale: .96; } }
 .menu-mimi ul { list-style: none; margin: 0; padding: 0; }
+.menu-lista { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d63fa6 transparent; }
+.menu-pie { flex: none; margin-top: 4px; border-top: 3px solid #17080f; }
 .menu-mimi li + li { border-top: 2px dotted #e3a6d6; }
 .menu-mimi button, .menu-mimi a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 12px; font: 700 max(16px, calc(var(--u) * 22)) / 1.1 var(--titulo); text-transform: lowercase; text-decoration: none; text-align: left; color: #4a1c2c; background: none; border: 0; border-radius: 12px; cursor: pointer; }
 .menu-mimi button::before, .menu-mimi a::before { content: ""; flex: none; width: 12px; height: 12px; background: #ff9ad8; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
@@ -49,12 +51,14 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .menu-mimi button:hover, .menu-mimi a:hover, .menu-mimi button:focus-visible, .menu-mimi a:focus-visible { background: #ffd3ec; outline: none; }
 .menu-mimi .menu-mas::after { content: ""; margin-left: auto; width: 9px; height: 9px; border: solid #4a1c2c; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .2s; }
 .menu-mimi .menu-mas[aria-expanded="true"]::after { rotate: -135deg; translate: 0 2px; }
-.menu-mimi #menu-cats { padding: 0 0 6px 22px; }
-.menu-mimi #menu-cats[hidden] { display: none; }
+.menu-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.22, .61, .36, 1); }
+.menu-sub.abierto { grid-template-rows: 1fr; }
+.menu-sub > ul { min-height: 0; overflow: hidden; }
 .menu-mimi #menu-cats li + li { border-top: 0; }
-.menu-mimi #menu-cats button { min-height: 40px; font-size: max(15px, calc(var(--u) * 19)); color: #7a2e63; }
+.menu-mimi #menu-cats li:last-child { margin-bottom: 6px; }
+.menu-mimi #menu-cats button { min-height: 40px; padding-left: 34px; font-size: max(15px, calc(var(--u) * 19)); color: #7a2e63; }
 .menu-mimi #menu-cats button::before { width: 8px; height: 8px; background: #d63fa6; }
-@media (prefers-reduced-motion: reduce) { .menu-mimi:not([hidden]) { animation: none; } .menu-mimi .menu-mas::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-mimi:not([hidden]) { display: flex; animation: none; } .menu-mimi .menu-mas::after, .menu-sub { transition: none; } }
 .v-url { flex: 1; min-width: 0; display: flex; align-items: center; height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 14); background: #fff; color: #222;
   border-radius: calc(var(--u) * 4); font: 400 max(12px, calc(var(--u) * 22)) / 1 "VT323", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v-ctrl { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 6); color: #111; }

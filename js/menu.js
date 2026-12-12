@@ -34,14 +34,14 @@
   };
 
   // "ver productos" despliega las categorías aquí mismo; al elegir una se abre el listado ya filtrado
-  const prod = menu.querySelector('#menu-prod'), cats = menu.querySelector('#menu-cats');
+  const prod = menu.querySelector('#menu-prod'), cats = menu.querySelector('#menu-cats'), sub = menu.querySelector('#menu-sub');
   const hacerCats = () => {
     const { cats: lista, oferta } = window.Tienda?.categorias?.() || { cats: [], oferta: false };
     const fila = (texto, datos) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = texto; Object.assign(b.dataset, datos); li.append(b); return li; };
     cats.replaceChildren(fila('todos los productos', { cat: '' }), ...(oferta ? [fila('en oferta', { oferta: '1' })] : []), ...lista.map((c) => fila(c, { cat: c })));
   };
-  const desplegar = (si) => { if (si) hacerCats(); cats.hidden = !si; prod.setAttribute('aria-expanded', si); };
-  prod.addEventListener('click', () => desplegar(cats.hidden));
+  const desplegar = (si) => { if (si) hacerCats(); sub.classList.toggle('abierto', si); sub.inert = !si; prod.setAttribute('aria-expanded', si); };
+  prod.addEventListener('click', () => desplegar(!sub.classList.contains('abierto')));
   cats.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     cerrar(false);
@@ -58,7 +58,7 @@
     if (menu.hidden) return;
     if (e.key === 'Escape') { e.stopPropagation(); cerrar(true); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      const items = [...menu.querySelectorAll('button, a')].filter((n) => !n.closest('[hidden]'));
+      const items = [...menu.querySelectorAll('button, a')].filter((n) => !n.closest('[hidden], [inert]'));
       const i = items.indexOf(document.activeElement);
       items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
       e.preventDefault();

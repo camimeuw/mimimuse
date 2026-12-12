@@ -10,10 +10,13 @@
   // WhatsApp: el número sale de data/config.js (sin él, la opción no aparece)
   const num = typeof WHATSAPP !== 'undefined' ? String(WHATSAPP).replace(/\D/g, '') : '';
   if (num) {
+    const bonito = num.length > 9 ? `+${num.slice(0, num.length - 9)} ${num.slice(-9, -6)} ${num.slice(-6, -3)} ${num.slice(-3)}` : num;
     const li = menu.querySelector('#menu-wa'), a = li.querySelector('a');
     a.href = `https://wa.me/${num}`;
-    a.querySelector('small').textContent = num.length > 9 ? `+${num.slice(0, num.length - 9)} ${num.slice(-9, -6)} ${num.slice(-6, -3)} ${num.slice(-3)}` : num;
+    a.querySelector('small').textContent = bonito;
     li.hidden = false;
+    const pie = document.querySelector('#pie-wa');                // también abajo de la página, junto al mail
+    if (pie) { pie.querySelector('a').href = a.href; pie.querySelector('a').textContent = `WhatsApp ${bonito}`; pie.hidden = false; }
   }
 
   const abrir = (si) => {
@@ -38,7 +41,7 @@
   const hacerCats = () => {
     const { cats: lista, oferta } = window.Tienda?.categorias?.() || { cats: [], oferta: false };
     const fila = (texto, datos) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = texto; Object.assign(b.dataset, datos); li.append(b); return li; };
-    cats.replaceChildren(fila('todos los productos', { cat: '' }), ...(oferta ? [fila('en oferta', { oferta: '1' })] : []), ...lista.map((c) => fila(c, { cat: c })));
+    cats.replaceChildren(fila('todo', { cat: '' }), ...(oferta ? [fila('en oferta', { oferta: '1' })] : []), ...lista.map((c) => fila(c, { cat: c })));
   };
   const desplegar = (si) => { if (si) hacerCats(); sub.classList.toggle('abierto', si); sub.inert = !si; prod.setAttribute('aria-expanded', si); };
   prod.addEventListener('click', () => desplegar(!sub.classList.contains('abierto')));

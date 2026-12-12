@@ -3,24 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mimi Muse</title>
+  <title>Mimi Muse | Tienda de ropa y accesorios kawaii para chicas</title>
+  <meta name="description" content="Mimi Muse: tienda online de ropa y accesorios kawaii para chicas. Blusas, faldas, carteras y más. Prueba looks en el dress up y haz tu pedido por WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f4a3ec">
+  <link rel="canonical" href="https://mimimuse.pages.dev/">
+
+  <!-- Al compartir el link (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mimi Muse">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:url" content="https://mimimuse.pages.dev/">
+  <meta property="og:title" content="Mimi Muse | Tienda de ropa y accesorios kawaii para chicas">
+  <meta property="og:description" content="Blusas, faldas, carteras y más. Prueba looks en el dress up y haz tu pedido por WhatsApp.">
+  <meta property="og:image" content="https://mimimuse.pages.dev/assets/og-mimimuse.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mimi, la mascota de Mimi Muse, con orejas de conejo, y el título «Welcome to Mimi Muse!»">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Íconos -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
   <link rel="preload" href="assets/fonts/Nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/intro/abierta.webp" as="image">
+  <link rel="preload" href="assets/fonts/PixelifySans-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/portada/mona.webp" as="image">
   <link rel="preload" href="assets/portada/banner-fondo.webp" as="image">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/portada.css">
   <link rel="stylesheet" href="css/popup.css">
   <link rel="stylesheet" href="css/intro.css">
-  <script>if(!/[?&]sinintro\b/.test(location.search))document.documentElement.classList.add("con-intro")</script>
+  <script>(function(){var d=document.documentElement;
+  // La bienvenida no sale con ?sinintro, si se llega desde un buscador (Google, Bing…) ni para los robots de búsqueda
+  if(/[?&]sinintro\b/.test(location.search)||/^https?:\/\/([^\/]+\.)?(google|bing|duckduckgo|ecosia|yahoo)\./i.test(document.referrer)||/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;
+  d.classList.add("con-intro");var l=document.createElement("link");l.rel="preload";l.as="image";l.href="assets/intro/abierta.webp";document.head.appendChild(l)})()</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "@id": "https://mimimuse.pages.dev/#tienda",
+    "name": "Mimi Muse",
+    "alternateName": "Mimi Muse 4 girls",
+    "url": "https://mimimuse.pages.dev/",
+    "description": "Tienda online de ropa y accesorios kawaii para chicas: blusas, faldas, carteras y más. Pedidos por WhatsApp.",
+    "logo": "https://mimimuse.pages.dev/assets/icons/apple-touch-icon.png",
+    "image": "https://mimimuse.pages.dev/assets/og-mimimuse.jpg",
+    "email": "mimimuse4girls@gmail.com",
+    "telephone": "+51915009492",
+    "sameAs": ["https://www.instagram.com/mimi.muse.4girls/"],
+    "areaServed": { "@type": "Country", "name": "Perú" },
+    "currenciesAccepted": "PEN",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+51915009492",
+      "url": "https://wa.me/51915009492",
+      "availableLanguage": "es"
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- Bienvenida: la chica guiña y se funde con el inicio (se puede saltar tocando) -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a Mimi Muse">
     <div class="intro-fondo"></div>
     <div class="intro-guino"><div class="intro-quieta">
-      <img class="abierta" src="assets/intro/abierta.webp" width="760" height="1432" alt="Mimi, una chica kawaii con capucha de conejito, apoyada en su mano">
-      <img class="cerrada" src="assets/intro/guino-ojo.webp" width="111" height="82" alt="" aria-hidden="true">
+      <img class="abierta" loading="lazy" src="assets/intro/abierta.webp" width="760" height="1432" alt="Mimi, una chica kawaii con capucha de conejito, apoyada en su mano">
+      <img class="cerrada" loading="lazy" src="assets/intro/guino-ojo.webp" width="111" height="82" alt="" aria-hidden="true">
     </div></div>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -72,7 +123,7 @@
           <svg class="v-gema" viewBox="0 0 24 24"><path d="M2.5 4h19L12 21.5z" fill="#4aa8ff" stroke="#6a3fc9" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 6.5h10L12 15z" fill="#bfe0ff"/></svg>
         </div>
         <i class="v-pensar" aria-hidden="true"></i>
-        <h1 class="v-titulo"><img src="assets/portada/titulo.webp" alt="WELCOME TO MIMI MUSE!" width="955" height="284"></h1>
+        <h1 class="v-titulo"><img src="assets/portada/titulo.webp" alt="WELCOME TO MIMI MUSE!" width="955" height="284"><span class="sr-only"> Tienda de ropa y accesorios kawaii para chicas</span></h1>
         <p class="v-sub">Encuentra todo lo que puedas imaginar, vístete para impresionar!</p>
         <img class="v-mona" src="assets/portada/mona.webp" alt="Mimi, la mascota de la tienda, con orejas de conejo" width="504" height="571">
       </header>
@@ -81,7 +132,7 @@
 
       <div class="v-fila">
         <section class="rep" id="caja" aria-label="Reproductor de música">
-          <img class="rep-img" src="assets/portada/player.webp" alt="" width="571" height="268">
+          <img class="rep-img" decoding="async" src="assets/portada/player.webp" alt="" width="571" height="268">
           <p class="rep-cancion"><span id="artista">Mimi Muse</span> - <span id="cancion" aria-live="polite">Sin canciones todavía</span></p>
           <input class="rep-seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Progreso de la canción">
           <div class="rep-barra" aria-hidden="true"><i></i></div>
@@ -116,7 +167,7 @@
             <p class="sr-only" id="anuncio" aria-live="polite"></p>
           </div>
           <div class="mimi-mode">
-            <div class="room"><img src="assets/portada/room.webp" alt="" width="236" height="180"></div>
+            <div class="room"><img decoding="async" src="assets/portada/room.webp" alt="" width="236" height="180"></div>
             <div class="scene-btns">
               <button class="scene-prev" type="button" data-scene="-1" aria-label="Fondo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
               <p class="v-mode-t">O.u.O Mode</p>

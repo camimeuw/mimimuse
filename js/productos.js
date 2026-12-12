@@ -152,6 +152,8 @@ function abrir(p) {
     Carrito.agregar({ id: p.id, nombre: p.nombre, precio: p.precio, talle: elegido.talle, color: elegido.color, foto: p.thumbs[0] || p.imgs[0] || '' });
     $p('#pp-msg').textContent = 'Agregado al carrito ♡';
     Carrito.celebrar(agregar);
+    setTimeout(cerrarPopup, 450);                                     // la tarjeta se cierra sola y un aviso invita a seguir mirando
+    setTimeout(Carrito.avisar, 800);
   };
   popup.showModal();
   popup.scrollTop = 0;

@@ -31,11 +31,10 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 
 /* Barra de arriba: carita, dirección y los tres botones (el del medio es el carrito) */
 .v-barra { display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: max(46px, calc(var(--u) * 60)); padding: 0 calc(var(--u) * 14); background: #f7fcde; border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; }
-.v-gato { flex: none; display: block; height: calc(var(--u) * 36); width: auto; }
 
 /* Menú del gatito (arriba a la izquierda): como el menú de inicio de una compu */
 .v-barra { position: relative; z-index: 30; }
-.menu-btn { flex: none; display: block; padding: 0; border: 0; background: none; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.menu-btn { flex: none; display: block; padding: calc(var(--u) * 7) calc(var(--u) * 20); border: calc(var(--u) * 3) solid #17080f; background: #ffb3df; color: #17080f; font: 700 max(14px, calc(var(--u) * 19)) / 1 var(--titulo); border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .menu-btn:focus-visible { outline: 3px dashed #d63fa6; outline-offset: 3px; }
 .menu-mimi { position: absolute; left: calc(var(--u) * 10); top: calc(100% + 8px); z-index: 40; min-width: max(200px, calc(var(--u) * 250)); padding: 6px; max-height: min(72dvh, 560px); flex-direction: column; background: #f7fcde; border: 3px solid #17080f; border-radius: 18px; box-shadow: 5px 5px 0 #f4a3ec; }
 .menu-mimi[hidden] { display: none; }
@@ -151,7 +150,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 
 /* ---------- Dress up ---------- */
 .v-dress { position: relative; }
-.dressup { --escena: var(--pastel); position: relative; display: grid; grid-template-columns: calc(var(--u) * 180) minmax(0, 1fr) calc(var(--u) * 192); grid-template-rows: auto 1fr auto;
+.dressup { --escena: var(--pastel); position: relative; display: grid; grid-template-columns: calc(var(--u) * 180) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
   column-gap: calc(var(--u) * 8); align-items: start; padding: calc(var(--u) * 22) calc(var(--u) * 14) calc(var(--u) * 16); background: var(--escena); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); }
 .v-closet-t { grid-column: 1; grid-row: 1; display: flex; justify-content: center; width: calc(var(--u) * 100); white-space: nowrap; margin: 0 0 calc(var(--u) * 8) calc(var(--u) * 80); color: #8a1a78; text-align: center; -webkit-text-stroke: calc(var(--u) * 3) #fff; paint-order: stroke fill; font: 400 max(11px, calc(var(--u) * 20)) / 1.15 "Grape Soda", var(--titulo); }
 .closet { grid-column: 1; grid-row: 2; margin-left: calc(var(--u) * 80); display: grid; gap: calc(var(--u) * 9); align-content: start; }
@@ -178,34 +177,11 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .ver-prenda[hidden] { display: none; }
 .ver-prenda:active { translate: -50% 2px; box-shadow: 0 1px 0 #111; }
 .ver-prenda:focus-visible { outline: 3px dashed #111; outline-offset: 3px; }
-.mimi-mode { grid-column: 3; grid-row: 1 / span 2; translate: calc(var(--u) * -33) 0; display: grid; justify-items: center; align-content: start; gap: calc(var(--u) * 10); padding-top: calc(var(--u) * 26); }
-.room { position: relative; width: calc(var(--u) * 147); }
-.room img { display: block; width: 100%; height: auto; filter: drop-shadow(0 calc(var(--u) * 5) calc(var(--u) * 7) rgb(205 120 80 / .3)); }
-.v-mode-t { margin: 0; white-space: nowrap; color: #8a1a78; text-align: center; text-shadow: 0 0 calc(var(--u) * 4) #fff; font: 400 max(11px, calc(var(--u) * 15)) / 1 "Grape Soda", var(--titulo); }
-.scene-btns { width: calc(var(--u) * 150); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 8); }
-.scene-btns button, .flecha-g { position: relative; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #c8a6ea; cursor: pointer; transition: translate .1s, filter .15s; -webkit-tap-highlight-color: transparent; }
-.scene-btns button { width: max(34px, calc(var(--u) * 34)); height: max(34px, calc(var(--u) * 34)); }
-.scene-btns button::after { content: ""; position: absolute; inset: -6px; }
-.scene-btns svg { width: calc(var(--u) * 24); height: calc(var(--u) * 24); min-width: 14px; min-height: 14px; }
 .flechas { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: space-between; align-items: center; margin-top: calc(var(--u) * 6); }
 .flecha-g { width: max(44px, calc(var(--u) * 46)); height: max(44px, calc(var(--u) * 46)); }
 .flecha-g svg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); min-width: 26px; min-height: 26px; }
-.scene-btns svg, .flecha-g svg { fill: currentColor; stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 1px 1px rgb(150 90 190 / .3)); }
-.scene-next svg, .flecha-g[data-paso="1"] svg { transform: scaleX(-1); }
-.scene-btns button:hover, .flecha-g:hover { filter: brightness(1.08) saturate(1.2); }
-.scene-btns button:active, .flecha-g:active { translate: 0 2px; }
-.scene-btns button:focus-visible, .flecha-g:focus-visible { outline: 3px dashed #7e1257; outline-offset: 2px; }
+.flecha-g[data-paso="1"] svg { transform: scaleX(-1); }
 
-/* Fondos del juego: el primero es el pastel con lunares; los demás son los que pasó la dueña (las flechas «O.u.O Mode» pasan por ellos, en este orden). Van quietos: solo el primer cuadro de cada gif */
-.dressup[data-scene="1"] { --escena: #e9cae1 url("../assets/fondos/brillos-rosa-quieto.webp"); }
-.dressup[data-scene="2"] { --escena: #9e85ac url("../assets/fondos/brillos-lila-quieto.webp"); }
-.dressup[data-scene="3"] { --escena: #d7b058 url("../assets/fondos/dorado-quieto.webp"); }
-.dressup[data-scene="4"] { --escena: #fae1fb url("../assets/fondos/corazones-lila-quieto.webp"); }
-.dressup[data-scene="5"] { --escena: #fed0d6 url("../assets/fondos/corazones-rosa-quieto.webp"); }
-.dressup[data-scene="6"] { --escena: #fce6f1 url("../assets/fondos/corazones-claro-quieto.webp"); }
-.dressup[data-scene="7"] { --escena: #ffdaed url("../assets/fondos/corazoncitos.gif"); }   /* este gif tiene un solo cuadro: ya es quieto */
-.dressup[data-scene="8"] { --escena: #eba0bb url("../assets/fondos/estrellas-rosa-quieto.webp"); }
-.dressup[data-scene="9"] { --escena: #f0e05e url("../assets/fondos/estrellas-amarillo-quieto.webp"); }
 
 /* ---------- Productos (dentro de la ventana, en lugar del juego) ---------- */
 .v-productos { padding: calc(var(--u) * 12) calc(var(--u) * 12) max(44px, calc(var(--u) * 48)); background: var(--pastel); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); overflow-x: clip; }
@@ -238,5 +214,5 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 
 @media (prefers-reduced-motion: reduce) {
   .v-mona, .v-titulo { animation: none; }
-  .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .scene-btns button, .flecha-g, .cart svg { transition: none; }
+  .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .flecha-g, .cart svg { transition: none; }
 }

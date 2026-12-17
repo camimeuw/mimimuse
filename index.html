@@ -89,7 +89,7 @@
     <!-- La ventana: barra del navegador, reloj, bienvenida, productos, reproductor, cinta y dress up -->
     <div class="ventana">
       <div class="v-barra">
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-haspopup="true" aria-expanded="false" aria-controls="menu-mimi"><img class="v-gato" src="assets/portada/gato.webp" alt="" width="174" height="57"></button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-haspopup="true" aria-expanded="false" aria-controls="menu-mimi">menu</button>
         <nav class="menu-mimi" id="menu-mimi" aria-label="Menú" hidden>
           <ul class="menu-lista">
             <li><button type="button" data-ir="inicio">inicio</button></li>
@@ -155,7 +155,7 @@
       <a class="v-cinta" href="#dressup" aria-label="Jugar a vestir a la modelo"><span class="v-play">play dress up !</span></a>
 
       <section class="v-dress" id="dressup" aria-label="Dress up">
-        <div class="dressup" data-scene="0">
+        <div class="dressup">
           <h2 class="v-closet-t">Mimi's Closet</h2>
           <nav class="closet" aria-label="Closet">
             <div class="pieza-wrap" data-parte="arriba"><button class="pieza" type="button" data-parte="arriba" aria-pressed="false" aria-label="Arriba"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">TOP</span><span class="prenda sr-only"></span></div>
@@ -165,14 +165,6 @@
           <div class="model">
             <div class="photo" id="escenario"><div class="doll" id="doll" role="group" aria-label="Modelo con su ropa"></div></div>
             <p class="sr-only" id="anuncio" aria-live="polite"></p>
-          </div>
-          <div class="mimi-mode">
-            <div class="room"><img decoding="async" src="assets/portada/room.webp" alt="" width="236" height="180"></div>
-            <div class="scene-btns">
-              <button class="scene-prev" type="button" data-scene="-1" aria-label="Fondo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
-              <p class="v-mode-t">O.u.O Mode</p>
-              <button class="scene-next" type="button" data-scene="1" aria-label="Fondo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
-            </div>
           </div>
           <button type="button" class="ver-prenda" id="ver-prenda" hidden></button>
           <div class="flechas">

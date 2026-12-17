@@ -137,8 +137,8 @@ body.ver-productos .v-dress { display: none; }
 
 
 /* Cambiar de look: la foto se acomoda y salen brillitos; cambiar de fondo: destello */
-.dressup::after, .room::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; }
-.dressup.flash::after, .room.flash::after { animation: flash .7s ease-out; }
+.dressup::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; }
+.dressup.flash::after { animation: flash .7s ease-out; }
 @keyframes flash { from { opacity: .4; } }
 .chispa { position: absolute; left: 50%; top: 50%; z-index: 3; width: 16px; height: 16px; margin: -8px 0 0 -8px; pointer-events: none;
   background: var(--fucsia); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
@@ -157,7 +157,7 @@ body.ver-productos .v-dress { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .chip-f, .lupa, .busca-caja { transition: none; }
   #carrito[open], #carrito.cerrando, #carrito[open]::backdrop, #carrito .car-linea, .car-vacio-ico, .pp-agregar.rebota, .cart.salta svg, .cart-count.sube, .car-paso span.sube { animation: none; }
-  .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .doll img.aparece, #popup[open], #popup[open]::backdrop, #popup.cerrando, .dressup.flash::after, .room.flash::after { animation: none; }
+  .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .doll img.aparece, #popup[open], #popup[open]::backdrop, #popup.cerrando, .dressup.flash::after { animation: none; }
 }
 
 /* Elegir talle y color, y agregar al carrito */
@@ -210,7 +210,7 @@ body.ver-productos .v-dress { display: none; }
 .car-link { padding: 0; font: inherit; font-size: .85rem; color: var(--color-acento); background: none; border: 0; text-decoration: underline; cursor: pointer; } .car-link[hidden] { display: none; }
 .car-totales { margin: 12px 0 0; padding: 10px 14px; display: grid; gap: 4px; background: #fff; border: 2px solid #111; border-radius: 16px; } .car-totales[hidden], .car-totales div[hidden] { display: none; }
 .car-totales div { display: flex; justify-content: space-between; gap: 12px; } .car-totales dt, .car-totales dd { margin: 0; }
-.car-totales .total { padding-top: 6px; border-top: 2px dashed #ff9fcf; font-family: var(--titulo); font-size: 1.5rem; font-weight: 700; color: var(--color-acento); }
+.car-totales .total { padding-top: 6px; border-top: 2px dashed #ff9fcf; font-family: var(--fuente); font-size: 1.5rem; font-weight: 900; color: var(--color-acento); }
 .car-pedir { display: block; margin-top: 14px; padding: 12px 16px; text-align: center; font-family: var(--titulo); font-size: 1.35rem; text-decoration: none; color: #fff; background: #1f8f4a; border: 2px solid #111; border-radius: 999px; box-shadow: 0 4px 0 #0f5a2d; transition: translate .12s, box-shadow .12s, filter .2s; }
 .car-pedir:hover { filter: brightness(1.08); } .car-pedir:active { translate: 0 3px; box-shadow: 0 1px 0 #0f5a2d; }
 .car-pedir[aria-disabled="true"] { background: #b7bfba; box-shadow: 0 4px 0 #8a928c; pointer-events: none; }

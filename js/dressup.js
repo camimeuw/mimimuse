@@ -1,9 +1,7 @@
 const dressup = document.querySelector('.dressup');
 const photo = dressup.querySelector('.photo');
-const room = dressup.querySelector('.room');
 const doll = dressup.querySelector('#doll');
 const anuncio = dressup.querySelector('#anuncio');
-const SCENES = 10;   // los fondos están en css/portada.css (.dressup[data-scene="N"]); 0 es el pastel con lunares
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Reinicia una animación de CSS aunque se repita seguido
@@ -183,8 +181,4 @@ dressup.addEventListener('click', (e) => {
   if (!calm.matches) { restart(b, 'boing'); estrellitas(b); }   // el botón rebota y suelta estrellitas
   if (b.dataset.paso) cambiar(activa, +b.dataset.paso);
   else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }   // tocar una pieza del closet la elige y prueba la siguiente
-  if (b.dataset.scene) {
-    dressup.dataset.scene = (+dressup.dataset.scene + +b.dataset.scene + SCENES) % SCENES;
-    if (!calm.matches) { restart(photo, 'flash'); restart(room, 'flash'); }
-  }
 });

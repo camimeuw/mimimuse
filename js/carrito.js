@@ -6,13 +6,12 @@
   'use strict';
   const $ = (s) => document.querySelector(s);
   const KEY = 'mimi-carrito', KEY_COD = 'mimi-cupon';
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
   const guardar = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch { /* sin almacenamiento: el carrito dura lo que la página */ } };
 
   let lineas = leer(KEY, []).filter((l) => l && l.id != null && l.cant > 0);
-  let codigo = leer(KEY_COD, '');                 // código que escribió la compradora (se vuelve a validar)
-  let codigos = null;                             // el cupón escrito, leído de Firebase (la lista completa no es pública)
+  let codigo = leer(KEY_COD, '');
+  let codigos = null;   // solo el cupón escrito: la lista completa en Firebase no es pública
   let pedidoCodigos = null, pedidoDe = '';
 
   const dialogo = $('#carrito'), boton = $('.car-btn'), contador = $('.car-cont');
@@ -91,7 +90,7 @@
     guardar(KEY, lineas); pintarContador();
   }
 
-  // Sonidito: dos notas suaves y cortitas, tipo "pi-ling" (Web Audio, sin archivos)
+  // Dos notas con Web Audio, sin archivos de sonido
   const KEY_SON = 'mimi-sonido';
   let sonido = leer(KEY_SON, '') !== 'no', audio = null;
   function nota(t, f, dur, vol) {
@@ -106,11 +105,9 @@
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state === 'suspended') audio.resume();
       const t = audio.currentTime + .02;
-      nota(t, 784, .16, .07); nota(t + .09, 1174.7, .32, .06);   // sol → re
-    } catch { /* sin audio: no pasa nada */ }
+      nota(t, 784, .16, .07); nota(t + .09, 1174.7, .32, .06);
+    } catch { /* sin audio */ }
   }
-  const reiniciar = (el, clase) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
-  // Se llama al agregar algo: suena, el botón rebota y el carrito de arriba hace boing
   function celebrar(origen) {
     sonar();
     if (origen) reiniciar(origen, 'rebota');
@@ -119,7 +116,6 @@
 
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Aviso suave al agregar: dice cuánto lleva y deja ir al carrito o seguir mirando
   let aviso = null, avisoReloj;
   function avisar() {
     if (!aviso) {
@@ -141,11 +137,11 @@
     dialogo.classList.add('cerrando');
     dialogo.addEventListener('animationend', () => { dialogo.classList.remove('cerrando'); dialogo.close(); }, { once: true });
   }
-  dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });           // Esc también cierra con animación
+  dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
 
   async function abrir() {
     pintar(); dialogo.classList.add('abriendo'); dialogo.showModal(); dialogo.querySelector('.car-cuerpo').scrollTop = 0;
-    setTimeout(() => dialogo.classList.remove('abriendo'), 1200);   // los productos entran solo al abrir, no al quitar o cambiar uno
+    setTimeout(() => dialogo.classList.remove('abriendo'), 1200);   // la entrada animada es solo al abrir, no al quitar o cambiar uno
     if (codigo && !codigos) { await cargarCodigos(codigo); pintar(); }
   }
 
@@ -178,7 +174,7 @@
     if (await aplicarCodigo($('#car-codigo').value, false)) $('#car-codigo').value = '';
   });
   $('#car-quitar-cupon').addEventListener('click', () => { codigo = ''; guardar(KEY_COD, ''); $('#car-cupon-msg').textContent = ''; pintar(); });
-  try { const q = new URLSearchParams(location.search).get('codigo'); if (q) aplicarCodigo(q, true); } catch { /* sin link con código */ }
+  try { const q = new URLSearchParams(location.search).get('codigo'); if (q) aplicarCodigo(q, true); } catch { /* sin ?codigo */ }
 
   pintarContador();
   window.Carrito = { agregar, celebrar, avisar, abrir, pintar, cantidad: () => cantidad() };

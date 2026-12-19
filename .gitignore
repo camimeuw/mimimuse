@@ -1,2 +1,5 @@
 node_modules/
 .almacen-local/
+.claude/
+skills-lock.json
+PRODUCT.md

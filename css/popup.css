@@ -60,7 +60,7 @@ button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; border-color: 
 
 /* Al agregar: un aviso invita a seguir mirando (la tarjeta se cierra sola) */
 .aviso-car { position: fixed; left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 300; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 24px); padding: 6px 8px 6px 20px;
-  background: #f7fcde; border: 3px solid #17080f; border-radius: 999px; box-shadow: 4px 4px 0 #f4a3ec; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  background: #f7fcde; border: 3px solid #17080f; border-radius: 999px; box-shadow: 0 8px 22px rgb(110 40 100 / .28); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .aviso-car.visible { opacity: 1; visibility: visible; transition: none; animation: aviso-entra .45s cubic-bezier(.34, 1.45, .5, 1) both; }
 @keyframes aviso-entra { from { opacity: 0; transform: translateY(22px) scale(.94); } }
 .aviso-txt { display: grid; gap: 1px; font-family: var(--titulo); color: #4a1c2c; }

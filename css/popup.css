@@ -36,9 +36,9 @@
 .pp-info h3 { margin: 16px 0 6px; font-family: var(--titulo); font-weight: 700; font-size: 1rem; color: #a8247a; }
 .pp-info h3[hidden], .pp-fichas[hidden] { display: none; }
 .pp-fichas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.ficha { min-width: 46px; padding: 5px 14px; text-align: center; font-weight: 800; color: #331040; background: #f7fcde; border: 2.5px solid #17080f; border-radius: 999px; }
-button.ficha.elegible { cursor: pointer; font-family: inherit; font-size: inherit; transition: translate .12s, box-shadow .12s; }
-button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; box-shadow: 2px 2px 0 #17080f; }
+.ficha { min-width: 46px; padding: 5px 14px; text-align: center; font-weight: 800; color: #331040; background: #f7fcde; border: 2.5px solid transparent; border-radius: 999px; }
+button.ficha.elegible { cursor: pointer; font-family: inherit; font-size: inherit; transition: translate .12s; }
+button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; border-color: #d63fa6; }
 .ficha.agotado { color: #7a6a80; border-style: dashed; border-color: #8a7690; background: transparent; text-decoration: line-through; }
 .pp-msg { min-height: 1.3em; margin: 10px 0 0; font: 400 1.3rem / 1 "VT323", monospace; color: #a8247a; }
 

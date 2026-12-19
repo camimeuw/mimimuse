@@ -140,15 +140,6 @@ body.ver-productos .v-dress { display: none; }
 .dressup::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; }
 .dressup.flash::after { animation: flash .7s ease-out; }
 @keyframes flash { from { opacity: .4; } }
-.chispa { position: absolute; left: 50%; top: 50%; z-index: 3; width: 16px; height: 16px; margin: -8px 0 0 -8px; pointer-events: none;
-  background: var(--fucsia); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  animation: chispa .75s cubic-bezier(.22, 1, .36, 1) forwards; }
-@keyframes chispa { from { transform: scale(0); opacity: 1; } 40% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(90deg); opacity: 0; } }
-/* Juego: el botón apretado se hunde suave y suelta estrellitas; la ropa cambia con un fundido */
-.boing { animation: boing .3s cubic-bezier(.22, 1, .36, 1); }   /* se hunde y vuelve suave, sin pasarse de tamaño */
-@keyframes boing { from { scale: .92; } to { scale: 1; } }
-.chispa.mini-estrella { left: var(--x); top: var(--y); width: 8px; height: 8px; margin: -4px 0 0 -4px; clip-path: none; animation-duration: .55s; animation-timing-function: steps(6); }   /* confeti de bloques */
-.chispa.mini-estrella:nth-child(5n+1) { background: #3ea6e0; } .chispa.mini-estrella:nth-child(5n+2) { background: #e2519f; } .chispa.mini-estrella:nth-child(5n+3) { background: #f0b72f; } .chispa.mini-estrella:nth-child(5n+4) { background: #9b6fe0; } .chispa.mini-estrella:nth-child(5n) { background: #3ec97c; }
 .doll img.saliendo { animation: sale .4s ease-out forwards; }
 .doll img.aparece { animation: aparece .45s ease-out both; }
 @keyframes aparece { from { opacity: 0; } }
@@ -157,7 +148,7 @@ body.ver-productos .v-dress { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .chip-f, .lupa, .busca-caja { transition: none; }
   #carrito[open], #carrito.cerrando, #carrito[open]::backdrop, #carrito .car-linea, .car-vacio-ico, .pp-agregar.rebota, .cart.salta svg, .cart-count.sube, .car-paso span.sube { animation: none; }
-  .tarjeta, .tarjeta .float, .chispa, .boing, .doll img.saliendo, .doll img.aparece, #popup[open], #popup[open]::backdrop, #popup.cerrando, .dressup.flash::after { animation: none; }
+  .tarjeta, .tarjeta .float, .doll img.saliendo, .doll img.aparece, #popup[open], #popup[open]::backdrop, #popup.cerrando, .dressup.flash::after { animation: none; }
 }
 
 /* Elegir talle y color, y agregar al carrito */

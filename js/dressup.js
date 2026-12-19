@@ -7,18 +7,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 // Reinicia una animación de CSS aunque se repita seguido
 const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
-// Estrellitas chiquitas que salen del botón apretado (en los colores de Mimi Muse)
-function estrellitas(b) {
-  const r = b.getBoundingClientRect(), base = dressup.getBoundingClientRect();
-  for (let k = 0; k < 5; k++) {
-    const c = document.createElement('i'), a = (k / 5) * Math.PI * 2 + Math.random() * 0.8, d = 26 + Math.random() * 18;
-    c.className = 'chispa mini-estrella';
-    c.style.setProperty('--x', `${r.left - base.left + r.width / 2}px`); c.style.setProperty('--y', `${r.top - base.top + r.height / 2}px`);
-    c.style.setProperty('--dx', `${Math.cos(a) * d}px`); c.style.setProperty('--dy', `${Math.sin(a) * d}px`);
-    c.addEventListener('animationend', () => c.remove());
-    dressup.appendChild(c);
-  }
-}
 // Cambio de prenda suave: la prenda vieja queda un instante encima y se desvanece, mientras la nueva ya está abajo (sin rebote)
 function fundir(k) {
   if (calm.matches) return;
@@ -178,7 +166,6 @@ photo.addEventListener('click', (e) => {
 dressup.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || b.id === 'ver-prenda') return;
-  if (!calm.matches) { restart(b, 'boing'); estrellitas(b); }   // el botón rebota y suelta estrellitas
   if (b.dataset.paso) cambiar(activa, +b.dataset.paso);
   else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }   // tocar una pieza del closet la elige y prueba la siguiente
 });

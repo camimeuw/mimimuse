@@ -29,7 +29,7 @@
     const t = totales(lineas, pct);
     const detalle = (l) => [l.talle && `talle ${l.talle}`, l.color].filter(Boolean).join(', ');
     return [
-      'Hola Mimi Muse! ♡ Quiero hacer este pedido:', '',
+      'Hola Mimi Muse! Quiero hacer este pedido:', '',
       ...lineas.map((l) => `• ${l.nombre}${detalle(l) ? ` (${detalle(l)})` : ''} — ${l.cant} × ${soles(l.precio)} = ${soles(l.precio * l.cant)}`), '',
       ...(t.descuento ? [`Subtotal: ${soles(t.subtotal)}`, `Cupón ${codigo} (−${pct}%): −${soles(t.descuento)}`] : []),
       `Total: ${soles(t.total)}`,

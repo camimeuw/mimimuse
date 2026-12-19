@@ -47,7 +47,6 @@ button.ficha.elegible[aria-pressed="true"] { background: #ff9ad8; border-color: 
 .pp-cinta:has(#pp-agregar[hidden]) { display: none; }
 .pp-agregar { display: block; width: 100%; min-height: 46px; padding: 4px 16px; font-family: var(--titulo); font-weight: 700; font-size: 1.2rem; text-transform: lowercase; color: #d63fa6;
   background: #f3f7d6; border: 3px solid #17080f; border-radius: 999px; cursor: pointer; transition: translate .12s; }
-.pp-agregar::after { content: " →"; }
 .pp-agregar:active { translate: 0 1px; }
 .pp-agregar:focus-visible { outline-offset: 4px; }
 

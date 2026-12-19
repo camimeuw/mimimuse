@@ -125,7 +125,7 @@
     if (!aviso) {
       aviso = document.createElement('div');
       aviso.className = 'aviso-car'; aviso.setAttribute('role', 'status');
-      aviso.innerHTML = '<span class="aviso-txt"><b>agregado ♡</b><small></small></span><button type="button" class="aviso-ver">ver carrito</button>';
+      aviso.innerHTML = '<span class="aviso-txt"><b>agregado</b><small></small></span><button type="button" class="aviso-ver">ver carrito</button>';
       aviso.querySelector('.aviso-ver').addEventListener('click', () => { aviso.classList.remove('visible'); abrir(); });
       document.body.append(aviso);
     }

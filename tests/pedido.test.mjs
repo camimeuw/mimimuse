@@ -34,7 +34,7 @@ test('totales: en centavos (sin errores de coma flotante) y con descuento redond
 test('mensaje de WhatsApp: líneas con talle y color, y el cupón solo si hay descuento', () => {
   const lineas = [{ nombre: 'Falda tableada', talle: 'M', color: 'rosa', precio: 59.9, cant: 2 }, { nombre: 'Aros', talle: '', color: '', precio: 15, cant: 1 }];
   const con = Pedido.mensaje(lineas, 'HOLA10', 10);
-  assert.match(con, /^Hola Mimi Muse! ♡ Quiero hacer este pedido:/);
+  assert.match(con, /^Hola Mimi Muse! Quiero hacer este pedido:/);
   assert.match(con, /• Falda tableada \(talle M, rosa\) — 2 × S\/ 59\.90 = S\/ 119\.80/);
   assert.match(con, /• Aros — 1 × S\/ 15\.00 = S\/ 15\.00/);
   assert.match(con, /Subtotal: S\/ 134\.80\nCupón HOLA10 \(−10%\): −S\/ 13\.48\nTotal: S\/ 121\.32$/);

@@ -150,7 +150,7 @@ function abrir(p) {
     if (hayTalles && !elegido.talle) { $p('#pp-msg').textContent = 'Elige un talle.'; return; }
     if (p.colores.length && !elegido.color) { $p('#pp-msg').textContent = 'Elige un color.'; return; }
     Carrito.agregar({ id: p.id, nombre: p.nombre, precio: p.precio, talle: elegido.talle, color: elegido.color, foto: p.thumbs[0] || p.imgs[0] || '' });
-    $p('#pp-msg').textContent = 'Agregado al carrito ♡';
+    $p('#pp-msg').textContent = 'Agregado al carrito';
     Carrito.celebrar(agregar);
     setTimeout(cerrarPopup, 450);                                     // la tarjeta se cierra sola y un aviso invita a seguir mirando
     setTimeout(Carrito.avisar, 800);
@@ -210,7 +210,7 @@ function vistaProductos(abierto, antes) {
   const cambiar = () => {
     antes?.();
     document.body.classList.toggle('ver-productos', abierto);
-    btn.textContent = abierto ? '← volver al dress up' : 'ver todos los productos →';
+    btn.textContent = abierto ? 'volver al dress up' : 'ver todos los productos';
     btn.setAttribute('aria-expanded', abierto);
     window.scrollTo(0, 0);                          // siempre arriba de todo
   };

@@ -27,7 +27,6 @@
   };
   const cerrar = (devolverFoco) => { if (menu.hidden) return; abrir(false); if (devolverFoco) btn.focus({ preventScroll: true }); };
 
-  // Volver del listado de productos al juego antes de ir a una parte de la portada
   const alJuego = () => { if (enProductos()) botonProductos.click(); };
   const suave = quieto ? 'auto' : 'smooth';
   const acciones = {
@@ -36,7 +35,6 @@
     carrito() { document.querySelector('.car-btn')?.click(); },
   };
 
-  // "ver productos" despliega las categorías aquí mismo; al elegir una se abre el listado ya filtrado
   const prod = menu.querySelector('#menu-prod'), cats = menu.querySelector('#menu-cats'), sub = menu.querySelector('#menu-sub');
   const hacerCats = () => {
     const { cats: lista, oferta } = window.Tienda?.categorias?.() || { cats: [], oferta: false };

@@ -4,8 +4,6 @@ const muneca = dressup.querySelector('#muneca');
 const anuncio = dressup.querySelector('#anuncio');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Reinicia una animación de CSS aunque se repita seguido
-const reiniciar = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
 // Cambio de prenda suave: la prenda vieja queda un instante encima y se desvanece, mientras la nueva ya está abajo (sin rebote)
 function fundir(k) {
@@ -40,7 +38,7 @@ dressup.querySelectorAll('.pieza-wrap').forEach((fila) => {
   const k = fila.dataset.parte;
   textos[k] = fila.querySelector('.prenda');
   minis[k] = fila.querySelector('.mini-prenda');
-  textos[k].textContent = 'sin prendas'; fila.querySelector('.pieza').disabled = true;     // se habilita cuando llegan los productos
+  textos[k].textContent = 'sin prendas'; fila.querySelector('.pieza').disabled = true;
 });
 // Las flechas de abajo cambian la parte elegida en el closet (arriba, al empezar)
 let activa = 'arriba';
@@ -56,7 +54,6 @@ const CAJAS = {
   vestido: { l: 19.2, t: 17.8, w: 61.6, h: 52.0 },
   zapatos: { l: 35.8, t: 85.1, w: 27.0, h: 14.1 },
 };
-const sinTildes = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function dondeVa(p) {   // a qué parte del cuerpo va un producto (null: carteras, accesorios… no se pueden poner)
   const t = sinTildes(`${p.cat} ${p.sub} ${p.nombre}`);
   if (/zapat|zapatill|bota|sandalia|calzado|taco|mocasin|sneaker|plataforma/.test(t)) return { parte: 'zapatos', caja: 'zapatos' };
@@ -96,7 +93,7 @@ function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nom
     precargar(item.src);
     cap.classList.toggle('prod', prod);
     if (prod) { const c = CAJAS[item.caja]; cap.style.setProperty('--l', c.l + '%'); cap.style.setProperty('--t', c.t + '%'); cap.style.setProperty('--w', c.w + '%'); cap.style.setProperty('--h', c.h + '%'); }
-    if (cap.getAttribute('src') !== item.src && !quieto.matches) reiniciar(cap, 'aparece');   // la prenda nueva aparece con un fundido
+    if (cap.getAttribute('src') !== item.src && !quieto.matches) reiniciar(cap, 'aparece');
     cap.src = item.src;
     cap.alt = item.nombre;
     textos[k].textContent = `${item.nombre} ${elegida[k] + 1}/${ROPA[k].length}`;
@@ -139,7 +136,7 @@ function toca(k, e) {
   const img = precargar(item.src), c = CAJAS[item.caja], R = muneca.getBoundingClientRect();
   if (!img.naturalWidth || !R.width) return false;
   const bw = R.width * c.w / 100, bh = R.height * c.h / 100;
-  const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;
+  const ajuste = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * ajuste, h = img.naturalHeight * ajuste;
   const fx = (e.clientX - (R.left + R.width * c.l / 100 + (bw - w) / 2)) / w, fy = (e.clientY - (R.top + R.height * c.t / 100 + (bh - h) / 2)) / h;
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return false;
   try {
@@ -166,5 +163,5 @@ dressup.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || b.id === 'ver-prenda') return;
   if (b.dataset.paso) cambiar(activa, +b.dataset.paso);
-  else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }   // tocar una pieza del closet la elige y prueba la siguiente
+  else if (b.classList.contains('pieza')) { activa = b.dataset.parte; marcar(); cambiar(activa, 1); }
 });

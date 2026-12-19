@@ -9,8 +9,6 @@ const filtro = { cat: '', sub: '', q: '', oferta: false };
 const EJEMPLOS = location.protocol === 'file:';   // solo al abrir el archivo en tu compu para diseñar se ven los de ejemplo
 const CACHE = 'mimi-productos';
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 // Aleatorio estable (misma disposición cada vez) por id de producto
 const azar = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const entre = (r, a, b) => a + r() * (b - a);
@@ -87,7 +85,7 @@ let espera;
 buscar.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { filtro.q = buscar.value.trim(); aplicar(); }, 150); });
 
 function aplicar() {
-  vista = todos.filter((p) => (!filtro.oferta || enOferta(p)) && (!filtro.cat || p.cat === filtro.cat) && (!filtro.sub || p.sub === filtro.sub) && (!filtro.q || norm(`${p.nombre} ${p.cat} ${p.sub}`).includes(norm(filtro.q))));
+  vista = todos.filter((p) => (!filtro.oferta || enOferta(p)) && (!filtro.cat || p.cat === filtro.cat) && (!filtro.sub || p.sub === filtro.sub) && (!filtro.q || sinTildes(`${p.nombre} ${p.cat} ${p.sub}`).includes(sinTildes(filtro.q))));
   mostrados = 0; grilla.replaceChildren(); pintarFiltros();
   if (vista.length) render();
   else if (todos.length) {
@@ -156,7 +154,7 @@ function abrir(p) {
   popup.scrollTop = 0;
 }
 grilla.addEventListener('click', (e) => { const b = e.target.closest('.abrir'); if (b) abrir(vista[+b.dataset.i]); });
-function cerrarPopup() {                       // se cierra con un fundido (sin animación si la persona pidió "reducir movimiento")
+function cerrarPopup() {
   if (!popup.open || popup.classList.contains('cerrando')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return popup.close();
   popup.classList.add('cerrando');
@@ -208,7 +206,7 @@ function vistaProductos(abierto, antes) {
     document.body.classList.toggle('ver-productos', abierto);
     btn.textContent = abierto ? 'volver al dress up' : 'ver todos los productos';
     btn.setAttribute('aria-expanded', abierto);
-    window.scrollTo(0, 0);                          // siempre arriba de todo
+    window.scrollTo(0, 0);
   };
   // Con View Transitions la pantalla se funde sola; sin ellas el cambio es directo
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(cambiar);

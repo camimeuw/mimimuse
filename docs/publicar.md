@@ -14,7 +14,7 @@ La tienda (`/`) y el panel (`/admin/`) salen del mismo repositorio. Los datos es
 - **Directorio de salida:** `dist`.
 - **Root directory:** vacío.
 
-Cloudflare no acepta `/` ni `.` como directorio de salida; por eso el comando arma `dist` con solo lo necesario. Así **no se publican** `PRODUCT.md`, `docs`, `tests`, `firestore.rules` ni `referencia`.
+Cloudflare no acepta `/` ni `.` como directorio de salida; por eso el comando arma `dist` con solo lo necesario. Así **no se publican** `docs`, `tests`, `firestore.rules` ni `referencia`.
 
 ## Cómo comprobar que quedó bien
 - `https://TU-PROYECTO.pages.dev/data/config.js` tiene que traer `const FIREBASE = { projectId: 'mimimuse-eccab', … }` (si trae `const API = …netlify…`, se publicó una rama vieja).

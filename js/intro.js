@@ -24,8 +24,8 @@
   const cargada = document.readyState === 'complete' ? Promise.resolve() : new Promise((ok) => addEventListener('load', ok, { once: true }));
   Promise.race([Promise.all([imagenes, cargada]), imagenes.then(() => new Promise((ok) => setTimeout(ok, 1500))), new Promise((ok) => setTimeout(ok, 4000))]).then(() => {
     if (entrando) return;
-    el.classList.add('lista');                                   // sube y guiña
-    reloj = setTimeout(entrar, 1500);            // y se va sola
+    el.classList.add('lista');
+    reloj = setTimeout(entrar, 1500);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') entrar(); });
 })();

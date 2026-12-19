@@ -170,14 +170,8 @@ body.ver-productos .v-dress { display: none; }
 .car-btn.salta svg { animation: car-boing .6s var(--ease); }
 .car-cont.sube { animation: car-num .45s var(--ease); }
 
-/* Cambio de prenda en el dress up */
-.muneca img.saliendo { animation: sale .4s ease-out forwards; }
-.muneca img.aparece { animation: aparece .45s ease-out both; }
-
 @keyframes entra-tarjeta { from { opacity: 0; transform: translateY(90px) scale(.96); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes flotar { from { transform: translateY(0); } to { transform: translateY(-14px); } }
-@keyframes aparece { from { opacity: 0; } }
-@keyframes sale { to { opacity: 0; } }
 @keyframes car-abre { from { opacity: 0; transform: translateY(36px) scale(.88) rotate(-1.5deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes car-cierra { to { opacity: 0; transform: translateY(18px) scale(.94); } }
 @keyframes car-fondo { from { opacity: 0; } }
@@ -195,5 +189,5 @@ body.ver-productos .v-dress { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .chip-f, .lupa, .busca-caja { transition: none; }
   #carrito[open], #carrito.cerrando, #carrito[open]::backdrop, #carrito .car-linea, .car-vacio-ico, .pp-agregar.rebota, .car-btn.salta svg, .car-cont.sube, .car-paso span.sube { animation: none; }
-  .tarjeta, .tarjeta .flota, .muneca img.saliendo, .muneca img.aparece, #popup[open], #popup[open]::backdrop, #popup.cerrando { animation: none; }
+  .tarjeta, .tarjeta .flota, #popup[open], #popup[open]::backdrop, #popup.cerrando { animation: none; }
 }

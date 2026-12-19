@@ -17,8 +17,8 @@
 .pp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 18px;
   background: radial-gradient(circle, rgb(255 255 255 / .75) 0 7px, transparent 7.6px) 0 0 / 56px 56px, url("../assets/portada/fondo-estrellas.webp") center top / 100% auto repeat-y #f7e6ee; }
 
-.pp-foto { aspect-ratio: 3 / 4; display: grid; place-items: center; background: #fff; border: 3px solid #17080f; border-radius: 18px; overflow: hidden; box-shadow: 5px 5px 0 #f4a3ec; }
-.pp-foto img { width: 100%; height: 100%; object-fit: contain; }
+.pp-foto { aspect-ratio: 3 / 4; display: grid; place-items: center; }
+.pp-foto img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgb(123 42 142 / .22)); }
 .pp-foto.sinfoto::before { content: ""; width: 40%; aspect-ratio: 73 / 76; background: url("../assets/mona-guino-sprite.png") 0 0 / 300% 100% no-repeat; image-rendering: pixelated; opacity: .75; }
 .pp-minis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .pp-minis button { width: 56px; height: 56px; padding: 2px; background: #fff; border: 2.5px solid #17080f; border-radius: 12px; cursor: pointer; transition: translate .15s; }

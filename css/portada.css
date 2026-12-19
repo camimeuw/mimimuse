@@ -1,17 +1,16 @@
-/* ============ Portada: la ventana de navegador de la imagen de referencia ============
+/* Portada: la ventana de navegador de la imagen de referencia
    Todas las medidas salen de la imagen (la ventana mide 642 en la referencia). --u es "1 unidad de la referencia" en píxeles
    reales: la ventana se agranda o se achica entera, sin deformarse. Los textos chicos tienen un piso (max) para que se lean. */
 
 @font-face { font-family: "VT323"; src: url("../assets/fonts/VT323.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url("../assets/fonts/Cormorant-italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; }
 
-/* ---------- Fondo de la página (una imagen fija detrás de todo) ---------- */
+/* Fondo de la página (una imagen fija detrás de todo) */
 html { background: #f7dfee; }
 body { position: relative; min-height: 100vh; }
 body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #f7dfee url("../assets/portada/fondo-celu.webp") center top / cover no-repeat; }
 @media (min-width: 1000px) { body::before { background-image: url("../assets/portada/fondo-compu.webp"); background-position: center; } }
 
-/* ---------- Medidas ---------- */
 .sitio { --w: min(90vw, 642px); --u: calc(var(--w) / 642); position: relative; z-index: 1; padding: max(14px, 9vw) 0 40px; }
 @media (min-width: 1000px) {
   .sitio { --w: clamp(560px, 46vw, 700px); padding: 4vh 5vw 48px; }   /* la ventana a la derecha: a la izquierda se ve la cara grande del fondo */
@@ -24,16 +23,14 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .ventana { --pastel: radial-gradient(circle, rgb(255 255 255 / .75) 0 calc(var(--u) * 7), transparent calc(var(--u) * 7.6)) 0 0 / calc(var(--u) * 56) calc(var(--u) * 56),
   url("../assets/portada/fondo-estrellas.webp") center top / 100% auto repeat-y #f7e6ee; }
 
-/* ---------- La ventana ---------- */
 .ventana { position: relative; padding: calc(var(--u) * 11); background: #fff;
   border: calc(var(--u) * 3.5) solid #17080f; border-radius: calc(var(--u) * 34);
   box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 36) rgb(110 40 100 / .22); }
 
 /* Barra de arriba: carita, dirección y los tres botones (el del medio es el carrito) */
-.v-barra { display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: max(46px, calc(var(--u) * 60)); padding: 0 calc(var(--u) * 14); background: #f7fcde; border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; }
+.v-barra { position: relative; z-index: 30; display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: max(46px, calc(var(--u) * 60)); padding: 0 calc(var(--u) * 14); background: #f7fcde; border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; }
 
 /* Menú del gatito (arriba a la izquierda): como el menú de inicio de una compu */
-.v-barra { position: relative; z-index: 30; }
 .menu-btn { flex: none; display: block; padding: calc(var(--u) * 7) calc(var(--u) * 20); border: calc(var(--u) * 3) solid #17080f; background: #ffb3df; color: #17080f; font: 700 max(14px, calc(var(--u) * 19)) / 1 var(--titulo); border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .menu-btn:focus-visible { outline: 3px dashed #d63fa6; outline-offset: 3px; }
 .menu-mimi { position: absolute; left: calc(var(--u) * 10); top: calc(100% + 8px); z-index: 40; min-width: max(200px, calc(var(--u) * 250)); padding: 6px; max-height: min(72dvh, 560px); flex-direction: column; background: #f7fcde; border: 3px solid #17080f; border-radius: 18px; box-shadow: 0 8px 22px rgb(110 40 100 / .28); }
@@ -62,19 +59,19 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
   border-radius: calc(var(--u) * 4); font: 400 max(12px, calc(var(--u) * 22)) / 1 "VT323", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v-ctrl { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 6); color: #111; }
 .v-ico svg { display: block; width: calc(var(--u) * 28); height: calc(var(--u) * 28); fill: currentColor; }
-.cart { position: relative; display: grid; place-items: center; width: max(44px, calc(var(--u) * 44)); height: max(44px, calc(var(--u) * 44)); padding: 0; border: 0; background: none; color: #111; cursor: pointer; }
-.cart svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); min-width: 20px; min-height: 20px; }
-.cart-count { position: absolute; top: calc(var(--u) * 2); right: calc(var(--u) * -2); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #d63fa6; color: #fff;
+.car-btn { position: relative; display: grid; place-items: center; width: max(44px, calc(var(--u) * 44)); height: max(44px, calc(var(--u) * 44)); padding: 0; border: 0; background: none; color: #111; cursor: pointer; }
+.car-btn svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); min-width: 20px; min-height: 20px; }
+.car-cont { position: absolute; top: calc(var(--u) * 2); right: calc(var(--u) * -2); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #d63fa6; color: #fff;
   font: 800 11px / 18px var(--fuente); text-align: center; }
-.cart-count[hidden] { display: none; }
+.car-cont[hidden] { display: none; }
 
 /* Franja del reloj: la imagen de la plantilla (negro con puntitos y la píldora rayada); la hora va encima */
 .v-hora { display: flex; align-items: center; aspect-ratio: 961 / 105; padding-left: 5.4%; background: url("../assets/portada/hora.webp") center / 100% 100% no-repeat; }
 .v-reloj { color: #1b1b1b; white-space: pre; font: 700 max(11px, calc(var(--u) * 24)) / 1 var(--fuente); letter-spacing: .02em; }
 
-/* ---------- Banner de bienvenida (medidas sacadas de tu imagen: el banner mide 961 x 480) ---------- */
+/* Banner de bienvenida (medidas sacadas de tu imagen: el banner mide 961 x 480) */
 .v-banner { position: relative; z-index: 2; aspect-ratio: 961 / 480; background: #f3f7d6 url("../assets/portada/banner-fondo.webp") center / 100% 100% no-repeat; }
-.v-mona { position: absolute; right: -7.6%; bottom: 0; z-index: 4; display: block; width: 51.2%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
+.v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; position: absolute; right: -7.6%; bottom: 0; z-index: 4; display: block; width: 51.2%; height: auto; }   /* las orejas asoman sobre la franja y el conejito sobre el borde, como en la imagen */
 
 /* Burbuja de chat: nube con borde gris, pestaña rosa «Me», letra de pixeles y triangulito azul */
 .v-burbuja { position: absolute; left: 22.7%; top: 3.5%; z-index: 3; width: 37%; min-height: calc(var(--u) * 74); display: grid; align-items: center; container-type: inline-size; }
@@ -86,11 +83,10 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .v-pensar { position: absolute; left: 55.6%; top: 32.4%; z-index: 3; width: calc(var(--u) * 16); height: calc(var(--u) * 13); background: #fff; border: calc(var(--u) * 1.5) solid #cfcad6; border-radius: 50%; }
 
 /* Título: imagen (óvalo marrón, letras rosas) en la posición de la referencia */
-.v-titulo { position: absolute; left: 3.9%; top: 38.5%; z-index: 3; width: 51%; margin: 0; }
+.v-titulo { animation: flota-titulo 4.2s ease-in-out infinite alternate; position: absolute; left: 3.9%; top: 38.5%; z-index: 3; width: 51%; margin: 0; }
 .v-titulo img { display: block; width: 100%; height: auto; }
 .v-sub { position: absolute; left: 8.1%; top: 70.5%; z-index: 3; width: 47%; margin: 0; color: #7b2250; font: italic 700 max(12.5px, calc(var(--u) * 21)) / 1.1 "Cormorant", Georgia, serif; letter-spacing: -.02em; }
 
-/* ---------- Botón de productos (franja rayada) ---------- */
 .v-prod { padding: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 9); background: repeating-linear-gradient(180deg, #17080f 0 calc(var(--u) * 6), #ff9fcf calc(var(--u) * 6) calc(var(--u) * 12)); }
 .btn-productos { display: block; width: 100%; min-height: max(44px, calc(var(--u) * 46)); padding: 2px calc(var(--u) * 16); background: #f2f6d3; color: #b3258f; cursor: pointer;
   border: calc(var(--u) * 3) solid #382127; border-radius: 999px; box-shadow: inset 0 0 0 calc(var(--u) * 2) #fff;
@@ -99,7 +95,6 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .btn-productos:active { translate: 0 calc(var(--u) * 2); }
 .btn-productos:focus-visible { outline: 3px dashed #17080f; outline-offset: 3px; }
 
-/* ---------- Reproductor + cuadro de texto ---------- */
 .v-fila { display: grid; grid-template-columns: 62.6% 1fr; align-items: center; background: #fff; border-top: calc(var(--u) * 3) solid #17080f; border-bottom: calc(var(--u) * 3) solid #17080f; }
 .rep { container-type: inline-size; position: relative; margin: calc(var(--u) * 3) calc(var(--u) * 9) calc(var(--u) * 3) calc(var(--u) * 10); aspect-ratio: 571 / 268; }
 .rep-img { display: block; width: 100%; height: auto; }
@@ -113,7 +108,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .rep-seek:focus-visible ~ .rep-barra { outline: 3px dashed #6b2a93; outline-offset: 5px; }
 .rep-btn { position: absolute; top: 75.7%; z-index: 3; height: 17.5%; padding: 0; border: 0; border-radius: 14%; background: transparent; color: #6b2f8f; cursor: pointer; transition: background-color .12s, translate .08s; -webkit-tap-highlight-color: transparent; }
 .rep-btn::after { content: ""; position: absolute; inset: -14px -6px; }   /* zona de toque más grande que el dibujo */
-.rep-prev { left: 7.9%; width: 12.8%; } .rep-play { left: 28.2%; width: 13.3%; } .rep-next { left: 48.7%; width: 12.6%; }
+.rep-prev { left: 7.9%; width: 12.8%; }
+.rep-play { left: 28.2%; width: 13.3%; }
+.rep-next { left: 48.7%; width: 12.6%; }
 .rep-btn:hover { background: rgb(255 255 255 / .28); }
 .rep-btn:active { translate: 0 1px; background: rgb(60 20 90 / .1); }
 .rep-btn:focus-visible { outline: 3px dashed #6b2a93; outline-offset: 2px; }
@@ -130,7 +127,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .i-dos::before { content: "★"; font-style: normal; }
 .v-ig { display: grid; place-items: center; min-height: max(30px, calc(var(--u) * 31)); margin-top: calc(var(--u) * 3); padding: 0 calc(var(--u) * 8); background: #f2f6d3; color: #111; text-align: center; text-decoration: none;
   border: calc(var(--u) * 2.5) solid #382127; border-radius: 999px; font: 500 max(10.5px, calc(var(--u) * 12.8)) / 1.1 Arial, Helvetica, Roboto, sans-serif; transition: filter .15s, translate .1s; }
-.v-ig:hover { filter: brightness(1.05) saturate(1.15); } .v-ig:active { translate: 0 1px; }
+.v-ig:hover { filter: brightness(1.05) saturate(1.15); }
+.v-ig:active { translate: 0 1px; }
 
 /* Celular: mismas proporciones que la imagen (reproductor 62,6 % y texto al lado); las letras del cuadro se achican y no bajan de 8 px */
 @media (max-width: 560px) {
@@ -140,15 +138,15 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
   .v-ig { min-height: 26px; font-size: max(8px, calc(var(--u) * 12.8)); padding: 0 4px; }
 }
 
-/* ---------- Cinta «play dress up !»: la imagen de la plantilla (encaje con moños) y el texto sobre la píldora blanca ---------- */
+/* Cinta «play dress up !»: la imagen de la plantilla (encaje con moños) y el texto sobre la píldora blanca */
 .v-cinta { position: relative; display: block; aspect-ratio: 961 / 96; background: url("../assets/portada/cinta.webp") center / 100% 100% no-repeat; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .v-cinta::after { content: ""; position: absolute; inset: -6px 0; }
 .v-play { position: absolute; left: 35.2%; top: 26%; width: 29.4%; height: 47%; display: grid; place-items: center; color: #111; white-space: nowrap;
   font: italic 600 max(13px, calc(var(--u) * 22)) / 1 "Cormorant", Georgia, serif; transition: translate .12s; }
-.v-cinta:hover .v-play { text-shadow: 0 0 .5px #111; } .v-cinta:active .v-play { translate: 0 calc(var(--u) * 2); }
+.v-cinta:hover .v-play { text-shadow: 0 0 .5px #111; }
+.v-cinta:active .v-play { translate: 0 calc(var(--u) * 2); }
 .v-cinta:focus-visible { outline: 3px dashed #ffd0e6; outline-offset: -4px; }
 
-/* ---------- Dress up ---------- */
 .v-dress { position: relative; }
 .dressup { --escena: var(--pastel); position: relative; display: grid; grid-template-columns: calc(var(--u) * 180) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
   column-gap: calc(var(--u) * 8); align-items: start; padding: calc(var(--u) * 22) calc(var(--u) * 14) calc(var(--u) * 16); background: var(--escena); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); }
@@ -167,29 +165,28 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .pieza[data-parte="abajo"] .mini-prenda { background-size: 158.7% auto; background-position: 50% 56%; }
 .pieza[data-parte="zapatos"] .mini-prenda { background-size: 243.3% auto; background-position: 50% 100%; }
 .pieza-et { color: #f3e9ff; -webkit-text-stroke: calc(var(--u) * 3.2) #a98bd2; paint-order: stroke fill; font: 400 max(10px, calc(var(--u) * 15)) / 1 "Grape Soda", var(--titulo); letter-spacing: .05em; }
-.model { grid-column: 2; grid-row: 1 / span 2; position: relative; min-width: 0; display: grid; place-items: start center; isolation: isolate; }
-.photo { position: relative; display: grid; place-items: center; width: 100%; }
-.doll { position: relative; width: calc(var(--u) * 196); max-width: 100%; aspect-ratio: 730 / 1790; }
-.doll img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.doll img.prod { inset: auto; left: var(--l); top: var(--t); width: var(--w); height: var(--h); object-fit: contain; }   /* foto de un producto: se acomoda en su caja del cuerpo */
+.modelo { grid-column: 2; grid-row: 1 / span 2; position: relative; min-width: 0; display: grid; place-items: start center; isolation: isolate; }
+.escena { position: relative; display: grid; place-items: center; width: 100%; }
+.muneca { position: relative; width: calc(var(--u) * 196); max-width: 100%; aspect-ratio: 730 / 1790; }
+.muneca img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.muneca img.prod { inset: auto; left: var(--l); top: var(--t); width: var(--w); height: var(--h); object-fit: contain; }   /* foto de un producto: se acomoda en su caja del cuerpo */
 /* "Ver producto": abajo en el medio, entre las flechas, solo cuando la prenda puesta es de la tienda */
 .ver-prenda { position: absolute; z-index: 6; left: 50%; bottom: calc(var(--u) * 12); translate: -50% 0; max-width: 46%; min-height: 36px; padding: 2px calc(var(--u) * 14); font: 700 max(12px, calc(var(--u) * 16)) / 1.1 var(--titulo); color: #b3258f; background: #f2f6d3; border: 0; border-radius: 999px; box-shadow: 0 3px 12px rgb(110 40 100 / .3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .ver-prenda[hidden] { display: none; }
 .ver-prenda:active { translate: -50% 2px; }
 .ver-prenda:focus-visible { outline: 3px dashed #111; outline-offset: 3px; }
 .flechas { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: space-between; align-items: center; margin-top: calc(var(--u) * 6); }
-.flecha-g { position: relative; display: grid; place-items: center; width: max(44px, calc(var(--u) * 46)); height: max(44px, calc(var(--u) * 46)); padding: 0; border: 0; background: none; color: #c8a6ea; cursor: pointer; transition: translate .1s, filter .15s; -webkit-tap-highlight-color: transparent; }
-.flecha-g svg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); min-width: 26px; min-height: 26px; fill: currentColor; stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 1px 1px rgb(150 90 190 / .3)); }
-.flecha-g[data-paso="1"] svg { transform: scaleX(-1); }
-.flecha-g:hover { filter: brightness(1.08) saturate(1.2); }
-.flecha-g:active { translate: 0 2px; }
-.flecha-g:focus-visible { outline: 3px dashed #7e1257; outline-offset: 2px; }
+.flecha { position: relative; display: grid; place-items: center; width: max(44px, calc(var(--u) * 46)); height: max(44px, calc(var(--u) * 46)); padding: 0; border: 0; background: none; color: #c8a6ea; cursor: pointer; transition: translate .1s, filter .15s; -webkit-tap-highlight-color: transparent; }
+.flecha svg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); min-width: 26px; min-height: 26px; fill: currentColor; stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 1px 1px rgb(150 90 190 / .3)); }
+.flecha[data-paso="1"] svg { transform: scaleX(-1); }
+.flecha:hover { filter: brightness(1.08) saturate(1.2); }
+.flecha:active { translate: 0 2px; }
+.flecha:focus-visible { outline: 3px dashed #7e1257; outline-offset: 2px; }
 
 
-/* ---------- Productos (dentro de la ventana, en lugar del juego) ---------- */
 .v-productos { padding: calc(var(--u) * 12) calc(var(--u) * 12) max(44px, calc(var(--u) * 48)); background: var(--pastel); border-radius: 0 0 calc(var(--u) * 22) calc(var(--u) * 22); overflow-x: clip; }
 
-/* ---------- Vista de productos: solo la ropa (arriba queda la barra con el carrito y el botón para volver) ---------- */
+/* Vista de productos: solo la ropa (arriba queda la barra con el carrito y el botón para volver) */
 body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-fila, body.ver-productos .v-cinta { display: none; }
 
 /* Al abrir o cerrar los productos, la ventana se funde con un leve deslizamiento (si el navegador lo permite) */
@@ -199,23 +196,20 @@ body.ver-productos .v-hora, body.ver-productos .v-banner, body.ver-productos .v-
 ::view-transition-new(root) { animation: .5s cubic-bezier(.22,.61,.36,1) .08s both vt-entra; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
 
-/* ---------- Debajo de la ventana: el mail y el crédito ---------- */
+/* Debajo de la ventana: el mail y el crédito */
 .v-pie { margin-top: 16px; text-align: center; }
 .pie-mail { margin: 0 0 8px; font-size: .95rem; }
 .pie-mail a { display: inline-block; padding: 6px 16px; background: rgb(255 255 255 / .88); border-radius: 999px; }
 .pie-contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
-.pie-credito { display: table; margin: 0 auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; } .pie-credito a { padding: 0; background: none; }
+.pie-credito { display: table; margin: 0 auto; padding: 4px 14px; font-size: .85rem; background: rgb(255 255 255 / .88); border-radius: 999px; }
+.pie-credito a { padding: 0; background: none; }
 .pie-mail a, .pie-credito a { color: var(--color-acento); font-weight: 800; text-underline-offset: 3px; }
 .pie-mail a:hover { color: var(--fucsia); }
 
-/* La monita del banner flota todo el tiempo */
-.v-mona { animation: flota-mona 3.4s ease-in-out infinite alternate; }
-@keyframes flota-mona { from { translate: 0 calc(var(--u) * 3); } to { translate: 0 calc(var(--u) * -6); } }
-/* El título también flota, más suave y a otro ritmo que la mona (se inclina apenas, como un globo) */
-.v-titulo { animation: flota-titulo 4.2s ease-in-out infinite alternate; }
-@keyframes flota-titulo { from { translate: 0 calc(var(--u) * 4); rotate: -.5deg; } to { translate: 0 calc(var(--u) * -5); rotate: .5deg; } }
-
 @media (prefers-reduced-motion: reduce) {
   .v-mona, .v-titulo { animation: none; }
-  .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .flecha-g, .cart svg { transition: none; }
+  .pieza, .btn-productos, .v-play, .v-ig, .rep-btn, .flecha, .car-btn svg { transition: none; }
 }
+
+@keyframes flota-mona { from { translate: 0 calc(var(--u) * 3); } to { translate: 0 calc(var(--u) * -6); } }
+@keyframes flota-titulo { from { translate: 0 calc(var(--u) * 4); rotate: -.5deg; } to { translate: 0 calc(var(--u) * -5); rotate: .5deg; } }

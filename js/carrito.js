@@ -1,4 +1,4 @@
-/* ============ Carrito: arma el pedido y lo manda por WhatsApp ============
+/* Carrito: arma el pedido y lo manda por WhatsApp
    Se guarda en este dispositivo (localStorage). Los precios se vuelven a mirar al abrir el carrito,
    así un precio cambiado o un producto agotado no se cuela en el pedido.
 */
@@ -15,7 +15,7 @@
   let codigos = null;                             // el cupón escrito, leído de Firebase (la lista completa no es pública)
   let pedidoCodigos = null, pedidoDe = '';
 
-  const dialogo = $('#carrito'), boton = $('.cart'), contador = $('.cart-count');
+  const dialogo = $('#carrito'), boton = $('.car-btn'), contador = $('.car-cont');
   const mismo = (a, b) => a.id === b.id && (a.talle || '') === (b.talle || '') && (a.color || '') === (b.color || '');
   const cantidad = () => lineas.reduce((a, l) => a + l.cant, 0);
 
@@ -91,7 +91,7 @@
     guardar(KEY, lineas); pintarContador();
   }
 
-  // ---- Sonidito: dos notas suaves y cortitas, tipo "pi-ling" (Web Audio, sin archivos) ----
+  // Sonidito: dos notas suaves y cortitas, tipo "pi-ling" (Web Audio, sin archivos)
   const KEY_SON = 'mimi-sonido';
   let sonido = leer(KEY_SON, '') !== 'no', audio = null;
   function nota(t, f, dur, vol) {
@@ -109,12 +109,12 @@
       nota(t, 784, .16, .07); nota(t + .09, 1174.7, .32, .06);   // sol → re
     } catch { /* sin audio: no pasa nada */ }
   }
-  const reinicia = (el, clase) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
+  const reiniciar = (el, clase) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); };
   // Se llama al agregar algo: suena, el botón rebota y el carrito de arriba hace boing
   function celebrar(origen) {
     sonar();
-    if (origen) reinicia(origen, 'rebota');
-    reinicia(boton, 'salta'); reinicia(contador, 'sube');
+    if (origen) reiniciar(origen, 'rebota');
+    reiniciar(boton, 'salta'); reiniciar(contador, 'sube');
   }
 
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -131,7 +131,7 @@
     }
     const n = cantidad();
     aviso.querySelector('small').textContent = `llevas ${n} producto${n === 1 ? '' : 's'}`;
-    reinicia(aviso, 'visible');
+    reiniciar(aviso, 'visible');
     clearTimeout(avisoReloj); avisoReloj = setTimeout(() => aviso.classList.remove('visible'), 4500);
   }
 

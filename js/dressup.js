@@ -1,24 +1,23 @@
 const dressup = document.querySelector('.dressup');
-const photo = dressup.querySelector('.photo');
-const doll = dressup.querySelector('#doll');
+const escena = dressup.querySelector('.escena');
+const muneca = dressup.querySelector('#muneca');
 const anuncio = dressup.querySelector('#anuncio');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Reinicia una animación de CSS aunque se repita seguido
-const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const reiniciar = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
 // Cambio de prenda suave: la prenda vieja queda un instante encima y se desvanece, mientras la nueva ya está abajo (sin rebote)
 function fundir(k) {
-  if (calm.matches) return;
+  if (quieto.matches) return;
   const vieja = capas[k].cloneNode();
   vieja.alt = ''; vieja.classList.remove('aparece'); vieja.classList.add('saliendo');
   vieja.addEventListener('animationend', () => vieja.remove());
   capas[k].after(vieja);
 }
 
-// ---- La muñeca: modelo fija + una capa por parte, todas del mismo tamaño y apiladas ----
-const ORDEN = ['abajo', 'arriba', 'zapatos'];   // de atrás hacia adelante
-const PARTES = ORDEN;                             // una parte sin prendas queda apagada en el closet hasta que haya productos
+// La muñeca: la modelo fija y una capa por parte, todas del mismo tamaño y apiladas
+const PARTES = ['abajo', 'arriba', 'zapatos'];   // de atrás hacia adelante
 const elegida = { arriba: 0, abajo: 0, zapatos: 0 };
 const capas = {}, textos = {}, minis = {};
 
@@ -32,23 +31,23 @@ addEventListener('load', () => (window.requestIdleCallback ? requestIdleCallback
 const capa = (src, alt) => {
   const i = new Image();
   i.src = src; i.alt = alt; i.draggable = false; i.decoding = 'async';
-  doll.appendChild(i);
+  muneca.appendChild(i);
   return i;
 };
 capa(MODELO, 'Modelo');
 PARTES.forEach((k) => { capas[k] = capa('', ''); capas[k].removeAttribute('src'); capas[k].style.display = 'none'; });
-dressup.querySelectorAll('.pieza-wrap').forEach((f) => {
-  const k = f.dataset.parte;
-  textos[k] = f.querySelector('.prenda');
-  minis[k] = f.querySelector('.mini-prenda');
-  textos[k].textContent = 'sin prendas'; f.querySelector('.pieza').disabled = true;     // se habilita cuando llegan los productos
+dressup.querySelectorAll('.pieza-wrap').forEach((fila) => {
+  const k = fila.dataset.parte;
+  textos[k] = fila.querySelector('.prenda');
+  minis[k] = fila.querySelector('.mini-prenda');
+  textos[k].textContent = 'sin prendas'; fila.querySelector('.pieza').disabled = true;     // se habilita cuando llegan los productos
 });
 // Las flechas de abajo cambian la parte elegida en el closet (arriba, al empezar)
 let activa = 'arriba';
-const marcar = () => { dressup.querySelectorAll('.pieza').forEach((b) => b.setAttribute('aria-pressed', b.dataset.parte === activa)); if (typeof actualizarVer === 'function') actualizarVer(); };
+const marcar = () => { dressup.querySelectorAll('.pieza').forEach((b) => b.setAttribute('aria-pressed', b.dataset.parte === activa)); actualizarVer(); };
 marcar();
 
-// ---- Productos de la tienda en el closet: su foto (sin fondo) se acomoda sobre la modelo según la categoría ----
+// Productos de la tienda en el closet: su foto (sin fondo) se acomoda sobre la modelo según la categoría
 // Cajas en % de la capa de 730 x 1790 (la zona del cuerpo que cubre cada tipo de prenda)
 const CAJAS = {
   arriba:  { l: 18.8, t: 17.8, w: 61.8, h: 28.2 },
@@ -81,25 +80,25 @@ document.addEventListener('tienda:lista', sumarProductos);
 
 function mostrarRopa() {   // no se llama "mostrar": productos.js ya usa ese nombre y lo pisaba
   PARTES.forEach((k) => {
-    const item = ROPA[k][elegida[k]], capaK = capas[k], f = dressup.querySelector(`.pieza-wrap[data-parte="${k}"]`);
-    f.querySelector('.pieza').disabled = !item;
+    const item = ROPA[k][elegida[k]], cap = capas[k], fila = dressup.querySelector(`.pieza-wrap[data-parte="${k}"]`);
+    fila.querySelector('.pieza').disabled = !item;
     if (!item) {                                                    // sin productos de esta parte: la modelo queda sin nada puesto
-      capaK.style.display = 'none'; textos[k].textContent = 'sin prendas'; if (minis[k]) minis[k].style.backgroundImage = 'none';
+      cap.style.display = 'none'; textos[k].textContent = 'sin prendas'; if (minis[k]) minis[k].style.backgroundImage = 'none';
       return;
     }
     const prod = !!item.id;
-    capaK.style.display = '';
+    cap.style.display = '';
     if (prod && !item.src) {                                        // la foto del producto se baja de Firebase y recién ahí se ve
-      capaK.classList.add('prod'); capaK.removeAttribute('src'); capaK.alt = ''; textos[k].textContent = item.nombre;
+      cap.classList.add('prod'); cap.removeAttribute('src'); cap.alt = ''; textos[k].textContent = item.nombre;
       if (!item.cargando) { item.cargando = true; DB.fotoSrc(item.ref).then((s) => { item.src = s; item.cargando = false; if (ROPA[k][elegida[k]] === item) mostrarRopa(); }).catch(() => { item.cargando = false; }); }
       return;
     }
     precargar(item.src);
-    capaK.classList.toggle('prod', prod);
-    if (prod) { const c = CAJAS[item.caja]; capaK.style.setProperty('--l', c.l + '%'); capaK.style.setProperty('--t', c.t + '%'); capaK.style.setProperty('--w', c.w + '%'); capaK.style.setProperty('--h', c.h + '%'); }
-    if (capaK.getAttribute('src') !== item.src && !calm.matches) restart(capaK, 'aparece');   // la prenda nueva aparece con un fundido
-    capaK.src = item.src;
-    capaK.alt = item.nombre;
+    cap.classList.toggle('prod', prod);
+    if (prod) { const c = CAJAS[item.caja]; cap.style.setProperty('--l', c.l + '%'); cap.style.setProperty('--t', c.t + '%'); cap.style.setProperty('--w', c.w + '%'); cap.style.setProperty('--h', c.h + '%'); }
+    if (cap.getAttribute('src') !== item.src && !quieto.matches) reiniciar(cap, 'aparece');   // la prenda nueva aparece con un fundido
+    cap.src = item.src;
+    cap.alt = item.nombre;
     textos[k].textContent = `${item.nombre} ${elegida[k] + 1}/${ROPA[k].length}`;
     if (minis[k]) {                                                 // la miniatura del closet es la prenda puesta (la del producto, entera)
       minis[k].style.backgroundImage = `url("${item.src}")`;
@@ -120,7 +119,7 @@ dressup.querySelector('#ver-prenda').addEventListener('click', (e) => { const id
 function cambiar(parte, d) {
   const n = ROPA[parte]?.length;
   if (!n) return;
-  elegida[parte] = (elegida[parte] + d + n) % n;   // en loop
+  elegida[parte] = (elegida[parte] + d + n) % n;
   fundir(parte);
   mostrarRopa();
   anuncio.textContent = `${parte}: ${ROPA[parte][elegida[parte]].nombre}`;
@@ -128,7 +127,7 @@ function cambiar(parte, d) {
 mostrarRopa();
 if (window.Tienda && Tienda.listo()) sumarProductos();
 
-// ---- Tocar una prenda de la tienda abre su tarjeta. Las prendas no se mueven: quedan siempre en su lugar sobre la modelo ----
+// Tocar una prenda de la tienda abre su tarjeta. Las prendas no se mueven: quedan siempre en su lugar sobre la modelo
 const px = document.createElement('canvas');
 px.width = px.height = 1;
 const pctx = px.getContext('2d', { willReadFrequently: true });
@@ -137,7 +136,7 @@ const pctx = px.getContext('2d', { willReadFrequently: true });
 function toca(k, e) {
   const item = ROPA[k][elegida[k]];
   if (!item || !item.src) return false;
-  const img = precargar(item.src), c = CAJAS[item.caja], R = doll.getBoundingClientRect();
+  const img = precargar(item.src), c = CAJAS[item.caja], R = muneca.getBoundingClientRect();
   if (!img.naturalWidth || !R.width) return false;
   const bw = R.width * c.w / 100, bh = R.height * c.h / 100;
   const esc = Math.min(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * esc, h = img.naturalHeight * esc;
@@ -152,12 +151,12 @@ function toca(k, e) {
 const prendaEn = (e) => [...PARTES].reverse().find((k) => toca(k, e));   // la de más arriba gana
 
 let miraCursor = false;
-photo.addEventListener('pointermove', (e) => {
+escena.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || miraCursor) return;   // con el dedo no hay "pasar por encima"
   miraCursor = true; const q = { clientX: e.clientX, clientY: e.clientY };
-  requestAnimationFrame(() => { miraCursor = false; const k = prendaEn(q); photo.style.cursor = k && ROPA[k][elegida[k]]?.id ? 'pointer' : 'default'; });
+  requestAnimationFrame(() => { miraCursor = false; const k = prendaEn(q); escena.style.cursor = k && ROPA[k][elegida[k]]?.id ? 'pointer' : 'default'; });
 });
-photo.addEventListener('click', (e) => {
+escena.addEventListener('click', (e) => {
   const k = prendaEn(e);
   const item = k && ROPA[k][elegida[k]];
   if (item?.id) Tienda.abrir(item.id);

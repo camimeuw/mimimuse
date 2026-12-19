@@ -5,7 +5,7 @@ let papelera = [];        // productos eliminados que se pueden recuperar
 let edit = null;          // copia del producto que se está editando
 let editandoIdx = -1;     // -1 = producto nuevo
 
-// ---------- Comunicación con Firebase (datos.js) ----------
+// Comunicación con Firebase (datos.js)
 async function api(accion, datos = {}) {
   try {
     if (accion === 'ver') return await Datos.ver();
@@ -30,7 +30,7 @@ function aviso(msg, mal = false, accion = null) {
   clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver', 'conaccion'), accion ? 10000 : 3500);
 }
 
-// ---------- Entrar / salir ----------
+// Entrar / salir
 let pestana = 'productos';
 function mostrar(sesion) {
   const hay = DB.enabled();
@@ -85,7 +85,7 @@ async function guardarTodo(msg, { cambios, vacio = false } = {}) {
   } finally { ocupado = false; bloquear(false); pintar(); }
 }
 
-// ---------- Lista ----------
+// Lista
 const sinTildes = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const soles = (n) => `S/ ${Number(n).toFixed(2)}`;
 const cats = () => [...new Set(items.map((p) => p.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -168,7 +168,7 @@ async function eliminar(p) {
   items = items.filter((x) => x !== p);
   try { await guardarTodo('Producto eliminado.', { cambios: [{ op: 'quitar', ids: [p.id] }], vacio: !items.length }); } catch (err) { items = antes; pintar(); aviso(err.message, true); }
 }
-// ---------- Papelera: los últimos productos eliminados, con sus fotos ----------
+// Papelera: los últimos productos eliminados, con sus fotos
 function pintarPapelera() {
   $('#pa-lista').replaceChildren(...(papelera.length ? papelera.map((p) => {
     const b = el('button', { type: 'button', textContent: 'Recuperar' });
@@ -184,7 +184,7 @@ $('#buscar').addEventListener('input', () => { mostrados = PAGINA; pintar(); });
 $('#f-cat').addEventListener('change', () => { mostrados = PAGINA; pintar(); });
 $('#mas').addEventListener('click', () => { mostrados += PAGINA; pintar(); });
 
-// ---------- Varios productos a la vez ----------
+// Varios productos a la vez
 $('#todos').addEventListener('change', (e) => { for (const p of visibles()) e.target.checked ? sel.add(p.id) : sel.delete(p.id); pintar(); });
 $('#m-quitar').addEventListener('click', () => { sel.clear(); pintar(); });
 async function masivo(cambia, nota, msg) {
@@ -234,7 +234,7 @@ $('#masivo').addEventListener('click', (e) => {
   }
 });
 
-// ---------- Editor ----------
+// Editor
 const vacio = () => ({ id: null, nombre: '', precio: '', precioAntes: '', cat: '', sub: '', desc: '', talles: [], tallesAgotados: [], colores: [], agotado: false, activo: true, imgs: [], thumbs: [] });
 
 function abrirEditor(i, base = null) {
@@ -364,7 +364,7 @@ $('#f-prod').addEventListener('submit', async (e) => {
   catch (err) { items = antes; $('#e-error').textContent = err.message; pintar(); }
 });
 
-// ---------- Renombrar categoría / subcategoría ----------
+// Renombrar categoría / subcategoría
 $('#renombrar').addEventListener('click', () => {
   if (!cats().length) return aviso('Todavía no hay categorías.', true);
   $('#r-cat').replaceChildren(...cats().map((c) => el('option', { value: c, textContent: c })));
@@ -383,7 +383,7 @@ $('#f-ren').addEventListener('submit', async (e) => {
   try { await guardarTodo('Nombre cambiado', { cambios: poner(tocados), nota: `Renombró «${sub || cat}» a «${nuevo}»` }); $('#d-ren').close(); } catch (err) { items = antes; pintar(); aviso(err.message, true); }
 });
 
-// ---------- Planilla (Excel / CSV): cargar o actualizar muchos productos ----------
+// Planilla (Excel / CSV): cargar o actualizar muchos productos
 const bajar = (nombre, texto, tipo) => { const a = el('a', { href: URL.createObjectURL(new Blob([texto], { type: tipo })), download: nombre }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 const hoy = () => new Date().toISOString().slice(0, 10);
 const RE_URL = Datos.RE_FOTO;                  // un número de foto que ya está en Firebase (viene de «Bajar mis productos»)
@@ -490,13 +490,13 @@ $('#i-importar').addEventListener('click', async () => {
   finally { importando = false; $('#i-cerrar').textContent = 'Cerrar'; }
 });
 
-// ---------- Copia de seguridad ----------
+// Copia de seguridad
 $('#copia').addEventListener('click', () => {
   const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ fecha: new Date().toISOString(), items }, null, 2)], { type: 'application/json' })), download: `mimimuse-productos-${new Date().toISOString().slice(0, 10)}.json` });
   a.click(); URL.revokeObjectURL(a.href);
 });
 
-// ---------- Cupones (códigos de descuento) ----------
+// Cupones (códigos de descuento)
 let codigos = [];
 const fechaLinda = (iso) => iso.split('-').reverse().join('/');
 async function cargarCodigos() { codigos = await Datos.codigos(); pintarCodigos(); }
@@ -524,5 +524,5 @@ $('#pestanas').addEventListener('click', async (e) => {
   if (pestana === 'codigos') { try { await cargarCodigos(); } catch (err) { aviso(err.message, true); } }
 });
 
-// ---------- Inicio ----------
+// Inicio
 if (DB.enabled() && DB.haySesion()) cargar().catch(() => salir()); else mostrar(false);

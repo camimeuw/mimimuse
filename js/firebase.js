@@ -1,4 +1,4 @@
-/* ============ Conexión con Firebase (por su API web, sin librerías) ============
+/* Conexión con Firebase (por su API web, sin librerías)
    La usan la tienda (solo lectura) y el panel /admin/ (lectura y escritura).
    Los datos de conexión se escriben en data/config.js → FIREBASE = { projectId, apiKey }.
    (host, authHost y tokenHost son para las pruebas: apuntan a un Firebase de mentira.)
@@ -11,7 +11,7 @@
   const base = () => `${cfg().host || 'https://firestore.googleapis.com'}/v1/${ruta()}`;
   const nombre = (col, id) => `${ruta()}/${col}/${id}`;
 
-  /* ---- valores de Firestore ---- */
+  /* valores de Firestore */
   const enc = (v) => {
     if (v === null || v === undefined) return { nullValue: null };
     if (typeof v === 'boolean') return { booleanValue: v };
@@ -37,7 +37,7 @@
     return o;
   };
 
-  /* ---- sesión de la dueña (email + clave) ---- */
+  /* sesión de la dueña (email + clave) */
   const KEY = 'mimi-admin-sesion';
   let sesion = null;                          // { email, idToken, refreshToken, exp, usado }
   const DIAS_SIN_USO = 14;                    // la sesión se cierra sola si el panel no se usa en 14 días
@@ -87,7 +87,7 @@
   const salir = () => { sesion = null; guardarSesion(); };
   const recuperarClave = (email) => identidad('accounts:sendOobCode', { requestType: 'PASSWORD_RESET', email });
 
-  /* ---- base de datos ---- */
+  /* base de datos */
   async function llamar(metodo, url, cuerpo, conSesion) {
     const headers = {}; if (cuerpo) headers['Content-Type'] = 'application/json';
     if (conSesion) headers.Authorization = 'Bearer ' + await token();
@@ -128,7 +128,7 @@
   // Varias escrituras juntas (todas o ninguna). Cada una: { update:{name,fields}, currentDocument:{updateTime|exists} } o { delete: name }
   const confirmar = (escrituras) => llamar('POST', `${base()}:commit?${clave()}`, { writes: escrituras }, true);
 
-  /* ---- fotos: cada foto es un documento; se bajan de a una y se recuerdan en el dispositivo ---- */
+  /* fotos: cada foto es un documento; se bajan de a una y se recuerdan en el dispositivo */
   const enMemoria = new Map();
   const bd = () => new Promise((ok, mal) => {
     if (typeof indexedDB === 'undefined') return mal(new Error('sin indexedDB'));

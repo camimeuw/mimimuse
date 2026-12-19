@@ -96,7 +96,6 @@ function aplicar() {
 let cargado = false;
 function mostrar(items) {
   cargado = true; todos = items; Object.assign(filtro, { cat: '', sub: '', q: '', oferta: false }); buscar.value = ''; aplicar();
-  document.dispatchEvent(new CustomEvent('tienda:lista'));   // el dress up suma estos productos a su closet
 }
 
 const popup = document.querySelector('#popup');
@@ -195,7 +194,7 @@ async function cargar() {
     }
   }
 }
-window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado, todos: () => todos, abrir: (id) => { const p = todos.find((x) => x.id === id); if (p) abrir(p); } };
+window.Tienda = { porId: (id) => todos.find((p) => p.id === id) || null, listo: () => cargado };
 cargar();
 
 // El botón de arriba del juego abre los productos y vuelve al dress up. `antes` corre justo antes del cambio (el menú lo usa para filtrar por categoría)

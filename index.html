@@ -141,20 +141,16 @@
 
       <section class="v-dress" id="dressup" aria-label="Dress up">
         <div class="dressup">
-          <h2 class="v-closet-t">Mimi's Closet</h2>
-          <nav class="closet" aria-label="Closet">
-            <div class="pieza-wrap" data-parte="arriba"><button class="pieza" type="button" data-parte="arriba" aria-pressed="false" aria-label="Arriba"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">TOP</span><span class="prenda sr-only"></span></div>
-            <div class="pieza-wrap" data-parte="abajo"><button class="pieza" type="button" data-parte="abajo" aria-pressed="false" aria-label="Abajo"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">BOTTOM</span><span class="prenda sr-only"></span></div>
-            <div class="pieza-wrap" data-parte="zapatos"><button class="pieza" type="button" data-parte="zapatos" aria-pressed="false" aria-label="Zapatos"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">SHOES</span><span class="prenda sr-only"></span></div>
-          </nav>
-          <div class="modelo">
-            <div class="escena"><div class="muneca" id="muneca" role="group" aria-label="Modelo con su ropa"></div></div>
-            <p class="sr-only" id="anuncio" aria-live="polite"></p>
+          <h2 class="sr-only">Looks de Mimi Muse</h2>
+          <div class="looks">
+            <img class="look activo" src="assets/looks/look-1.webp" alt="Look 1: top celeste con encaje negro, minifalda de lunares y sandalias negras" width="675" height="1200">
+            <img class="look" src="assets/looks/look-2.webp" alt="Look 2: blusa blanca con estrellas, minifalda negra con volados y botas" width="675" height="1200" loading="lazy">
+            <img class="look" src="assets/looks/look-3.webp" alt="Look 3: top de tul estampado, minifalda verde bordada y botas" width="675" height="1200" loading="lazy">
           </div>
-          <button type="button" class="ver-prenda" id="ver-prenda" hidden></button>
+          <p class="sr-only" id="anuncio" aria-live="polite"></p>
           <div class="flechas">
-            <button class="flecha" type="button" data-paso="-1" aria-label="Prenda anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
-            <button class="flecha" type="button" data-paso="1" aria-label="Prenda siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+            <button class="flecha" type="button" data-paso="-1" aria-label="Look anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+            <button class="flecha" type="button" data-paso="1" aria-label="Look siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
           </div>
         </div>
       </section>
@@ -243,7 +239,6 @@
   <script src="js/firebase.js"></script>
   <script src="js/pedido.js"></script>
   <script src="data/canciones.js"></script>
-  <script src="data/dressup.js"></script>
   <script src="data/productos.js"></script>
   <script src="js/player.js"></script>
   <script src="js/dressup.js"></script>

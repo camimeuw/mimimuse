@@ -1,4 +1,4 @@
-/* ============ Cuentas del pedido: cupón, totales y mensaje de WhatsApp ============
+/* Cuentas del pedido: cupón, totales y mensaje de WhatsApp
    Sin pantalla ni red: se prueba con npm test. Las usa js/carrito.js.
 */
 (() => {

@@ -3,7 +3,7 @@
   'use strict';
   const btn = document.querySelector('#menu-btn'), menu = document.querySelector('#menu-mimi');
   if (!btn || !menu) return;
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const enProductos = () => document.body.classList.contains('ver-productos');
   const botonProductos = document.querySelector('#btn-productos');
 
@@ -29,11 +29,11 @@
 
   // Volver del listado de productos al juego antes de ir a una parte de la portada
   const alJuego = () => { if (enProductos()) botonProductos.click(); };
-  const suave = calmo ? 'auto' : 'smooth';
+  const suave = quieto ? 'auto' : 'smooth';
   const acciones = {
     inicio() { alJuego(); window.scrollTo({ top: 0, behavior: suave }); },
     dressup() { const ir = () => document.querySelector('#dressup')?.scrollIntoView({ behavior: suave, block: 'start' }); if (enProductos()) { alJuego(); setTimeout(ir, 550); } else ir(); },
-    carrito() { document.querySelector('.cart')?.click(); },
+    carrito() { document.querySelector('.car-btn')?.click(); },
   };
 
   // "ver productos" despliega las categorías aquí mismo; al elegir una se abre el listado ya filtrado

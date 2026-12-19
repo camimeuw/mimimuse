@@ -9,7 +9,6 @@
   <meta name="theme-color" content="#f4a3ec">
   <link rel="canonical" href="https://mimimuse.pages.dev/">
 
-  <!-- Al compartir el link (WhatsApp, Instagram, Facebook) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mimi Muse">
   <meta property="og:locale" content="es_PE">
@@ -22,7 +21,6 @@
   <meta property="og:image:alt" content="Mimi, la mascota de Mimi Muse, con orejas de conejo, y el título «Welcome to Mimi Muse!»">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Íconos -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -66,7 +64,6 @@
   </script>
 </head>
 <body>
-  <!-- Bienvenida: la chica guiña y se funde con el inicio (se puede saltar tocando) -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a Mimi Muse">
     <div class="intro-fondo"></div>
     <div class="intro-guino"><div class="intro-quieta">
@@ -74,19 +71,7 @@
       <img class="cerrada" loading="lazy" src="assets/intro/guino-ojo.webp" width="111" height="82" alt="" aria-hidden="true">
     </div></div>
   </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <symbol id="p-heart" viewBox="0 0 10 9"><polygon points="0,2 2,0 4,0 5,1 6,0 8,0 10,2 10,4 5,9 0,4"/></symbol>
-    <symbol id="p-star" viewBox="0 0 10 10"><polygon points="5,0 6,4 10,5 6,6 5,10 4,6 0,5 4,4"/></symbol>
-    <symbol id="p-flower" viewBox="0 0 9 9"><rect x="3" y="0" width="3" height="3"/><rect x="0" y="3" width="3" height="3"/><rect x="6" y="3" width="3" height="3"/><rect x="3" y="6" width="3" height="3"/><rect x="3" y="3" width="3" height="3" fill="#fff1fb"/></symbol>
-    <symbol id="p-note" viewBox="0 0 8 10"><rect x="5" y="0" width="2" height="7"/><rect x="5" y="0" width="3" height="2"/><rect x="1" y="6" width="5" height="3"/></symbol>
-    <symbol id="p-cloud" viewBox="0 0 14 8"><rect x="5" y="0" width="4" height="3"/><rect x="3" y="2" width="8" height="5"/><rect x="1" y="4" width="12" height="3"/></symbol>
-    <symbol id="p-bunny" viewBox="0 0 12 13"><rect x="2" y="0" width="2" height="5"/><rect x="8" y="0" width="2" height="5"/><rect x="1" y="5" width="10" height="7"/><rect x="3" y="8" width="1" height="2" fill="#331040"/><rect x="8" y="8" width="1" height="2" fill="#331040"/><rect x="5" y="10" width="2" height="1" fill="#331040"/></symbol>
-  </defs></svg>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="flecha-px" viewBox="0 0 7 7"><path d="M1 0h2v1H1zM2 1h2v1H2zM3 2h2v1H3zM4 3h2v1H4zM3 4h2v1H3zM2 5h2v1H2zM1 6h2v1H1z"/></symbol><symbol id="lazo" viewBox="0 0 30 18"><path d="M1 2 12 8v2L1 16z M29 2 18 8v2l11 6z" fill="#ff8dc2" stroke="#c43b8e" stroke-width="1.4" stroke-linejoin="round"/><rect x="12" y="6" width="6" height="6" rx="1.5" fill="#ff6fb2" stroke="#c43b8e" stroke-width="1.4"/></symbol></svg>
-
-
   <div class="sitio" id="inicio">
-    <!-- La ventana: barra del navegador, reloj, bienvenida, productos, reproductor, cinta y dress up -->
     <div class="ventana">
       <div class="v-barra">
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-haspopup="true" aria-expanded="false" aria-controls="menu-mimi">menu</button>
@@ -106,9 +91,9 @@
         <span class="v-url" id="v-url" aria-hidden="true">mimimuse.pages.dev</span>
         <div class="v-ctrl">
           <span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="4.5" rx="1"/></svg></span>
-          <button class="cart" type="button" aria-label="Carrito, 0 productos">
+          <button class="car-btn" type="button" aria-label="Carrito, 0 productos">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
-            <span class="cart-count" aria-hidden="true">0</span>
+            <span class="car-cont" aria-hidden="true">0</span>
           </button>
           <span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></span>
         </div>
@@ -162,20 +147,20 @@
             <div class="pieza-wrap" data-parte="abajo"><button class="pieza" type="button" data-parte="abajo" aria-pressed="false" aria-label="Abajo"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">BOTTOM</span><span class="prenda sr-only"></span></div>
             <div class="pieza-wrap" data-parte="zapatos"><button class="pieza" type="button" data-parte="zapatos" aria-pressed="false" aria-label="Zapatos"><span class="mini-prenda"></span></button><span class="pieza-et" aria-hidden="true">SHOES</span><span class="prenda sr-only"></span></div>
           </nav>
-          <div class="model">
-            <div class="photo" id="escenario"><div class="doll" id="doll" role="group" aria-label="Modelo con su ropa"></div></div>
+          <div class="modelo">
+            <div class="escena"><div class="muneca" id="muneca" role="group" aria-label="Modelo con su ropa"></div></div>
             <p class="sr-only" id="anuncio" aria-live="polite"></p>
           </div>
           <button type="button" class="ver-prenda" id="ver-prenda" hidden></button>
           <div class="flechas">
-            <button class="flecha-g" type="button" data-paso="-1" aria-label="Prenda anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
-            <button class="flecha-g" type="button" data-paso="1" aria-label="Prenda siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+            <button class="flecha" type="button" data-paso="-1" aria-label="Prenda anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
+            <button class="flecha" type="button" data-paso="1" aria-label="Prenda siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 6.5 12 17 20.5z"/></svg></button>
           </div>
         </div>
       </section>
 
       <section class="v-productos" id="productos" aria-label="Todos los productos">
-          <h2 class="caja-titulo">todos los productos</h2>
+          <h2 class="sr-only">todos los productos</h2>
           <div class="filtros" id="filtros" hidden>
             <div class="fila-cats">
               <button class="lupa" id="lupa" type="button" aria-expanded="false" aria-controls="busca-caja" aria-label="Buscar productos">
@@ -189,12 +174,11 @@
             </div></div>
             <div class="chips-f" id="chips-sub" role="group" aria-label="Subcategorías" hidden></div>
           </div>
-          <ul id="catalog"></ul>
+          <ul id="catalogo"></ul>
           <button class="ver-mas" id="ver-mas" type="button" hidden>ver más</button>
         </section>
     </div>
 
-    <!-- Debajo de la ventana: lo que no está en la imagen de referencia -->
     <div class="v-pie">
       <div class="pie-contacto">
         <p class="pie-mail"><a href="mailto:mimimuse4girls@gmail.com">mimimuse4girls@gmail.com</a></p>
@@ -226,7 +210,6 @@
     </div>
   </dialog>
 
-  <!-- Carrito: pedido por WhatsApp, con código de descuento -->
   <dialog id="carrito" aria-labelledby="car-t">
     <div class="car">
       <header class="car-barra">

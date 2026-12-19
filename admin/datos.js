@@ -1,4 +1,4 @@
-/* ============ Datos del panel: productos, fotos y cupones en Firebase ============
+/* Datos del panel: productos, fotos y cupones en Firebase
    Los productos viven en dos documentos que se escriben juntos (todo o nada):
      catalogo/admin    → todos los productos (solo la dueña lo puede leer)
      catalogo/publico  → solo los visibles (lo lee la tienda, con 1 sola lectura por visita)
@@ -12,7 +12,7 @@
   const RE_FOTO = /^f[a-z0-9]{12,40}$/;
   const fallo = (msg, estado) => Object.assign(new Error(msg), estado ? { status: estado } : {});
 
-  // ---------- Limpieza: no se confía ni en lo que escribe el panel ----------
+  // Limpieza: no se confía ni en lo que escribe el panel
   const txt = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
   const lista = (v, max, n) => [...new Set((Array.isArray(v) ? v : []).map((x) => txt(x, max)).filter(Boolean))].slice(0, n);
   const sinTildes = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -88,7 +88,7 @@
   }
   const fotosDe = (items) => new Set(items.flatMap((p) => [...p.imgs, ...p.thumbs].filter(Boolean)));
 
-  // ---------- Firebase ----------
+  // Firebase
   const vacio = () => ({ rev: 0, nextId: 1, items: [], papelera: [] });
   const enUso = (doc) => fotosDe([...doc.items, ...doc.papelera]);   // las fotos de la papelera también se guardan
   let actual = { doc: vacio(), updateTime: null };   // lo último que se leyó o se guardó: sirve para detectar un cambio ajeno
@@ -130,7 +130,7 @@
     for (const id of new Set(candidatas)) if (id && !usadas.has(id)) { try { await DB.borrar('fotos', id); DB.olvidarFoto(id); } catch { /* si no se puede, queda una foto de más */ } }
   }
 
-  // ---------- Cupones ----------
+  // Cupones
   const normCodigo = (s) => String(s ?? '').toUpperCase().replace(/\s+/g, '');
   const codigos = async () => (await DB.lista('codigos', true)).sort((a, b) => a.id.localeCompare(b.id));
   function validarCodigo(c) {

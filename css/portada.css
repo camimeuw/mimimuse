@@ -178,9 +178,12 @@ body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; heigh
 .ver-prenda:active { translate: -50% 2px; box-shadow: 0 1px 0 #111; }
 .ver-prenda:focus-visible { outline: 3px dashed #111; outline-offset: 3px; }
 .flechas { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: space-between; align-items: center; margin-top: calc(var(--u) * 6); }
-.flecha-g { width: max(44px, calc(var(--u) * 46)); height: max(44px, calc(var(--u) * 46)); }
-.flecha-g svg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); min-width: 26px; min-height: 26px; }
+.flecha-g { position: relative; display: grid; place-items: center; width: max(44px, calc(var(--u) * 46)); height: max(44px, calc(var(--u) * 46)); padding: 0; border: 0; background: none; color: #c8a6ea; cursor: pointer; transition: translate .1s, filter .15s; -webkit-tap-highlight-color: transparent; }
+.flecha-g svg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); min-width: 26px; min-height: 26px; fill: currentColor; stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 1px 1px rgb(150 90 190 / .3)); }
 .flecha-g[data-paso="1"] svg { transform: scaleX(-1); }
+.flecha-g:hover { filter: brightness(1.08) saturate(1.2); }
+.flecha-g:active { translate: 0 2px; }
+.flecha-g:focus-visible { outline: 3px dashed #7e1257; outline-offset: 2px; }
 
 
 /* ---------- Productos (dentro de la ventana, en lugar del juego) ---------- */
